@@ -516,9 +516,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0006-antigravity-swarm-protocol"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:11",
         "evidence": [],
         "governed_by": [],
@@ -845,7 +843,7 @@
       "tests_total": 825
     }
   },
-  "generated_from_commit": "cafb46ede8843c0f980b6e1dbccd5ade80bbac80",
+  "generated_from_commit": "ad0e99d725487c8383212a9e250ea2f2e2ba49c2",
   "generator": "forge sync derived",
   "tool": "forge"
 }
