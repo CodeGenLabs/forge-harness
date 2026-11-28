@@ -191,6 +191,26 @@ def test_antigravity_host_writes_rules(project):
     assert "forge evidence" in text
 
 
+# @covers REQ-host-antigravity-rules
+def test_antigravity_host_rules_include_swarm_protocol(project, tmp_path):
+    outcome, written = hosts.export(project.root, "antigravity")
+    assert outcome == "copied"
+    assert ".agent/rules/forge.md" in written
+    text = (project.root / ".agent/rules/forge.md").read_text(encoding="utf-8")
+    assert "/swarm" in text
+    assert "Single Writer" in text
+    assert "share" in text
+    assert "@verifier" in text
+    assert "G5" in text
+
+    # Global Antigravity install exports the exact same rules content.
+    fake_home = tmp_path / "home"
+    fake_home.mkdir()
+    hosts.export_global("antigravity", home=fake_home)
+    global_rule = (fake_home / ".gemini/config/rules/forge.md").read_text(encoding="utf-8")
+    assert global_rule == text
+
+
 def test_codex_host_is_alias_for_agents_md(project):
     outcome, written = hosts.export(project.root, "codex")
     assert outcome == "written"

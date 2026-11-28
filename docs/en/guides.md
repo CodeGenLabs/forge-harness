@@ -110,3 +110,55 @@ When code refactoring triggers drift:
 3. If contract changed: Update the description in `docs/system/pitfalls.md` or `docs/system/domain.md`, then resolve with `forge drift resolve <ID> --verdict V3 --adr ADR-xxxx`.
 4. If harmless refactor: Confirm and restamp anchors with `forge drift confirm <ID>` (or `--green` when evidence tests pass).
 5. Run `forge sync derived` and commit at merge time.
+
+---
+
+## 5. Parallel Execution with Google Antigravity `/swarm`
+
+Forge's packaged skills (`src/forge/_skills/`) remain 100% host-neutral per Constitution #12. Antigravity-specific parallel rules are exported separately via `forge install --host antigravity` (or `forge install --global`) into `.agent/rules/forge.md` (and `~/.gemini/config/rules/forge.md`).
+
+### When to Use `/swarm` vs Sequential Execution
+
+- **Good fit for `/swarm`:**
+  - **Bootstrap Pass 2:** Fan out `docs/system/candidates/<topic>.md` authoring across 3–5 topics so each reader writes its own anchored candidate file directly.
+  - **Track C Read-Only Investigation:** Parallelize entry-point tracing, existing tests/claims lookup, edge-case risk analysis, and `forge drift` checks before drafting `investigation.md`.
+  - **Parallel Wave Implementation:** After `forge gate analyze:post --change <N>` passes and the user chooses **Parallel** at the Decision Gate, execute waves of `>= 3` tasks with disjoint `[scope: ...]` boundaries.
+- **Avoid `/swarm`:** Track A probes or small sequential Track B changes (1–2 tightly coupled tasks), where a single agent uses far less quota with zero merge overhead.
+
+### Five Operating Rules for Forge Swarms
+
+1. **Wave Ordering & Workspace Isolation:** Run `[BLOCKING]` tasks sequentially first. Launch concurrent code-writing workers in isolated `workspace: "share"` working copies with disjoint file scopes; keep read-only investigators and `@verifier` in `workspace: "inherit"`.
+2. **Single Writer for Harness Metadata:** Only the Coordinator modifies `changes/<n>/tasks.md`, `changes/<n>/impact.md`, and `docs/system/derived/`. Workers edit only source and test files inside their assigned scope (with `# @covers REQ-...` tests) and post diff summaries plus touched claims on the shared message board.
+3. **Adversarial `@verifier`:** Pair every implementation wave with an independent `@verifier` (cross-model recommended) to audit TDD/`@covers` compliance and run targeted tests plus `forge check --fast --change <N>` and `forge guard --change <N> --paths ...`.
+4. **Land Before `kill`:** Always merge/land approved worker changes onto the active `change/<slug>` branch **before** removing (`kill`) any worker so its `share` working copy is never lost.
+5. **Preserve Human Gates (G1 / G4 / G5):** Never let a swarm bypass clarification (G1), high-risk operations (G4), or integration approval (G5). Run `forge verify --change <N> --sync`, `forge check`, and `forge drift --store` once at the Merge Gate, then stop at Gate G5.
+
+### Ready-to-Use `/swarm` Prompt Templates
+
+#### 1. Bootstrap Pass 2 (Candidate Survey)
+````prompt
+/swarm Run Forge Bootstrap Pass 2 on this repository after `forge bootstrap derive`.
+Split the codebase into 3-4 independent topics (such as pitfalls/rules, domain concepts, and core modules) with one worker per topic (`workspace: "inherit"`).
+Each worker must write its own `docs/system/candidates/<topic>.md` directly with real AST anchors, `confidence`, `evidence-from:`, and `## Uncertain`—never summarize back to the coordinator to rewrite.
+Add a `@verifier` to run `forge check --scope candidates`, check the 40-candidate cap, and prune restatements before stopping for human Pass 3 review.
+````
+
+#### 2. Track C Read-Only Investigation
+````prompt
+/swarm Investigate change <N> (`changes/<NNNN>-<slug>/`) in read-only mode (`workspace: "inherit"`).
+Spawn three investigators:
+- `@entry-trace`: trace entry points and end-to-end call flow from `docs/system/derived/inventory.json`.
+- `@tests-claims`: run `forge trace` on relevant domain terms and inspect existing tests.
+- `@edges-drift`: inspect error/concurrency boundaries and run `forge drift --changed` on touched anchors.
+Cross-check findings on the board with exact `path#symbol` references, then have the Coordinator synthesize `changes/<NNNN>-<slug>/investigation.md` and stop before `specify`.
+````
+
+#### 3. Parallel Wave Implementation (After Decision Gate)
+````prompt
+/swarm Execute the approved parallel wave of unchecked tasks in `changes/<NNNN>-<slug>/tasks.md` on branch `change/<slug>`.
+Rules:
+1. Run any `[BLOCKING]` task first; dispatch only tasks with disjoint `[scope: ...]` boundaries to named workers using `workspace: "share"`.
+2. Single Writer: workers must NOT edit `tasks.md`, `impact.md`, or `docs/system/derived/`. Workers write failing `@covers REQ-...` tests first, implement minimal passing code inside their scope, run targeted tests, and report diff summaries + touched files on the board.
+3. Add a `@verifier` (use a different model if available) to audit diffs, verify `@covers` tags, and run targeted tests plus `forge check --fast --change <N>`.
+4. Coordinator lands/merges approved worker changes onto `change/<slug>` before killing any worker, ticks `tasks.md`, runs `forge impact --change <N>`, and stops before Gate G5.
+````

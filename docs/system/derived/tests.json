@@ -20,6 +20,7 @@
         "tests/test_guard.py::test_path_guard_enforces_declared_task_scopes"
       ],
       "REQ-host-antigravity-rules": [
+        "tests/test_hosts.py::test_antigravity_host_rules_include_swarm_protocol",
         "tests/test_hosts.py::test_antigravity_host_writes_rules"
       ],
       "REQ-impact-track-b-inline": [
@@ -2068,45 +2069,52 @@
             "name": "test_antigravity_host_writes_rules"
           },
           {
+            "covers": [
+              "REQ-host-antigravity-rules"
+            ],
+            "line": 195,
+            "name": "test_antigravity_host_rules_include_swarm_protocol"
+          },
+          {
             "covers": [],
-            "line": 192,
+            "line": 212,
             "name": "test_codex_host_is_alias_for_agents_md"
           },
           {
             "covers": [],
-            "line": 200,
+            "line": 220,
             "name": "test_forge_install_cli"
           },
           {
             "covers": [],
-            "line": 209,
+            "line": 229,
             "name": "test_forge_install_all_hosts_default"
           },
           {
             "covers": [
               "REQ-skill-global-install"
             ],
-            "line": 224,
+            "line": 244,
             "name": "test_forge_install_global_and_init_no_skills"
           },
           {
             "covers": [],
-            "line": 258,
+            "line": 278,
             "name": "test_an_unedited_copy_reads_as_a_copy"
           },
           {
             "covers": [],
-            "line": 262,
+            "line": 282,
             "name": "test_an_edited_copy_reads_as_stale"
           },
           {
             "covers": [],
-            "line": 271,
+            "line": 291,
             "name": "test_line_endings_alone_are_not_a_difference"
           },
           {
             "covers": [],
-            "line": 282,
+            "line": 302,
             "name": "test_this_repository_owns_its_skills"
           }
         ],
@@ -4446,10 +4454,10 @@
         "untagged": 6
       }
     },
-    "tagged_tests": 27,
-    "total_tests": 824
+    "tagged_tests": 28,
+    "total_tests": 825
   },
-  "generated_from_commit": "2be2a788f7ccc7df21a9f6a7efa899f7ad61385f",
+  "generated_from_commit": "297844f021b4c78c8bcf69a70da2623340679bd6",
   "generator": "forge sync derived",
   "tool": "forge"
 }
