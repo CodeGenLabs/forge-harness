@@ -198,6 +198,7 @@ def test_antigravity_host_rules_include_swarm_protocol(project, tmp_path):
     assert ".agent/rules/forge.md" in written
     text = (project.root / ".agent/rules/forge.md").read_text(encoding="utf-8")
     assert "/swarm" in text
+    assert "user-triggered" in text
     assert "Single Writer" in text
     assert "share" in text
     assert "@verifier" in text

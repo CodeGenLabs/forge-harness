@@ -2077,44 +2077,44 @@
           },
           {
             "covers": [],
-            "line": 212,
+            "line": 213,
             "name": "test_codex_host_is_alias_for_agents_md"
           },
           {
             "covers": [],
-            "line": 220,
+            "line": 221,
             "name": "test_forge_install_cli"
           },
           {
             "covers": [],
-            "line": 229,
+            "line": 230,
             "name": "test_forge_install_all_hosts_default"
           },
           {
             "covers": [
               "REQ-skill-global-install"
             ],
-            "line": 244,
+            "line": 245,
             "name": "test_forge_install_global_and_init_no_skills"
           },
           {
             "covers": [],
-            "line": 278,
+            "line": 279,
             "name": "test_an_unedited_copy_reads_as_a_copy"
           },
           {
             "covers": [],
-            "line": 282,
+            "line": 283,
             "name": "test_an_edited_copy_reads_as_stale"
           },
           {
             "covers": [],
-            "line": 291,
+            "line": 292,
             "name": "test_line_endings_alone_are_not_a_difference"
           },
           {
             "covers": [],
-            "line": 302,
+            "line": 303,
             "name": "test_this_repository_owns_its_skills"
           }
         ],
@@ -4457,7 +4457,7 @@
     "tagged_tests": 28,
     "total_tests": 825
   },
-  "generated_from_commit": "297844f021b4c78c8bcf69a70da2623340679bd6",
+  "generated_from_commit": "81978597a6b3006222ca1e1f8c65c036dfe736d3",
   "generator": "forge sync derived",
   "tool": "forge"
 }
