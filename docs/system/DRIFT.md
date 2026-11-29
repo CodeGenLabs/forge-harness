@@ -100,3 +100,20 @@ verdict: confirmed
 resolved: '2026-11-24'
 evidence: re-confirmed at 60d0693e5b; anchors restamped, prose unchanged
 ```
+
+## D-006 - PIT-build-before-parallel-verify shifted
+
+```drift
+claim: PIT-build-before-parallel-verify
+detected: '2026-11-29'
+detected_by: forge drift
+signal: shifted
+anchors_changed:
+- src/forge/verify.py#verify@641e154efc (shifted)
+proposed_reasoning: The body changed and the signature did not. Often harmless; the question
+  is whether the property the claim asserts survived.
+status: resolved
+verdict: confirmed
+resolved: '2026-11-29'
+evidence: re-confirmed at d3096ee138; anchors restamped, prose unchanged
+```
