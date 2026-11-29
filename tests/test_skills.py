@@ -624,7 +624,8 @@ def test_a_track_b_change_runs_end_to_end_through_the_skills(repo, capsys):
     # `specify`: no observable behaviour changes, so the skip is recorded.
     meta = root / ".forge.yaml"
     meta.write_text(meta.read_text(encoding="utf-8")
-                    + "skip_spec: prefix formatting only; no caller can observe it\n",
+                    + "skip_spec: prefix formatting only; no caller can observe it\n"
+                    + "skip_evidence: \"non-visual: internal prefix helper refactor\"\n",
                     encoding="utf-8")
     assert main(["gate", "spec:post", "--change", "1", "--repo", str(repo.root)]) == 0
 

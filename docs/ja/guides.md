@@ -71,7 +71,7 @@ Forge のパッケージ済みスキル（`src/forge/_skills/`）は憲法 #12 �
 2. **Harness メタデータの Single Writer:** `changes/<n>/tasks.md`、`changes/<n>/impact.md`、`docs/system/derived/` を編集できるのは Coordinator のみです。ワーカーは担当スコープ内のソースとテスト（`# @covers REQ-...` 付き）のみを編集し、差分要約と接触したクレームをボードへ報告します。
 3. **独立した `@verifier`:** 各実装ウェーブには独立した `@verifier`（異なるモデル推奨）を配置し、TDD / `@covers` 準拠、対象テスト、`forge check --fast --change <N>`、`forge guard --change <N> --paths ...` を検証します。
 4. **`kill` 前の安全なマージ:** 承認されたワーカーの変更を必ずフィーチャーブランチ（`change/<slug>`）へマージ・取り込みしてからワーカーを `kill` し、`share` ワークスペースの消失を防ぎます。
-5. **Human Gates（G1 / G4 / G5）の厳守:** 要件確認（G1）、高リスク操作（G4）、統合承認（G5）をスキップしません。統合完了後に `forge verify --change <N> --sync`、`forge check`、`forge drift --store` を 1 度実行し、Gate G5 で停止します。
+5. **マージ後の証跡取得と Human Gates（G1 / G4 / G5）の厳守:** ワーカーの変更をフィーチャーブランチへ取り込んだ後、自律型 `capture-evidence`（ヘッドレス Playwright 優先、`browser` サブエージェントへフォールバック。エントリポイントからのフローを Desktop `1440x900`・Mobile `375x812` で代表3〜5件撮影、または `non-visual` / `repetitive-pattern` / `trivial-tweak` / `env-blocked` の4基準で `--mode skip --reason` を記録し、スコープ外不具合は `## Incidental Findings` に記載）および `forge evidence check --change <N>` を実行してから `forge verify --change <N> --sync`、`forge check`、`forge drift --store` を実行し、Gate G5 で停止します。
 
 ### そのまま使える `/swarm` プロンプト例
 

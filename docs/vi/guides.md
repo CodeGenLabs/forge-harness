@@ -89,7 +89,7 @@ Các packaged skills của Forge (`src/forge/_skills/`) luôn trung lập với 
 2. **Single Writer cho metadata Harness:** Chỉ Coordinator được phép sửa `changes/<n>/tasks.md`, `changes/<n>/impact.md` và `docs/system/derived/`. Worker chỉ sửa source và test trong `[scope: ...]` được giao (kèm `# @covers REQ-...`), rồi báo cáo tóm tắt diff và claim đã chạm lên message board.
 3. **`@verifier` phản biện độc lập:** Mỗi wave triển khai phải đi kèm một `@verifier` (khuyên dùng khác model với worker) để kiểm tra TDD/`@covers`, chạy targeted tests, `forge check --fast --change <N>` và `forge guard --change <N> --paths ...`.
 4. **Land trước khi `kill`:** Coordinator phải merge/land toàn bộ thay đổi đã duyệt từ worker về nhánh `change/<slug>` **trước khi** `kill` worker để tránh mất dữ liệu trong `share` workspace.
-5. **Giữ nguyên Human Gates (G1 / G4 / G5):** Không bao giờ tự vượt qua làm rõ yêu cầu (G1), thao tác rủi ro cao (G4) hay cổng tích hợp (G5). Chỉ chạy `forge verify --change <N> --sync`, `forge check` và `forge drift --store` một lần ở Merge Gate rồi dừng tại G5.
+5. **Evidence hậu hợp nhất & Giữ nguyên Human Gates (G1 / G4 / G5):** Sau khi land thay đổi từ worker về nhánh feature, chạy `capture-evidence` tự động (ưu tiên Playwright headless, fallback sang `browser` subagent; đi từ trang chính qua Desktop `1440x900` + Mobile `375x812` tối đa 3–5 case tiêu biểu, hoặc ghi `--mode skip --reason` theo 4 tiêu chí `non-visual`, `repetitive-pattern`, `trivial-tweak`, `env-blocked`; ghi lỗi ngoài scope vào `## Incidental Findings`) và `forge evidence check --change <N>` trước khi chạy `forge verify --change <N> --sync`, `forge check` và `forge drift --store`. Không vượt qua G1/G4/G5 và luôn dừng tại G5.
 
 ### 3 Prompt mẫu sẵn sàng dùng với `/swarm`
 

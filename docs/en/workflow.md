@@ -40,21 +40,22 @@ Bugfixes follow a specialized DAG declaring `reproduce.md` as the root mandatory
 ---
 
 ## 4. Verification Conditions (`forge verify`)
-Before archiving or merging into `main`, `forge verify` evaluates twelve recorded gate signals covering the eight Definition-of-Done conditions:
+Before archiving or merging into `main`, `forge verify` evaluates thirteen recorded gate signals covering the definition-of-done conditions:
 1. Toolchain commands (`build`, `typecheck`, `lint`, `tests`, `ui`) — fresh exit codes and `duration_ms` (`build` completes before parallel fan-out).
 2. `requirement_cover`: Every promised `REQ-*` is discharged by at least one `@covers` test.
 3. `claim_evidence`: Every `enforced` claim in the touch set still resolves its declared `evidence:`.
 4. `claim_touch`: Every claim in the computed touch set is accounted for in `impact.md` (or Track B `proposal.md`).
-5. `drift`: No open, unwaived drift entries touch the change's claims (waivable via `--waive drift`).
-6. `debt`: Recorded `pending` until the debt ledger arrives (waivable via `--waive debt`).
-7. `derived_fresh`: `docs/system/derived/` regenerates to a no-op (`forge sync derived`).
-8. `no_new_skips`: Recorded `pending` until baseline per-test tracking arrives.
+5. `functional_evidence`: Either a verified `evidence/walkthrough.md` or a reasoned `skip_evidence` exists (`skipped` in `--fast` mode).
+6. `drift`: No open, unwaived drift entries touch the change's claims (waivable via `--waive drift`).
+7. `debt`: Recorded `pending` until the debt ledger arrives (waivable via `--waive debt`).
+8. `derived_fresh`: `docs/system/derived/` regenerates to a no-op (`forge sync derived`).
+9. `no_new_skips`: Recorded `pending` until baseline per-test tracking arrives.
 
 ### Fast Dev Loop vs. Merge Gate
-With `workflow.verify_on_merge_only: true` (the default), feature-branch iteration runs targeted tests and `forge check --fast` (or `forge verify --fast`, which skips `ui` and `derived_fresh`). Full `forge verify --sync` and `forge sync derived` run once at the Merge Gate before merging or archiving (`forge archive` rejects `--fast` reports).
+With `workflow.verify_on_merge_only: true` (the default), feature-branch iteration runs targeted tests and `forge check --fast` (or `forge verify --fast`, which skips `ui`, `functional_evidence`, and `derived_fresh`). Full `forge verify --sync` and `forge sync derived` run once at the Merge Gate before merging or archiving (`forge archive` rejects `--fast` reports).
 
 ---
 
 ## 5. Adaptive Clarify Gate & Functional Evidence Guides
 - **Adaptive Clarify Gate (`forge` skill):** Before drafting specs or tasks, inspect repository context (`forge status`) and run a 5-axis Ambiguity Scan. When requirements or boundaries remain open, pause and ask 3-5 targeted multiple-choice questions with defaults and lock **In-Scope / Out-of-Scope**.
-- **Post-Implementation Evidence (`forge evidence`):** After tasks pass, run `forge evidence plan --change <N>` to detect surface (`web`, `hybrid`, `api`, `cli`, `library`) and prioritize cases (`P0`/`P1`/`P2`). Confirm scope (`critical`, `full`, or `skip` with `--reason`) with the user before capturing real screenshots/recordings or command output, verify with `forge evidence check --change <N>`, and optionally publish living user guides under `docs/guides/` via `forge evidence publish --change <N>`.
+- **Post-Implementation Evidence (`forge evidence`):** After tasks pass, run `forge evidence plan --change <N>` to detect surface (`web`, `hybrid`, `api`, `cli`, `library`) and prioritize cases (`P0`/`P1`/`P2`). The agent decides autonomously to capture 3-5 representative cases (`--cases`/`--max`, running primary `web`/`hybrid` flows from the entry point across Desktop `1440x900` and Mobile `375x812`) OR skip via `--mode skip --reason "<category>: <why>"` (`non-visual`, `repetitive-pattern`, `trivial-tweak`, `env-blocked`), fixes in-scope defects with regression tests, logs out-of-scope defects under `## Incidental Findings` for Gate G5, verifies with `forge evidence check --change <N>`, and publishes `docs/guides/` via `forge evidence publish --change <N>` for new user-facing capabilities.

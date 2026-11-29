@@ -59,6 +59,7 @@ WAIVABLE = ("drift", "debt")
 CONDITIONS = (
     "build", "typecheck", "lint", "tests", "ui",
     "requirement_cover", "claim_evidence", "claim_touch",
+    "functional_evidence",
     "drift", "debt", "derived_fresh", "no_new_skips",
 )
 
@@ -375,6 +376,35 @@ def verify(repo: Path, item: Change, *, waived: tuple[str, ...] = (),
         "status": "fail" if touch_issues else "pass",
         "unaccounted": sorted(set(computed.touched) - accounted),
     }
+
+    # 4b. functional walkthrough evidence (or reasoned skip_evidence)
+    if fast:
+        gates["functional_evidence"] = {
+            "status": "skipped",
+            "reason": "deferred in --fast mode; run capture-evidence before full merge-gate verify",
+        }
+    else:
+        from . import walkthrough as _walkthrough
+
+        ev_issues = [i for i in _walkthrough.check_evidence(repo, item) if i.level == "ERROR"]
+        skipped_reason = item.skipped(_walkthrough.SKIP_KEY)
+        if ev_issues:
+            gates["functional_evidence"] = {
+                "status": "fail",
+                "issues": [f"{i.code}: {i.message}" for i in ev_issues],
+                "reason": ev_issues[0].message,
+            }
+        elif skipped_reason:
+            gates["functional_evidence"] = {
+                "status": "pass",
+                "mode": "skip",
+                "reason": f"skipped with reason: {skipped_reason}",
+            }
+        else:
+            gates["functional_evidence"] = {
+                "status": "pass",
+                "mode": "captured",
+            }
 
     # 5. drift, from the ledger
     #

@@ -165,7 +165,8 @@
         "src/forge/impact.py",
         "src/forge/ledger.py",
         "src/forge/spec.py",
-        "src/forge/validate.py"
+        "src/forge/validate.py",
+        "src/forge/walkthrough.py"
       ],
       "src/forge/walkthrough.py": [
         "src/forge/__init__.py",
@@ -720,13 +721,14 @@
         "tests/test_lifecycle_repairs.py"
       ],
       "src/forge/walkthrough.py": [
+        "src/forge/verify.py",
         "tests/test_walkthrough.py"
       ]
     },
     "tool": "forge",
     "unresolved_imports": 0
   },
-  "generated_from_commit": "2be2a788f7ccc7df21a9f6a7efa899f7ad61385f",
+  "generated_from_commit": "58c84f75851a4cb370bc2be5b81bd237e33033f8",
   "generator": "forge sync derived",
   "tool": "forge"
 }

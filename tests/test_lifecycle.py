@@ -136,7 +136,9 @@ def project(repo):
     append(repo, ".forge/config.yaml", COMMANDS)
     repo.commit("a project with two claims")
     sync(repo)
-    change.new_change(repo.root, "refund support", today=TODAY)
+    opened = change.new_change(repo.root, "refund support", today=TODAY)
+    opened.meta["skip_evidence"] = "non-visual: lifecycle fixture"
+    opened.write_meta()
     repo.commit("open a change")
     sync(repo)
     return repo
@@ -747,6 +749,43 @@ def test_verify_fast_uses_test_fast_and_skips_ui_and_derived(project, capsys):
     capsys.readouterr()
     assert main(["archive", "--change", "1", "--repo", str(project.root)]) == 1
     assert "--fast" in capsys.readouterr().out
+
+
+# @covers REQ-verify-functional-evidence
+def test_functional_evidence_condition_gates_full_verify_and_skips_in_fast(project):
+    _complete(project)
+    ch = item(project)
+    # Remove fixture skip_evidence so neither walkthrough nor skip_evidence exists.
+    ch.meta.pop("skip_evidence", None)
+    ch.write_meta()
+
+    # Full verify fails on missing functional_evidence.
+    report_missing = verify.verify(project.root, ch)
+    assert report_missing["gates"]["functional_evidence"]["status"] == "fail"
+    assert report_missing["verdict"] == "fail"
+
+    # --fast defers functional_evidence.
+    report_fast = verify.verify(project.root, ch, fast=True)
+    assert report_fast["gates"]["functional_evidence"]["status"] == "skipped"
+
+    # Valid walkthrough passes functional_evidence.
+    ev_path = ch.root / "evidence/walkthrough.md"
+    ev_path.parent.mkdir(parents=True, exist_ok=True)
+    ev_path.write_text(
+        "# Functional Evidence\n\n### CASE-01\n\n```text\n$ echo ok\nok\n```\n- **Result:** PASS\n",
+        encoding="utf-8",
+    )
+    report_captured = verify.verify(project.root, ch)
+    assert report_captured["gates"]["functional_evidence"]["status"] == "pass"
+    assert report_captured["verdict"] == "pass"
+
+    # Reasoned skip_evidence also passes functional_evidence.
+    ev_path.unlink()
+    ch.meta["skip_evidence"] = "non-visual: internal library change"
+    ch.write_meta()
+    report_skipped = verify.verify(project.root, ch)
+    assert report_skipped["gates"]["functional_evidence"]["status"] == "pass"
+    assert report_skipped["verdict"] == "pass"
 
 
 

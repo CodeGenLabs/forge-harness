@@ -110,15 +110,16 @@ flowchart TD
 ### 3.9 `verify` (Kiểm chứng Cơ học Toàn diện)
 - **Mục đích:** Nghiệm thu chất lượng độc lập bằng máy móc trước khi hợp nhất vào `main`.
 - **Lệnh CLI:** `forge verify --change <N> --sync` (hoặc `forge verify --change <N> --fast` khi lặp nhanh trên nhánh feature)
-- **12 tín hiệu cổng kiểm tra cho 8 điều kiện Definition-of-Done:**
+- **13 tín hiệu cổng kiểm tra cho các điều kiện Definition-of-Done:**
   1. Các lệnh toolchain (`build`, `typecheck`, `lint`, `tests`, `ui`) đều pass (`build` chạy trước khi chạy song song các lệnh còn lại).
   2. `requirement_cover`: Mọi `REQ-*` đều có ít nhất một test gắn `@covers`.
   3. `claim_evidence`: Mọi claim `enforced` trong vùng chạm đều còn chứng minh được qua `evidence:`.
   4. `claim_touch`: Đã giải trình đủ tập claim bị chạm trong `impact.md` (hoặc `proposal.md` ở Track B).
-  5. `drift`: Không còn mục drift mở chưa waive chạm vào các claim của change (`--waive drift`).
-  6. `debt`: Đang ghi `pending` cho tới khi có debt ledger (`--waive debt`).
-  7. `derived_fresh`: Tầng `docs/system/derived/` khớp hoàn toàn với `HEAD` (`forge sync derived`).
-  8. `no_new_skips`: Đang ghi `pending` cho tới khi runner lưu baseline skip.
+  5. `functional_evidence`: Đã có `evidence/walkthrough.md` hợp lệ hoặc `skip_evidence` kèm lý do rõ ràng (`skipped` ở chế độ `--fast`).
+  6. `drift`: Không còn mục drift mở chưa waive chạm vào các claim của change (`--waive drift`).
+  7. `debt`: Đang ghi `pending` cho tới khi có debt ledger (`--waive debt`).
+  8. `derived_fresh`: Tầng `docs/system/derived/` khớp hoàn toàn với `HEAD` (`forge sync derived`).
+  9. `no_new_skips`: Đang ghi `pending` cho tới khi runner lưu baseline skip.
 - **Đầu ra:** File `changes/NNNN/verification.json` mang kết quả xác thực cơ học (`forge archive` yêu cầu bản chạy đầy đủ, không chấp nhận `--fast`).
 
 ### 3.10 `sync` (Đồng bộ Tri thức Hệ thống)
@@ -164,5 +165,5 @@ commands:
 ## 6. Adaptive Clarify Gate & Bằng chứng Chức năng (`forge evidence`)
 
 - **Adaptive Clarify Gate (`forge`):** Đọc hiện trạng mã nguồn trước (`forge status`) và quét 5 trục mơ hồ (Phạm vi/Non-Goals, Luồng & Biên, Trạng thái & Dữ liệu, Phân quyền, Đánh đổi thiết kế). Nếu còn điểm chưa rõ, dừng hỏi tối đa 3–5 câu trắc nghiệm kèm đề xuất và chốt **In-Scope / Out-of-Scope** trước khi viết `spec/` và `tasks.md`.
-- **Tạo bằng chứng & Tài liệu hướng dẫn (`capture-evidence`):** Sau khi hoàn thành task, chạy `forge evidence plan --change <N>` để nhận diện loại dự án (`web`, `hybrid`, `api`, `cli`, `library`) và gom danh sách case (`P0`/`P1`/`P2`). Xác nhận với người dùng chạy `critical`, `full` hay `skip`, chụp hình/quay màn hình hoặc lưu output thực tế qua `forge evidence init`, kiểm chứng bằng `forge evidence check --change <N>`, và tùy chọn xuất thành tài liệu hướng dẫn sống tại `docs/guides/<capability>.md` bằng `forge evidence publish --change <N>`.
+- **Tạo bằng chứng & Tài liệu hướng dẫn (`capture-evidence`):** Sau khi hoàn thành task, chạy `forge evidence plan --change <N>` để nhận diện loại dự án (`web`, `hybrid`, `api`, `cli`, `library`) và gom danh sách case (`P0`/`P1`/`P2`). Agent tự quyết định chụp tối đa 3–5 case tiêu biểu (`--cases`/`--max`, với `web`/`hybrid` đi từ trang chính qua cặp Desktop `1440x900` và Mobile `375x812`) HOẶC bỏ qua bằng `--mode skip --reason "<mã>: <lý do>"` (`non-visual`, `repetitive-pattern`, `trivial-tweak`, `env-blocked`), sửa ngay lỗi trong scope kèm regression test, ghi lỗi ngoài scope vào `## Incidental Findings` để báo ở Gate G5, kiểm chứng bằng `forge evidence check --change <N>`, và chạy `forge evidence publish --change <N>` cho tính năng mới.
 *Khi code lặp trên nhánh feature, chỉ chạy targeted test hoặc `forge check --fast` / `forge verify --fast`. Khi chốt merge vào `main`, chạy một lần `forge verify --change <N> --sync` + `forge check` + `forge drift --store` (hoặc cài `forge hooks install --stage pre-push`).*

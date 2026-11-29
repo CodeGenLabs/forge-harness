@@ -228,3 +228,61 @@ def test_evidence_artifact_in_schema_is_conditional(project):
     reloaded = change.find_change(project.root, "1")
     st3 = {s.id: s for s in reloaded.state(loaded)}
     assert st3["evidence"].state == change.SKIPPED
+
+
+# @covers REQ-evidence-selective-responsive
+def test_evidence_init_supports_cases_max_and_responsive_template(project, capsys):
+    project.write("package.json", json.dumps({"dependencies": {"next": "^15.0.0"}}))
+    item = change.new_change(project.root, "admin-portal", track="C")
+    spec_lines = [
+        "# Admin Portal",
+        "",
+        "## Purpose",
+        "",
+        "Manage curriculum, orders, classes, students, site, billing, and system settings.",
+        "",
+        "## ADDED Requirements",
+        "",
+    ]
+    for idx in range(1, 8):
+        spec_lines += [
+            f"### Requirement: REQ-admin-{idx} - Admin flow {idx}",
+            f"The system SHALL support admin flow {idx}.",
+            "",
+            f"#### Scenario: Primary flow {idx}",
+            f"- **WHEN** admin opens flow {idx}",
+            f"- **THEN** flow {idx} renders cleanly",
+            "",
+        ]
+    spec_file = item.root / "spec/admin/spec.md"
+    spec_file.parent.mkdir(parents=True, exist_ok=True)
+    spec_file.write_text("\n".join(spec_lines), encoding="utf-8")
+
+    # Default critical mode caps at DEFAULT_MAX_CRITICAL (5).
+    assert main(["evidence", "init", "--change", "1", "--mode", "critical",
+                 "--repo", str(project.root)]) == 0
+    wt = item.root / walkthrough.WALKTHROUGH_FILE
+    text = wt.read_text(encoding="utf-8")
+    assert "CASE-05" in text and "CASE-06" not in text
+    assert "1440x900" in text and "375x812" in text
+    assert "case-01-desktop.png" in text and "case-01-mobile.png" in text
+    assert "## Incidental Findings" in text
+
+    # --max overrides the cap.
+    assert main(["evidence", "init", "--change", "1", "--mode", "critical",
+                 "--max", "3", "--force", "--repo", str(project.root)]) == 0
+    text_max3 = wt.read_text(encoding="utf-8")
+    assert "CASE-03" in text_max3 and "CASE-04" not in text_max3
+
+    # --cases selects exact case IDs.
+    assert main(["evidence", "init", "--change", "1", "--mode", "full",
+                 "--cases", "CASE-02,CASE-06", "--force", "--repo", str(project.root)]) == 0
+    text_cases = wt.read_text(encoding="utf-8")
+    assert "CASE-02" in text_cases and "CASE-06" in text_cases
+    assert "CASE-01" not in text_cases
+
+    # Unknown case ID is refused cleanly.
+    capsys.readouterr()
+    assert main(["evidence", "init", "--change", "1", "--cases", "CASE-99",
+                 "--force", "--repo", str(project.root)]) == 2
+    assert "CASE-99" in capsys.readouterr().err

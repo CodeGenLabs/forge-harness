@@ -1,0 +1,84 @@
+{
+  "base": "afda599010640496093906ef7ef51d725ddd7923",
+  "change": "0007-autonomous-evidence-and-regression-lock",
+  "commit": "58c84f75851a4cb370bc2be5b81bd237e33033f8",
+  "failing": [],
+  "gates": {
+    "build": {
+      "reason": "`commands.build: none` - this project has no build step",
+      "status": "skipped"
+    },
+    "claim_evidence": {
+      "enforced_claims": 0,
+      "failing": [],
+      "status": "pass"
+    },
+    "claim_touch": {
+      "status": "pass",
+      "unaccounted": []
+    },
+    "debt": {
+      "fix": "until the ledger exists, look for stubs and TODOs added by this change",
+      "reason": "DEBT.md is not built yet",
+      "status": "pending"
+    },
+    "derived_fresh": {
+      "commits_behind": 0,
+      "dirty": [],
+      "status": "pass"
+    },
+    "drift": {
+      "claims": [],
+      "open": [],
+      "reason": "every claim this change touches is either fresh or has a recorded verdict",
+      "status": "pass"
+    },
+    "functional_evidence": {
+      "mode": "captured",
+      "status": "pass"
+    },
+    "lint": {
+      "reason": "`commands.lint: none` - this project has no lint step",
+      "status": "skipped"
+    },
+    "no_new_skips": {
+      "fix": "until the runner records per-test results, check the suite output for newly skipped tests",
+      "reason": "no baseline test run to compare against",
+      "status": "pending"
+    },
+    "requirement_cover": {
+      "discharged": 3,
+      "requirements": 3,
+      "status": "pass",
+      "undischarged": []
+    },
+    "tests": {
+      "cmd": ".venv\\Scripts\\python.exe scripts/test_runner.py --all -n auto",
+      "duration_ms": 185319,
+      "exit": 0,
+      "status": "pass"
+    },
+    "typecheck": {
+      "reason": "`commands.typecheck: none` - this project has no typecheck step",
+      "status": "skipped"
+    },
+    "ui": {
+      "reason": "`commands.ui: none` - this project has no ui step",
+      "status": "skipped"
+    }
+  },
+  "mode": "full",
+  "pending": [
+    "debt",
+    "no_new_skips"
+  ],
+  "skipped": [
+    "build",
+    "lint",
+    "typecheck",
+    "ui"
+  ],
+  "unproven": [],
+  "verdict": "pass",
+  "waived": []
+}

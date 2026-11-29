@@ -27,6 +27,8 @@ __all__ = [
     "ASSETS_DIR",
     "GUIDES_DIR",
     "SKIP_KEY",
+    "DEFAULT_MAX_CRITICAL",
+    "SKIP_CATEGORIES",
     "MODES",
     "EvidenceCase",
     "detect_surface",
@@ -42,6 +44,8 @@ WALKTHROUGH_FILE = "evidence/walkthrough.md"
 ASSETS_DIR = "evidence/assets"
 GUIDES_DIR = "docs/guides"
 SKIP_KEY = "skip_evidence"
+DEFAULT_MAX_CRITICAL = 5
+SKIP_CATEGORIES = ("non-visual", "repetitive-pattern", "trivial-tweak", "env-blocked")
 
 MODES = ("critical", "full", "skip")
 
@@ -382,10 +386,12 @@ def _render_walkthrough(
         else:
             lines.append("  1. Execute scenario steps.")
         if is_visual:
+            slug = c.case_id.lower()
             lines += [
                 "- **Captured Proof:**",
-                f"  ![{c.case_id} screenshot](assets/{c.case_id.lower()}.png)",
-                "  <!-- Optional clip: [recording](assets/recording.webm) -->",
+                f"  - Desktop (1440x900): ![{c.case_id} desktop](assets/{slug}-desktop.png)",
+                f"  - Mobile (375x812): ![{c.case_id} mobile](assets/{slug}-mobile.png)",
+                f"  <!-- Optional multi-step flow clip: [recording](assets/{slug}.webm) -->",
             ]
         else:
             lines += [
@@ -396,7 +402,23 @@ def _render_walkthrough(
             ]
         lines += ["- **Result:** [PASS / FAIL]", ""]
 
+    lines += [
+        "## Incidental Findings",
+        "",
+        "None.",
+    ]
+
     return "\n".join(lines).rstrip() + "\n"
+
+
+def _normalize_case_id(raw: str) -> str:
+    token = raw.strip().upper()
+    if token.isdigit():
+        return f"CASE-{int(token):02d}"
+    match = re.fullmatch(r"CASE-0*(\d+)", token)
+    if match:
+        return f"CASE-{int(match.group(1)):02d}"
+    return token
 
 
 def init_evidence(
@@ -406,6 +428,8 @@ def init_evidence(
     mode: str = "critical",
     reason: str = "",
     force: bool = False,
+    cases: list[str] | tuple[str, ...] | None = None,
+    max_cases: int | None = None,
 ) -> dict:
     """Scaffold `evidence/walkthrough.md` for chosen mode, or record `skip_evidence`."""
     if mode not in MODES:
@@ -423,16 +447,41 @@ def init_evidence(
             "path": f"{item.relative}/{change.META_FILE}",
         }
 
+    if max_cases is not None and max_cases <= 0:
+        raise ValueError("--max must be a positive integer")
+
     if SKIP_KEY in item.meta:
         item.meta.pop(SKIP_KEY, None)
         item.write_meta()
 
     plan = plan_evidence(repo, item)
     all_cases = extract_cases(repo, item)
-    if mode == "critical":
+    if cases:
+        by_id = {c.case_id: c for c in all_cases}
+        selected: list[EvidenceCase] = []
+        seen_ids: set[str] = set()
+        unknown: list[str] = []
+        for raw_id in cases:
+            cid = _normalize_case_id(raw_id)
+            if cid not in by_id:
+                unknown.append(raw_id.strip())
+                continue
+            if cid not in seen_ids:
+                seen_ids.add(cid)
+                selected.append(by_id[cid])
+        if unknown:
+            avail = ", ".join(by_id) or "none"
+            raise ValueError(f"unknown case ID(s): {', '.join(unknown)}; available: {avail}")
+        if max_cases is not None:
+            selected = selected[:max_cases]
+    elif mode == "critical":
         selected = [c for c in all_cases if c.priority == "P0"] or list(all_cases)
+        limit = DEFAULT_MAX_CRITICAL if max_cases is None else max_cases
+        selected = selected[:limit]
     else:
         selected = list(all_cases)
+        if max_cases is not None:
+            selected = selected[:max_cases]
 
     target = item.root / WALKTHROUGH_FILE
     if target.exists() and not force:

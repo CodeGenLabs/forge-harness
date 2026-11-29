@@ -203,6 +203,11 @@ def test_antigravity_host_rules_include_swarm_protocol(project, tmp_path):
     assert "share" in text
     assert "@verifier" in text
     assert "G5" in text
+    assert "non-visual" in text
+    assert "repetitive-pattern" in text
+    assert "375x812" in text
+    assert "Incidental Findings" in text
+    assert "capture-evidence" in text
 
     # Global Antigravity install exports the exact same rules content.
     fake_home = tmp_path / "home"

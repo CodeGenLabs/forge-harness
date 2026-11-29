@@ -1,0 +1,5 @@
+created: '2026-11-29'
+skip_flow: CLI harness, verification gate, and skill procedure change with no browser UI screen
+title: autonomous-evidence-and-regression-lock
+track: C
+workflow: feature

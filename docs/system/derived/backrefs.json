@@ -3,7 +3,7 @@
   "data": {
     "by_id": {
       "PIT-build-before-parallel-verify": [
-        "src/forge/verify.py:321"
+        "src/forge/verify.py:322"
       ],
       "PIT-bullet-continuation-lines": [
         "src/forge/change.py:246"
@@ -16,7 +16,7 @@
       ]
     }
   },
-  "generated_from_commit": "02011c04658b19f03e4d4512ef52e7fbc06d05f7",
+  "generated_from_commit": "58c84f75851a4cb370bc2be5b81bd237e33033f8",
   "generator": "forge sync derived",
   "tool": "forge"
 }

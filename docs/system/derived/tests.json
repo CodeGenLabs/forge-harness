@@ -11,6 +11,9 @@
       "REQ-drift-store-scan": [
         "tests/test_anchor_store.py::test_a_fresh_store_reports_every_claim_fresh"
       ],
+      "REQ-evidence-selective-responsive": [
+        "tests/test_walkthrough.py::test_evidence_init_supports_cases_max_and_responsive_template"
+      ],
       "REQ-guard-command-safety": [
         "tests/test_guard.py::test_commit_on_protected_main_branch_is_blocked",
         "tests/test_guard.py::test_destructive_git_and_fs_commands_are_blocked",
@@ -61,6 +64,9 @@
       ],
       "REQ-ui-ux-theme-i18n-mobile-gates": [
         "tests/test_skills.py::test_ui_ux_theme_i18n_mobile_gates"
+      ],
+      "REQ-verify-functional-evidence": [
+        "tests/test_lifecycle.py::test_functional_evidence_condition_gates_full_verify_and_skips_in_fast"
       ],
       "REQ-verify-parallel-commands": [
         "tests/test_lifecycle.py::test_verify_finishes_build_before_starting_tests",
@@ -2077,44 +2083,44 @@
           },
           {
             "covers": [],
-            "line": 213,
+            "line": 218,
             "name": "test_codex_host_is_alias_for_agents_md"
           },
           {
             "covers": [],
-            "line": 221,
+            "line": 226,
             "name": "test_forge_install_cli"
           },
           {
             "covers": [],
-            "line": 230,
+            "line": 235,
             "name": "test_forge_install_all_hosts_default"
           },
           {
             "covers": [
               "REQ-skill-global-install"
             ],
-            "line": 245,
+            "line": 250,
             "name": "test_forge_install_global_and_init_no_skills"
           },
           {
             "covers": [],
-            "line": 279,
+            "line": 284,
             "name": "test_an_unedited_copy_reads_as_a_copy"
           },
           {
             "covers": [],
-            "line": 283,
+            "line": 288,
             "name": "test_an_edited_copy_reads_as_stale"
           },
           {
             "covers": [],
-            "line": 292,
+            "line": 297,
             "name": "test_line_endings_alone_are_not_a_difference"
           },
           {
             "covers": [],
-            "line": 303,
+            "line": 308,
             "name": "test_this_repository_owns_its_skills"
           }
         ],
@@ -2621,242 +2627,249 @@
           },
           {
             "covers": [],
-            "line": 163,
+            "line": 165,
             "name": "test_the_default_table_matches_the_architecture_document"
           },
           {
             "covers": [],
-            "line": 181,
+            "line": 183,
             "name": "test_the_claim_touch_check_is_advisory_early_and_blocking_late"
           },
           {
             "covers": [],
-            "line": 189,
+            "line": 191,
             "name": "test_a_project_can_replace_the_table"
           },
           {
             "covers": [],
-            "line": 198,
+            "line": 200,
             "name": "test_an_unimplemented_check_never_passes_silently"
           },
           {
             "covers": [],
-            "line": 213,
+            "line": 215,
             "name": "test_an_unimplemented_check_does_not_block_either"
           },
           {
             "covers": [],
-            "line": 219,
+            "line": 221,
             "name": "test_a_non_blocking_gate_still_reports_what_it_found"
           },
           {
             "covers": [],
-            "line": 228,
+            "line": 230,
             "name": "test_the_same_check_at_a_later_point_does_block"
           },
           {
             "covers": [],
-            "line": 245,
+            "line": 247,
             "name": "test_an_unknown_point_is_a_usage_error"
           },
           {
             "covers": [],
-            "line": 251,
+            "line": 253,
             "name": "test_a_change_scoped_check_without_a_change_says_so"
           },
           {
             "covers": [],
-            "line": 261,
+            "line": 263,
             "name": "test_spec_post_blocks_until_a_delta_exists"
           },
           {
             "covers": [],
-            "line": 266,
+            "line": 268,
             "name": "test_spec_post_accepts_a_named_skip"
           },
           {
             "covers": [],
-            "line": 278,
+            "line": 280,
             "name": "test_sync_pre_blocks_until_every_claim_is_accounted_for"
           },
           {
             "covers": [],
-            "line": 288,
+            "line": 290,
             "name": "test_impact_post_reports_the_same_finding_without_blocking"
           },
           {
             "covers": [],
-            "line": 297,
+            "line": 299,
             "name": "test_analyze_post_blocks_until_tasks_discharge_the_requirements"
           },
           {
             "covers": [],
-            "line": 306,
+            "line": 308,
             "name": "test_a_task_naming_no_requirement_blocks"
           },
           {
             "covers": [],
-            "line": 315,
+            "line": 317,
             "name": "test_a_chore_task_needs_no_requirement"
           },
           {
             "covers": [],
-            "line": 321,
+            "line": 323,
             "name": "test_converge_post_blocks_on_a_dirty_tree"
           },
           {
             "covers": [],
-            "line": 327,
+            "line": 329,
             "name": "test_converge_post_passes_on_a_clean_tree"
           },
           {
             "covers": [],
-            "line": 336,
+            "line": 338,
             "name": "test_verify_records_every_condition_not_just_the_tests"
           },
           {
             "covers": [],
-            "line": 341,
+            "line": 343,
             "name": "test_an_undeclared_command_is_unavailable_and_blocks_the_verdict"
           },
           {
             "covers": [],
-            "line": 350,
+            "line": 352,
             "name": "test_ui_is_a_condition_of_its_own"
           },
           {
             "covers": [],
-            "line": 377,
+            "line": 379,
             "name": "test_a_kernel_owed_condition_is_pending_and_does_not_block"
           },
           {
             "covers": [],
-            "line": 389,
+            "line": 391,
             "name": "test_a_clean_ledger_passes_the_drift_condition"
           },
           {
             "covers": [],
-            "line": 397,
+            "line": 399,
             "name": "test_an_undischarged_requirement_fails_verification"
           },
           {
             "covers": [],
-            "line": 404,
+            "line": 406,
             "name": "test_a_tagged_test_discharges_it"
           },
           {
             "covers": [],
-            "line": 414,
+            "line": 416,
             "name": "test_a_failing_command_fails_the_verdict_and_keeps_its_output"
           },
           {
             "covers": [],
-            "line": 425,
+            "line": 427,
             "name": "test_an_unaccounted_claim_fails_verification"
           },
           {
             "covers": [],
-            "line": 439,
+            "line": 441,
             "name": "test_no_run_records_the_commands_as_unproven"
           },
           {
             "covers": [],
-            "line": 445,
+            "line": 447,
             "name": "test_a_waiver_is_recorded_in_the_report"
           },
           {
             "covers": [],
-            "line": 451,
+            "line": 453,
             "name": "test_verify_writes_the_report"
           },
           {
             "covers": [],
-            "line": 459,
+            "line": 461,
             "name": "test_verify_post_reads_the_report"
           },
           {
             "covers": [],
-            "line": 474,
+            "line": 476,
             "name": "test_archive_refuses_without_a_passing_verification"
           },
           {
             "covers": [],
-            "line": 481,
+            "line": 483,
             "name": "test_archive_folds_then_moves"
           },
           {
             "covers": [],
-            "line": 492,
+            "line": 494,
             "name": "test_archive_dry_run_changes_nothing"
           },
           {
             "covers": [],
-            "line": 501,
+            "line": 503,
             "name": "test_force_records_which_blockers_were_overridden"
           },
           {
             "covers": [],
-            "line": 511,
+            "line": 513,
             "name": "test_an_archived_number_is_never_reused"
           },
           {
             "covers": [],
-            "line": 518,
+            "line": 520,
             "name": "test_archive_folds_inline_code_tokens_and_passes_check"
           },
           {
             "covers": [],
-            "line": 540,
+            "line": 542,
             "name": "test_archive_refuses_bare_placeholder_even_with_force"
           },
           {
             "covers": [],
-            "line": 557,
+            "line": 559,
             "name": "test_the_archive_is_not_a_citation"
           },
           {
             "covers": [],
-            "line": 586,
+            "line": 588,
             "name": "test_the_acceptance_case"
           },
           {
             "covers": [],
-            "line": 633,
+            "line": 635,
             "name": "test_a_folded_requirement_is_not_a_dangling_reference"
           },
           {
             "covers": [],
-            "line": 646,
+            "line": 648,
             "name": "test_verify_with_amend_auto_syncs_and_amends"
           },
           {
             "covers": [],
-            "line": 664,
+            "line": 666,
             "name": "test_archive_auto_syncs_and_restamps"
           },
           {
             "covers": [],
-            "line": 676,
+            "line": 678,
             "name": "test_archive_with_amend"
           },
           {
             "covers": [
               "REQ-verify-parallel-commands"
             ],
-            "line": 692,
+            "line": 694,
             "name": "test_verify_runs_commands_and_records_duration_ms"
           },
           {
             "covers": [
               "REQ-verify-parallel-commands"
             ],
-            "line": 704,
+            "line": 706,
             "name": "test_verify_finishes_build_before_starting_tests"
           },
           {
             "covers": [],
-            "line": 720,
+            "line": 722,
             "name": "test_verify_fast_uses_test_fast_and_skips_ui_and_derived"
+          },
+          {
+            "covers": [
+              "REQ-verify-functional-evidence"
+            ],
+            "line": 755,
+            "name": "test_functional_evidence_condition_gates_full_verify_and_skips_in_fast"
           }
         ],
         "untagged": 46
@@ -3748,27 +3761,27 @@
           },
           {
             "covers": [],
-            "line": 668,
+            "line": 669,
             "name": "test_a_project_with_no_skills_gets_the_packaged_set"
           },
           {
             "covers": [],
-            "line": 675,
+            "line": 676,
             "name": "test_a_project_copy_wins_whole"
           },
           {
             "covers": [],
-            "line": 682,
+            "line": 683,
             "name": "test_an_unmodified_copy_needs_no_local_scenarios"
           },
           {
             "covers": [],
-            "line": 694,
+            "line": 695,
             "name": "test_an_edited_copy_owes_its_own_scenarios"
           },
           {
             "covers": [],
-            "line": 708,
+            "line": 709,
             "name": "test_this_repository_is_not_exempt_from_testing_its_own_skills"
           }
         ],
@@ -4449,15 +4462,22 @@
             "covers": [],
             "line": 214,
             "name": "test_evidence_artifact_in_schema_is_conditional"
+          },
+          {
+            "covers": [
+              "REQ-evidence-selective-responsive"
+            ],
+            "line": 234,
+            "name": "test_evidence_init_supports_cases_max_and_responsive_template"
           }
         ],
         "untagged": 6
       }
     },
-    "tagged_tests": 28,
-    "total_tests": 825
+    "tagged_tests": 30,
+    "total_tests": 827
   },
-  "generated_from_commit": "81978597a6b3006222ca1e1f8c65c036dfe736d3",
+  "generated_from_commit": "58c84f75851a4cb370bc2be5b81bd237e33033f8",
   "generator": "forge sync derived",
   "tool": "forge"
 }

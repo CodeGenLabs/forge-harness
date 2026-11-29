@@ -145,9 +145,11 @@ remaining tasks in `tasks.md` without pausing between tasks:
 2. Execute the disciplined cycle (declare scope, write failing test, pass it, refactor).
 3. Tick the task checkbox and verify scope with `forge check --fast --change <n>`.
 4. Proceed immediately to the next task.
-5. After all tasks pass, run `capture-evidence` (confirm case scope with the
-   user before capturing screenshots, recordings, or output, and optionally
-   publish a living guide under `docs/guides/`).
+5. After all tasks pass, run `capture-evidence` autonomously (capture 3-5
+   representative cases with desktop and mobile proof for visual changes or record
+   `skip_evidence` using one of `non-visual`, `repetitive-pattern`, `trivial-tweak`,
+   or `env-blocked`, triage any incidental defects, and publish `docs/guides/` for
+   new user-facing capabilities).
 6. Once ready to integrate/merge, run full `forge verify --change <n> --sync`
    once at the Merge Gate and stop at Gate G5.
 

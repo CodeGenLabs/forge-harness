@@ -2464,6 +2464,9 @@ def build_parser() -> argparse.ArgumentParser:
     ev_init.add_argument("--mode", default="critical", choices=list(walkthrough.MODES),
                          help="critical (P0 only), full (all cases), or skip (requires --reason)")
     ev_init.add_argument("--reason", default="", help="why evidence capture was skipped")
+    ev_init.add_argument("--cases", default="", help="comma-separated case IDs to capture (e.g. CASE-01,CASE-03)")
+    ev_init.add_argument("--max", dest="max_cases", type=int, default=None,
+                         help="maximum number of cases to include (default 5 in critical mode)")
     ev_init.add_argument("--force", action="store_true", help="overwrite existing walkthrough.md")
     ev_init.add_argument("--repo", type=Path, default=Path.cwd())
     ev_init.add_argument("--json", action="store_true")
@@ -2514,9 +2517,11 @@ def _cmd_evidence(args: argparse.Namespace) -> int:
         return _EXIT_OK
 
     if action == "init":
+        selected_cases = [c.strip() for c in args.cases.split(",") if c.strip()] if args.cases else None
         try:
             payload = walkthrough.init_evidence(
                 repo, item, mode=args.mode, reason=args.reason, force=args.force,
+                cases=selected_cases, max_cases=args.max_cases,
             )
         except (ValueError, FileExistsError) as exc:
             print(f"forge: {exc}", file=sys.stderr)
