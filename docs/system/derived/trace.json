@@ -188,9 +188,7 @@
           "src/forge/verify.py:322"
         ],
         "candidate": false,
-        "changes": [
-          "0007-autonomous-evidence-and-regression-lock"
-        ],
+        "changes": [],
         "defined_in": "docs/system/pitfalls.md:99",
         "evidence": [
           "test:tests/test_lifecycle.py::test_verify_finishes_build_before_starting_tests"
@@ -372,9 +370,7 @@
           "src/forge/validate.py:253"
         ],
         "candidate": false,
-        "changes": [
-          "0007-autonomous-evidence-and-regression-lock"
-        ],
+        "changes": [],
         "defined_in": "docs/system/pitfalls.md:81",
         "evidence": [
           "test:tests/test_lifecycle.py::test_archive_refuses_bare_placeholder_even_with_force"
@@ -470,9 +466,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0007-autonomous-evidence-and-regression-lock"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:99",
         "evidence": [],
         "governed_by": [],
@@ -546,9 +540,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0007-autonomous-evidence-and-regression-lock"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:11",
         "evidence": [],
         "governed_by": [],
@@ -843,9 +835,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0007-autonomous-evidence-and-regression-lock"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:75",
         "evidence": [],
         "governed_by": [],
@@ -901,7 +891,7 @@
       "tests_total": 827
     }
   },
-  "generated_from_commit": "30c397165555184f21de81959ad347046918a1d7",
+  "generated_from_commit": "566d64d7d35d892197dfe6c800adb8a2d070d4fb",
   "generator": "forge sync derived",
   "tool": "forge"
 }
