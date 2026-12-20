@@ -64,6 +64,7 @@
         "src/forge/trace.py"
       ],
       "src/forge/evidence.py": [
+        "src/forge/config.py",
         "src/forge/store.py"
       ],
       "src/forge/gates.py": [
@@ -236,8 +237,10 @@
         "src/forge/verify.py"
       ],
       "tests/test_evidence.py": [
+        "src/forge/__init__.py",
         "src/forge/evidence.py",
-        "src/forge/store.py"
+        "src/forge/store.py",
+        "src/forge/verify.py"
       ],
       "tests/test_fingerprint.py": [
         "src/forge/__init__.py",
@@ -325,6 +328,11 @@
       "tests/test_perturbations.py": [
         "src/forge/fingerprint.py"
       ],
+      "tests/test_phase_one.py": [
+        "src/forge/__init__.py",
+        "src/forge/cli.py",
+        "src/forge/hosts.py"
+      ],
       "tests/test_reconcile.py": [
         "src/forge/__init__.py",
         "src/forge/cli.py",
@@ -401,7 +409,7 @@
         "src/forge/skills.py"
       ]
     },
-    "files_with_imports": 58,
+    "files_with_imports": 59,
     "reverse": {
       "src/forge/__init__.py": [
         "src/forge/anchor.py",
@@ -431,6 +439,7 @@
         "tests/test_deps.py",
         "tests/test_derive.py",
         "tests/test_docs_conformance.py",
+        "tests/test_evidence.py",
         "tests/test_fingerprint.py",
         "tests/test_gitio.py",
         "tests/test_guard.py",
@@ -442,6 +451,7 @@
         "tests/test_ledger.py",
         "tests/test_lifecycle.py",
         "tests/test_lifecycle_repairs.py",
+        "tests/test_phase_one.py",
         "tests/test_reconcile.py",
         "tests/test_report.py",
         "tests/test_scaffold.py",
@@ -513,6 +523,7 @@
         "tests/test_ledger.py",
         "tests/test_lifecycle.py",
         "tests/test_lifecycle_repairs.py",
+        "tests/test_phase_one.py",
         "tests/test_reconcile.py",
         "tests/test_report.py",
         "tests/test_scaffold.py",
@@ -526,6 +537,7 @@
         "src/forge/bootstrap.py",
         "src/forge/cli.py",
         "src/forge/derive.py",
+        "src/forge/evidence.py",
         "src/forge/gates.py",
         "src/forge/guard.py",
         "src/forge/impact.py",
@@ -613,6 +625,7 @@
         "src/forge/cli.py",
         "tests/test_docs_conformance.py",
         "tests/test_hosts.py",
+        "tests/test_phase_one.py",
         "tests/test_skill_companions.py"
       ],
       "src/forge/impact.py": [
@@ -716,6 +729,7 @@
       "src/forge/verify.py": [
         "src/forge/gates.py",
         "tests/test_docs_conformance.py",
+        "tests/test_evidence.py",
         "tests/test_impact.py",
         "tests/test_lifecycle.py",
         "tests/test_lifecycle_repairs.py"
@@ -728,7 +742,7 @@
     "tool": "forge",
     "unresolved_imports": 0
   },
-  "generated_from_commit": "58c84f75851a4cb370bc2be5b81bd237e33033f8",
+  "generated_from_commit": "1c6200c15a192d19133631e1d7a77d49cfa0d81f",
   "generator": "forge sync derived",
   "tool": "forge"
 }

@@ -3,10 +3,10 @@
   "data": {
     "by_id": {
       "PIT-build-before-parallel-verify": [
-        "src/forge/verify.py:322"
+        "src/forge/verify.py:470"
       ],
       "PIT-bullet-continuation-lines": [
-        "src/forge/change.py:246"
+        "src/forge/change.py:248"
       ],
       "PIT-precommit-must-not-run-tests": [
         "src/forge/hooks.py:138"
@@ -16,7 +16,7 @@
       ]
     }
   },
-  "generated_from_commit": "58c84f75851a4cb370bc2be5b81bd237e33033f8",
+  "generated_from_commit": "1c6200c15a192d19133631e1d7a77d49cfa0d81f",
   "generator": "forge sync derived",
   "tool": "forge"
 }

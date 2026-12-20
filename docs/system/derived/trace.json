@@ -182,13 +182,15 @@
           "src/forge/verify.py"
         ],
         "anchors": [
-          "src/forge/verify.py#verify@d3096ee138"
+          "src/forge/verify.py#verify@1c6200c15a"
         ],
         "back_references": [
-          "src/forge/verify.py:322"
+          "src/forge/verify.py:470"
         ],
         "candidate": false,
-        "changes": [],
+        "changes": [
+          "0016-phase-one-integration"
+        ],
         "defined_in": "docs/system/pitfalls.md:99",
         "evidence": [
           "test:tests/test_lifecycle.py::test_verify_finishes_build_before_starting_tests"
@@ -215,7 +217,7 @@
           "src/forge/bootstrap.py#_bullets@cd62b56feb"
         ],
         "back_references": [
-          "src/forge/change.py:246"
+          "src/forge/change.py:248"
         ],
         "candidate": false,
         "changes": [],
@@ -370,7 +372,9 @@
           "src/forge/validate.py:253"
         ],
         "candidate": false,
-        "changes": [],
+        "changes": [
+          "0016-phase-one-integration"
+        ],
         "defined_in": "docs/system/pitfalls.md:81",
         "evidence": [
           "test:tests/test_lifecycle.py::test_archive_refuses_bare_placeholder_even_with_force"
@@ -388,6 +392,62 @@
         "supersedes": null,
         "tests": [],
         "title": "Gates and permanent-store checks must share one validator"
+      },
+      "REQ-change-atomic-open": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0016-phase-one-integration"
+        ],
+        "defined_in": "changes/0016-phase-one-integration/spec/workflow/spec.md:3",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-change-atomic-open",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_change.py::test_atomic_open_preserves_checkout",
+          "tests/test_change.py::test_atomic_open_respects_sibling_worktree_number",
+          "tests/test_change.py::test_atomic_recovery_checks_head_before_rollback"
+        ],
+        "title": "Isolated change creation"
+      },
+      "REQ-ci-lifecycle": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0016-phase-one-integration"
+        ],
+        "defined_in": "changes/0016-phase-one-integration/spec/workflow/spec.md:148",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-ci-lifecycle",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_ci_lifecycle.py::test_lifecycle_rejects_a_green_report_without_test_execution",
+          "tests/test_ci_lifecycle.py::test_lifecycle_rejects_the_wrong_blocker_and_logs_it",
+          "tests/test_ci_lifecycle.py::test_lifecycle_runs_and_saves_a_log_in_each_matrix_cell"
+        ],
+        "title": "Exercise the real CLI from change creation through archive preview"
       },
       "REQ-drift-changed-only": {
         "anchor_paths": [],
@@ -516,7 +576,9 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [],
+        "changes": [
+          "0016-phase-one-integration"
+        ],
         "defined_in": "docs/system/specs/guard/spec.md:26",
         "evidence": [],
         "governed_by": [],
@@ -531,6 +593,17 @@
         "status": null,
         "supersedes": null,
         "tests": [
+          "tests/test_guard.py::test_active_task_ambiguous_change",
+          "tests/test_guard.py::test_active_task_canonical_paths",
+          "tests/test_guard.py::test_active_task_corrupt_state_and_rejected_command",
+          "tests/test_guard.py::test_active_task_exact_file_does_not_grant_descendants",
+          "tests/test_guard.py::test_active_task_independent_worktrees",
+          "tests/test_guard.py::test_active_task_missing_scope_blocks_source_only",
+          "tests/test_guard.py::test_active_task_never_unions_scopes",
+          "tests/test_guard.py::test_active_task_rejects_metadata_and_wrong_drive",
+          "tests/test_guard.py::test_active_task_revalidate",
+          "tests/test_guard.py::test_active_task_segment_globs",
+          "tests/test_guard.py::test_active_task_symlink_escape",
           "tests/test_guard.py::test_path_guard_enforces_declared_task_scopes"
         ],
         "title": "Path guard enforces declared task file scopes"
@@ -559,6 +632,33 @@
           "tests/test_hosts.py::test_antigravity_host_writes_rules"
         ],
         "title": "Antigravity host export installs autonomous operating rules"
+      },
+      "REQ-host-skill-command": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0016-phase-one-integration"
+        ],
+        "defined_in": "changes/0016-phase-one-integration/spec/skills/spec.md:3",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-host-skill-command",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_hosts.py::test_packaged_pointer_command_runs",
+          "tests/test_hosts.py::test_pointer_preserves_local_skill_path"
+        ],
+        "title": "Executable packaged skill instructions"
       },
       "REQ-impact-track-b-inline": {
         "anchor_paths": [],
@@ -607,6 +707,89 @@
           "tests/test_skills.py::test_interface_skill_points_to_ui_ux_and_probe"
         ],
         "title": "The interface contract names the procedure"
+      },
+      "REQ-phase-one": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0016-phase-one-integration"
+        ],
+        "defined_in": "changes/0016-phase-one-integration/spec/workflow/spec.md:186",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-phase-one",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_phase_one.py::test_phase_one_pointer_and_guard_cli_surfaces_coexist"
+        ],
+        "title": "Shared CLI compatibility"
+      },
+      "REQ-portable-python-command": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0016-phase-one-integration"
+        ],
+        "defined_in": "changes/0016-phase-one-integration/spec/workflow/spec.md:107",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-portable-python-command",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_evidence.py::test_portable_python_evidence_literal_target",
+          "tests/test_evidence.py::test_portable_python_fallback_exit_and_timeout",
+          "tests/test_evidence.py::test_portable_python_invalid_and_legacy",
+          "tests/test_evidence.py::test_portable_python_project_venv_and_arguments"
+        ],
+        "title": "Portable Python commands"
+      },
+      "REQ-portable-test-runner": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0016-phase-one-integration"
+        ],
+        "defined_in": "changes/0016-phase-one-integration/spec/workflow/spec.md:135",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-portable-test-runner",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_evidence.py::test_portable_runner_fast_targets_and_all_select_full_suite",
+          "tests/test_evidence.py::test_portable_runner_with_xdist_keeps_worker_options",
+          "tests/test_evidence.py::test_portable_runner_without_xdist_filters_worker_options"
+        ],
+        "title": "Preserve test selection across systems"
       },
       "REQ-skill-companions-ship": {
         "anchor_paths": [],
@@ -854,6 +1037,38 @@
         ],
         "title": "Full verification enforces functional evidence or reasoned skip"
       },
+      "REQ-verify-input-freshness": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0016-phase-one-integration"
+        ],
+        "defined_in": "changes/0016-phase-one-integration/spec/workflow/spec.md:31",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-verify-input-freshness",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_lifecycle.py::test_freshness_committed_source",
+          "tests/test_lifecycle.py::test_freshness_during_verification",
+          "tests/test_lifecycle.py::test_freshness_force_records_stale",
+          "tests/test_lifecycle.py::test_freshness_ignored_local_config",
+          "tests/test_lifecycle.py::test_freshness_invalid_reports",
+          "tests/test_lifecycle.py::test_freshness_publication",
+          "tests/test_lifecycle.py::test_freshness_workspace"
+        ],
+        "title": "Bind full verification to its inputs"
+      },
       "REQ-verify-parallel-commands": {
         "anchor_paths": [],
         "anchors": [],
@@ -878,6 +1093,42 @@
           "tests/test_lifecycle.py::test_verify_runs_commands_and_records_duration_ms"
         ],
         "title": "Verification runs build first, then independent commands concurrently, and records duration"
+      },
+      "REQ-verify-pending-policy": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0016-phase-one-integration"
+        ],
+        "defined_in": "changes/0016-phase-one-integration/spec/workflow/spec.md:64",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-verify-pending-policy",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_config.py::test_pending_policy_defaults_to_no_required_pending",
+          "tests/test_config.py::test_pending_policy_rejects_invalid_values",
+          "tests/test_config.py::test_pending_policy_trims_sorts_and_deduplicates",
+          "tests/test_lifecycle.py::test_pending_policy_advisory_and_legacy",
+          "tests/test_lifecycle.py::test_pending_policy_conflicting_waiver",
+          "tests/test_lifecycle.py::test_pending_policy_fail_precedence",
+          "tests/test_lifecycle.py::test_pending_policy_fast_and_stale",
+          "tests/test_lifecycle.py::test_pending_policy_invalid",
+          "tests/test_lifecycle.py::test_pending_policy_optional_waiver",
+          "tests/test_lifecycle.py::test_pending_policy_rejects_claim_of_unmeasured_pass",
+          "tests/test_lifecycle.py::test_pending_policy_required"
+        ],
+        "title": "Explicit decisions for pending checks"
       }
     },
     "summary": {
@@ -885,13 +1136,13 @@
       "claims": 10,
       "dangling_references": [],
       "decisions": 1,
-      "ids_indexed": 33,
+      "ids_indexed": 41,
       "invariants_without_tests": [],
-      "tests_tagged": 30,
-      "tests_total": 827
+      "tests_tagged": 75,
+      "tests_total": 872
     }
   },
-  "generated_from_commit": "8c8e90856bed352d756ca29b70dd83e41979810d",
+  "generated_from_commit": "bbc827ec0cf1a3e0ba2dc65126e9a242ab6cd3f5",
   "generator": "forge sync derived",
   "tool": "forge"
 }

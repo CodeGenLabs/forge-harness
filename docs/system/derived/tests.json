@@ -2,6 +2,16 @@
   "$schema": "forge/derived/v1",
   "data": {
     "covers_index": {
+      "REQ-change-atomic-open": [
+        "tests/test_change.py::test_atomic_open_preserves_checkout",
+        "tests/test_change.py::test_atomic_open_respects_sibling_worktree_number",
+        "tests/test_change.py::test_atomic_recovery_checks_head_before_rollback"
+      ],
+      "REQ-ci-lifecycle": [
+        "tests/test_ci_lifecycle.py::test_lifecycle_rejects_a_green_report_without_test_execution",
+        "tests/test_ci_lifecycle.py::test_lifecycle_rejects_the_wrong_blocker_and_logs_it",
+        "tests/test_ci_lifecycle.py::test_lifecycle_runs_and_saves_a_log_in_each_matrix_cell"
+      ],
       "REQ-drift-changed-only": [
         "tests/test_anchor_store.py::test_the_filter_keeps_claims_anchoring_a_changed_file"
       ],
@@ -20,17 +30,46 @@
         "tests/test_guard.py::test_safe_commands_pass"
       ],
       "REQ-guard-task-scope": [
+        "tests/test_guard.py::test_active_task_ambiguous_change",
+        "tests/test_guard.py::test_active_task_canonical_paths",
+        "tests/test_guard.py::test_active_task_corrupt_state_and_rejected_command",
+        "tests/test_guard.py::test_active_task_exact_file_does_not_grant_descendants",
+        "tests/test_guard.py::test_active_task_independent_worktrees",
+        "tests/test_guard.py::test_active_task_missing_scope_blocks_source_only",
+        "tests/test_guard.py::test_active_task_never_unions_scopes",
+        "tests/test_guard.py::test_active_task_rejects_metadata_and_wrong_drive",
+        "tests/test_guard.py::test_active_task_revalidate",
+        "tests/test_guard.py::test_active_task_segment_globs",
+        "tests/test_guard.py::test_active_task_symlink_escape",
         "tests/test_guard.py::test_path_guard_enforces_declared_task_scopes"
       ],
       "REQ-host-antigravity-rules": [
         "tests/test_hosts.py::test_antigravity_host_rules_include_swarm_protocol",
         "tests/test_hosts.py::test_antigravity_host_writes_rules"
       ],
+      "REQ-host-skill-command": [
+        "tests/test_hosts.py::test_packaged_pointer_command_runs",
+        "tests/test_hosts.py::test_pointer_preserves_local_skill_path"
+      ],
       "REQ-impact-track-b-inline": [
         "tests/test_impact.py::test_track_b_change_reads_claims_touched_from_proposal_md"
       ],
       "REQ-interface-points-to-ui-ux": [
         "tests/test_skills.py::test_interface_skill_points_to_ui_ux_and_probe"
+      ],
+      "REQ-phase-one": [
+        "tests/test_phase_one.py::test_phase_one_pointer_and_guard_cli_surfaces_coexist"
+      ],
+      "REQ-portable-python-command": [
+        "tests/test_evidence.py::test_portable_python_evidence_literal_target",
+        "tests/test_evidence.py::test_portable_python_fallback_exit_and_timeout",
+        "tests/test_evidence.py::test_portable_python_invalid_and_legacy",
+        "tests/test_evidence.py::test_portable_python_project_venv_and_arguments"
+      ],
+      "REQ-portable-test-runner": [
+        "tests/test_evidence.py::test_portable_runner_fast_targets_and_all_select_full_suite",
+        "tests/test_evidence.py::test_portable_runner_with_xdist_keeps_worker_options",
+        "tests/test_evidence.py::test_portable_runner_without_xdist_filters_worker_options"
       ],
       "REQ-skill-companions-ship": [
         "tests/test_skill_companions.py::test_a_copy_host_exports_companions",
@@ -68,9 +107,31 @@
       "REQ-verify-functional-evidence": [
         "tests/test_lifecycle.py::test_functional_evidence_condition_gates_full_verify_and_skips_in_fast"
       ],
+      "REQ-verify-input-freshness": [
+        "tests/test_lifecycle.py::test_freshness_committed_source",
+        "tests/test_lifecycle.py::test_freshness_during_verification",
+        "tests/test_lifecycle.py::test_freshness_force_records_stale",
+        "tests/test_lifecycle.py::test_freshness_ignored_local_config",
+        "tests/test_lifecycle.py::test_freshness_invalid_reports",
+        "tests/test_lifecycle.py::test_freshness_publication",
+        "tests/test_lifecycle.py::test_freshness_workspace"
+      ],
       "REQ-verify-parallel-commands": [
         "tests/test_lifecycle.py::test_verify_finishes_build_before_starting_tests",
         "tests/test_lifecycle.py::test_verify_runs_commands_and_records_duration_ms"
+      ],
+      "REQ-verify-pending-policy": [
+        "tests/test_config.py::test_pending_policy_defaults_to_no_required_pending",
+        "tests/test_config.py::test_pending_policy_rejects_invalid_values",
+        "tests/test_config.py::test_pending_policy_trims_sorts_and_deduplicates",
+        "tests/test_lifecycle.py::test_pending_policy_advisory_and_legacy",
+        "tests/test_lifecycle.py::test_pending_policy_conflicting_waiver",
+        "tests/test_lifecycle.py::test_pending_policy_fail_precedence",
+        "tests/test_lifecycle.py::test_pending_policy_fast_and_stale",
+        "tests/test_lifecycle.py::test_pending_policy_invalid",
+        "tests/test_lifecycle.py::test_pending_policy_optional_waiver",
+        "tests/test_lifecycle.py::test_pending_policy_rejects_claim_of_unmeasured_pass",
+        "tests/test_lifecycle.py::test_pending_policy_required"
       ]
     },
     "files": {
@@ -766,9 +827,57 @@
             "covers": [],
             "line": 358,
             "name": "test_change_new_creates_and_switches_branch"
+          },
+          {
+            "covers": [
+              "REQ-change-atomic-open"
+            ],
+            "line": 385,
+            "name": "test_atomic_open_preserves_checkout"
+          },
+          {
+            "covers": [
+              "REQ-change-atomic-open"
+            ],
+            "line": 422,
+            "name": "test_atomic_open_respects_sibling_worktree_number"
+          },
+          {
+            "covers": [
+              "REQ-change-atomic-open"
+            ],
+            "line": 431,
+            "name": "test_atomic_recovery_checks_head_before_rollback"
           }
         ],
         "untagged": 34
+      },
+      "tests/test_ci_lifecycle.py": {
+        "language": "python",
+        "tests": [
+          {
+            "covers": [
+              "REQ-ci-lifecycle"
+            ],
+            "line": 17,
+            "name": "test_lifecycle_runs_and_saves_a_log_in_each_matrix_cell"
+          },
+          {
+            "covers": [
+              "REQ-ci-lifecycle"
+            ],
+            "line": 44,
+            "name": "test_lifecycle_rejects_the_wrong_blocker_and_logs_it"
+          },
+          {
+            "covers": [
+              "REQ-ci-lifecycle"
+            ],
+            "line": 54,
+            "name": "test_lifecycle_rejects_a_green_report_without_test_execution"
+          }
+        ],
+        "untagged": 0
       },
       "tests/test_claim_granularity.py": {
         "language": "python",
@@ -1089,6 +1198,27 @@
             "covers": [],
             "line": 120,
             "name": "test_workflow_verify_on_merge_only_defaults_true_and_can_be_disabled"
+          },
+          {
+            "covers": [
+              "REQ-verify-pending-policy"
+            ],
+            "line": 131,
+            "name": "test_pending_policy_defaults_to_no_required_pending"
+          },
+          {
+            "covers": [
+              "REQ-verify-pending-policy"
+            ],
+            "line": 138,
+            "name": "test_pending_policy_trims_sorts_and_deduplicates"
+          },
+          {
+            "covers": [
+              "REQ-verify-pending-policy"
+            ],
+            "line": 157,
+            "name": "test_pending_policy_rejects_invalid_values"
           }
         ],
         "untagged": 12
@@ -1576,8 +1706,57 @@
           },
           {
             "covers": [],
-            "line": 144,
+            "line": 156,
             "name": "test_test_runner_explicit_target_does_not_expand_git_diff"
+          },
+          {
+            "covers": [
+              "REQ-portable-test-runner"
+            ],
+            "line": 186,
+            "name": "test_portable_runner_without_xdist_filters_worker_options"
+          },
+          {
+            "covers": [
+              "REQ-portable-test-runner"
+            ],
+            "line": 196,
+            "name": "test_portable_runner_with_xdist_keeps_worker_options"
+          },
+          {
+            "covers": [
+              "REQ-portable-test-runner"
+            ],
+            "line": 206,
+            "name": "test_portable_runner_fast_targets_and_all_select_full_suite"
+          },
+          {
+            "covers": [
+              "REQ-portable-python-command"
+            ],
+            "line": 222,
+            "name": "test_portable_python_project_venv_and_arguments"
+          },
+          {
+            "covers": [
+              "REQ-portable-python-command"
+            ],
+            "line": 246,
+            "name": "test_portable_python_fallback_exit_and_timeout"
+          },
+          {
+            "covers": [
+              "REQ-portable-python-command"
+            ],
+            "line": 257,
+            "name": "test_portable_python_evidence_literal_target"
+          },
+          {
+            "covers": [
+              "REQ-portable-python-command"
+            ],
+            "line": 269,
+            "name": "test_portable_python_invalid_and_legacy"
           }
         ],
         "untagged": 12
@@ -1884,6 +2063,83 @@
             ],
             "line": 83,
             "name": "test_path_guard_enforces_declared_task_scopes"
+          },
+          {
+            "covers": [
+              "REQ-guard-task-scope"
+            ],
+            "line": 118,
+            "name": "test_active_task_independent_worktrees"
+          },
+          {
+            "covers": [
+              "REQ-guard-task-scope"
+            ],
+            "line": 175,
+            "name": "test_active_task_never_unions_scopes"
+          },
+          {
+            "covers": [
+              "REQ-guard-task-scope"
+            ],
+            "line": 190,
+            "name": "test_active_task_missing_scope_blocks_source_only"
+          },
+          {
+            "covers": [
+              "REQ-guard-task-scope"
+            ],
+            "line": 198,
+            "name": "test_active_task_revalidate"
+          },
+          {
+            "covers": [
+              "REQ-guard-task-scope"
+            ],
+            "line": 212,
+            "name": "test_active_task_canonical_paths"
+          },
+          {
+            "covers": [
+              "REQ-guard-task-scope"
+            ],
+            "line": 227,
+            "name": "test_active_task_ambiguous_change"
+          },
+          {
+            "covers": [
+              "REQ-guard-task-scope"
+            ],
+            "line": 233,
+            "name": "test_active_task_symlink_escape"
+          },
+          {
+            "covers": [
+              "REQ-guard-task-scope"
+            ],
+            "line": 243,
+            "name": "test_active_task_corrupt_state_and_rejected_command"
+          },
+          {
+            "covers": [
+              "REQ-guard-task-scope"
+            ],
+            "line": 256,
+            "name": "test_active_task_rejects_metadata_and_wrong_drive"
+          },
+          {
+            "covers": [
+              "REQ-guard-task-scope"
+            ],
+            "line": 263,
+            "name": "test_active_task_exact_file_does_not_grant_descendants"
+          },
+          {
+            "covers": [
+              "REQ-guard-task-scope"
+            ],
+            "line": 269,
+            "name": "test_active_task_segment_globs"
           }
         ],
         "untagged": 0
@@ -2023,104 +2279,118 @@
             "name": "test_a_pointer_manifest_names_every_skill"
           },
           {
-            "covers": [],
-            "line": 82,
-            "name": "test_it_merges_into_a_file_the_project_already_owns"
+            "covers": [
+              "REQ-host-skill-command"
+            ],
+            "line": 86,
+            "name": "test_packaged_pointer_command_runs"
           },
           {
-            "covers": [],
-            "line": 95,
-            "name": "test_re_exporting_replaces_the_section_and_nothing_else"
+            "covers": [
+              "REQ-host-skill-command"
+            ],
+            "line": 100,
+            "name": "test_pointer_preserves_local_skill_path"
           },
           {
             "covers": [],
             "line": 107,
+            "name": "test_it_merges_into_a_file_the_project_already_owns"
+          },
+          {
+            "covers": [],
+            "line": 120,
+            "name": "test_re_exporting_replaces_the_section_and_nothing_else"
+          },
+          {
+            "covers": [],
+            "line": 132,
             "name": "test_a_copy_host_writes_the_kernels_skills"
           },
           {
             "covers": [],
-            "line": 113,
+            "line": 138,
             "name": "test_a_copy_host_refreshes_a_stale_local_skill"
           },
           {
             "covers": [],
-            "line": 127,
+            "line": 152,
             "name": "test_a_copy_host_installs_a_skill_the_local_set_never_had"
           },
           {
             "covers": [],
-            "line": 146,
+            "line": 171,
             "name": "test_an_unknown_host_is_refused"
           },
           {
             "covers": [],
-            "line": 151,
+            "line": 176,
             "name": "test_claude_host_copies_skills"
           },
           {
             "covers": [],
-            "line": 160,
+            "line": 185,
             "name": "test_antigravity_host_copies_skills"
           },
           {
             "covers": [],
-            "line": 169,
+            "line": 194,
             "name": "test_antigravity_host_prefers_existing_agents_dir"
           },
           {
             "covers": [
               "REQ-host-antigravity-rules"
             ],
-            "line": 182,
+            "line": 207,
             "name": "test_antigravity_host_writes_rules"
           },
           {
             "covers": [
               "REQ-host-antigravity-rules"
             ],
-            "line": 195,
+            "line": 220,
             "name": "test_antigravity_host_rules_include_swarm_protocol"
           },
           {
             "covers": [],
-            "line": 218,
+            "line": 243,
             "name": "test_codex_host_is_alias_for_agents_md"
           },
           {
             "covers": [],
-            "line": 226,
+            "line": 251,
             "name": "test_forge_install_cli"
           },
           {
             "covers": [],
-            "line": 235,
+            "line": 260,
             "name": "test_forge_install_all_hosts_default"
           },
           {
             "covers": [
               "REQ-skill-global-install"
             ],
-            "line": 250,
+            "line": 275,
             "name": "test_forge_install_global_and_init_no_skills"
           },
           {
             "covers": [],
-            "line": 284,
+            "line": 309,
             "name": "test_an_unedited_copy_reads_as_a_copy"
           },
           {
             "covers": [],
-            "line": 288,
+            "line": 313,
             "name": "test_an_edited_copy_reads_as_stale"
           },
           {
             "covers": [],
-            "line": 297,
+            "line": 322,
             "name": "test_line_endings_alone_are_not_a_difference"
           },
           {
             "covers": [],
-            "line": 308,
+            "line": 333,
             "name": "test_this_repository_owns_its_skills"
           }
         ],
@@ -2870,6 +3140,111 @@
             ],
             "line": 755,
             "name": "test_functional_evidence_condition_gates_full_verify_and_skips_in_fast"
+          },
+          {
+            "covers": [
+              "REQ-verify-input-freshness"
+            ],
+            "line": 804,
+            "name": "test_freshness_committed_source"
+          },
+          {
+            "covers": [
+              "REQ-verify-input-freshness"
+            ],
+            "line": 821,
+            "name": "test_freshness_workspace"
+          },
+          {
+            "covers": [
+              "REQ-verify-input-freshness"
+            ],
+            "line": 844,
+            "name": "test_freshness_publication"
+          },
+          {
+            "covers": [
+              "REQ-verify-input-freshness"
+            ],
+            "line": 857,
+            "name": "test_freshness_invalid_reports"
+          },
+          {
+            "covers": [
+              "REQ-verify-input-freshness"
+            ],
+            "line": 874,
+            "name": "test_freshness_during_verification"
+          },
+          {
+            "covers": [
+              "REQ-verify-input-freshness"
+            ],
+            "line": 886,
+            "name": "test_freshness_force_records_stale"
+          },
+          {
+            "covers": [
+              "REQ-verify-input-freshness"
+            ],
+            "line": 896,
+            "name": "test_freshness_ignored_local_config"
+          },
+          {
+            "covers": [
+              "REQ-verify-pending-policy"
+            ],
+            "line": 923,
+            "name": "test_pending_policy_advisory_and_legacy"
+          },
+          {
+            "covers": [
+              "REQ-verify-pending-policy"
+            ],
+            "line": 938,
+            "name": "test_pending_policy_required"
+          },
+          {
+            "covers": [
+              "REQ-verify-pending-policy"
+            ],
+            "line": 958,
+            "name": "test_pending_policy_conflicting_waiver"
+          },
+          {
+            "covers": [
+              "REQ-verify-pending-policy"
+            ],
+            "line": 968,
+            "name": "test_pending_policy_optional_waiver"
+          },
+          {
+            "covers": [
+              "REQ-verify-pending-policy"
+            ],
+            "line": 980,
+            "name": "test_pending_policy_invalid"
+          },
+          {
+            "covers": [
+              "REQ-verify-pending-policy"
+            ],
+            "line": 989,
+            "name": "test_pending_policy_fail_precedence"
+          },
+          {
+            "covers": [
+              "REQ-verify-pending-policy"
+            ],
+            "line": 1000,
+            "name": "test_pending_policy_fast_and_stale"
+          },
+          {
+            "covers": [
+              "REQ-verify-pending-policy"
+            ],
+            "line": 1012,
+            "name": "test_pending_policy_rejects_claim_of_unmeasured_pass"
           }
         ],
         "untagged": 46
@@ -3095,6 +3470,19 @@
           }
         ],
         "untagged": 6
+      },
+      "tests/test_phase_one.py": {
+        "language": "python",
+        "tests": [
+          {
+            "covers": [
+              "REQ-phase-one"
+            ],
+            "line": 8,
+            "name": "test_phase_one_pointer_and_guard_cli_surfaces_coexist"
+          }
+        ],
+        "untagged": 0
       },
       "tests/test_reconcile.py": {
         "language": "python",
@@ -4474,10 +4862,10 @@
         "untagged": 6
       }
     },
-    "tagged_tests": 30,
-    "total_tests": 827
+    "tagged_tests": 75,
+    "total_tests": 872
   },
-  "generated_from_commit": "58c84f75851a4cb370bc2be5b81bd237e33033f8",
+  "generated_from_commit": "1c6200c15a192d19133631e1d7a77d49cfa0d81f",
   "generator": "forge sync derived",
   "tool": "forge"
 }
