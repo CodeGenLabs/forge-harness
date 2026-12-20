@@ -488,8 +488,11 @@ def verify(repo: Path, item: Change, *, waived: tuple[str, ...] = (),
 
     # 2. requirement coverage
     undischarged = sorted(i for i in promised if not covers.get(i))
+    from . import quality
+    incomplete = quality.blockers(item)
     gates["requirement_cover"] = {
-        "status": "fail" if undischarged else "pass",
+        "status": "fail" if undischarged or incomplete else "pass",
+        **({"quality_blockers": incomplete} if incomplete else {}),
         "requirements": len(promised),
         "discharged": len(promised) - len(undischarged),
         "undischarged": undischarged,

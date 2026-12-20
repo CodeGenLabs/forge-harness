@@ -168,3 +168,18 @@ Forge is committed to **Zero Secret Telemetry**:
 - `forge resume --change 1 --json` inspects worktree Git metadata without advancing. Recheck branch and task and rerun tests if valid is false.
 - `forge context --change 1 --task 2 --budget 1200` estimates one token per four characters. Exit 1 means mandatory material exceeds budget. Omissions list sources and reasons.
 - `forge policy --change 1 --profile critical` previews effective rules. Configure `execution.profile` (quick, standard or critical), `execution.triggers` (path globs) and `execution.rules` (additional instructions) in `.forge/config.yaml`. Migrations, ARC/API/DAT anchors and matched paths require track C. Profiles preserve TDD and G5.
+
+### RED / GREEN · Review
+
+Only IDs in the change metadata quality_requirements list opt into the quality gate. The critical profile also requires branch approval. Review decisions are supplied by the reviewer. Repeat --scenario and --evidence for multiple entries. Use scripts/test_runner.py --compare to compare failures with the full suite.
+
+```sh
+forge tdd red --change 1 --task 1 --req REQ-demo --node tests/test_app.py::test_app
+forge tdd green --change 1 --task 1 --req REQ-demo --node tests/test_app.py::test_app
+forge review packet --change 1
+forge review spec --change 1 --req REQ-demo --reviewer dev --verdict approve --scenario Demo --evidence tests/test_app.py
+forge review technical --change 1 --req REQ-demo --reviewer dev --verdict approve --evidence src/app.py
+forge review summary --change 1
+forge matrix --change 1 --json
+forge health --json
+```

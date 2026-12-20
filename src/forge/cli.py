@@ -1989,6 +1989,72 @@ def _cmd_doctor(args: argparse.Namespace) -> int:
     return _EXIT_CHANGED if unresolved else _EXIT_OK
 
 
+def _cmd_quality(args):
+    from . import health, quality, reviews, tdd
+
+    repo = args.repo.resolve()
+    code = _EXIT_OK
+    try:
+        if not gitio.is_repo(repo):
+            raise ValueError("expected a Git repository")
+        if args.command == "health":
+            data = health.report(repo)
+        else:
+            item = change.find_change(repo, args.change)
+            if args.command == "matrix":
+                data = quality.matrix(item)
+                if data["blockers"]:
+                    code = _EXIT_CHANGED
+            elif args.command == "tdd":
+                if args.action == "list":
+                    data = {"records": tdd.records(item)}
+                else:
+                    data = tdd.run(item, args.task, args.req, args.node, args.action)
+                    if not (data["valid"] or (args.action == "red" and data["status"] == "assertion")):
+                        code = _EXIT_CHANGED
+            elif args.action == "packet":
+                data = reviews.packet(item)
+            elif args.action == "summary":
+                data = reviews.summary(item)
+            else:
+                data = reviews.record(item, args.action, args.req, args.verdict, args.evidence,
+                                      reviewer=args.reviewer, scenarios=args.scenario,
+                                      severity=args.severity, location=args.location,
+                                      reproduction=args.reproduction, correction=args.correction)
+    except (ValueError, OSError, gitio.GitError) as exc:
+        data, code = {"error": str(exc)}, _EXIT_USAGE
+    print(json.dumps(data, ensure_ascii=False, sort_keys=True, indent=None if args.json else 2))
+    return code
+
+
+def _quality_parsers(sub):
+    for name, description in (
+        ("health", "read claim and anchor health with ledger history"),
+        ("matrix", "trace acceptance scenarios through execution and review"),
+        ("tdd", "capture a local pytest RED or GREEN proof"),
+        ("review", "inspect or record local review decisions"),
+    ):
+        parser = sub.add_parser(name, help=description)
+        parser.set_defaults(func=_cmd_quality)
+        parser.add_argument("--repo", type=Path, default=Path.cwd())
+        parser.add_argument("--json", action="store_true")
+        if name != "health":
+            parser.add_argument("--change", required=True)
+        if name == "tdd":
+            parser.add_argument("action", choices=("red", "green", "list"))
+            parser.add_argument("--task", type=int)
+            parser.add_argument("--req")
+            parser.add_argument("--node")
+        if name == "review":
+            parser.add_argument("action", choices=("packet", "summary", "spec", "technical", "branch"))
+            parser.add_argument("--verdict", choices=("approve", "changes"))
+            for flag in ("req", "reviewer", "location", "severity", "reproduction", "correction"):
+                parser.add_argument("--" + flag, default="")
+            for flag in ("scenario", "evidence"):
+                parser.add_argument("--" + flag, action="append", default=[])
+
+
+
 def _cmd_orchestration(args: argparse.Namespace) -> int:
     from . import context, next_action, policy, taskstate
 
@@ -2068,6 +2134,7 @@ def build_parser() -> argparse.ArgumentParser:
     sub = parser.add_subparsers(dest="command", required=True)
 
     _orchestration_parsers(sub)
+    _quality_parsers(sub)
     drift = sub.add_parser(
         "drift",
         help="classify anchors between two revisions",

@@ -319,6 +319,12 @@ def execution_policy_issues(repo: Path, item: change.Change | None) -> list[Issu
 
 def verification_issues(repo: Path, item: change.Change) -> list[Issue]:
     from .verify import pending_policy, read_verification, report_problem
+    from . import quality
+    missing = quality.blockers(item)
+    if missing:
+        return [Issue("ERROR", "quality.incomplete", item.relative,
+                      "missing current proof or review: " + ", ".join(missing),
+                      f"forge matrix --change {item.number}")]
 
     report = read_verification(repo, item)
     if report is None:

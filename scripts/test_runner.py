@@ -10,6 +10,9 @@ import json
 import re
 import subprocess
 import sys
+import time
+import tempfile
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 _ID_RE = re.compile(
@@ -30,50 +33,17 @@ def _load_derived_json(repo_root: Path, name: str) -> dict:
 
 def get_changed_files(repo_root: Path) -> set[str]:
     """Get list of files modified/added in working tree, branch vs main, or HEAD commit."""
-    changed: set[str] = set()
-    # 1. Uncommitted changes (working tree & staged)
+    def paths(*args):
+        output = subprocess.check_output(["git", *args], cwd=repo_root, stderr=subprocess.PIPE)
+        return set(output.decode().split("\0")) - {""}
+
     try:
-        res = subprocess.run(
-            ["git", "status", "--porcelain"],
-            cwd=repo_root, capture_output=True, text=True, check=True,
-        )
-        for line in res.stdout.splitlines():
-            if len(line) >= 4:
-                path = line[3:].split(" -> ")[-1].strip()
-                changed.add(path.replace("\\", "/"))
-    except Exception:
-        pass
-
-    # 2. Branch changes vs main
-    try:
-        res = subprocess.run(
-            ["git", "diff", "--name-only", "main...HEAD"],
-            cwd=repo_root, capture_output=True, text=True, check=True,
-        )
-        for line in res.stdout.splitlines():
-            if line.strip():
-                changed.add(line.strip().replace("\\", "/"))
-    except Exception:
-        pass
-
-    # 3. Fallback to HEAD commit when running on main with only derived/verification artifacts dirty
-    meaningful = {
-        p for p in changed
-        if not p.startswith("docs/system/derived/") and not p.endswith("/verification.json")
-    }
-    if not meaningful:
-        try:
-            res = subprocess.run(
-                ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", "HEAD"],
-                cwd=repo_root, capture_output=True, text=True, check=True,
-            )
-            for line in res.stdout.splitlines():
-                if line.strip():
-                    changed.add(line.strip().replace("\\", "/"))
-        except Exception:
-            pass
-
-    return changed
+        changes = paths("diff", "--no-renames", "--name-only", "-z", "HEAD")
+        changes.update(paths("ls-files", "-z", "--others", "--exclude-standard"))
+        changes.update(paths("diff", "--no-renames", "--name-only", "-z", "main...HEAD"))
+        return changes or paths("diff-tree", "--no-commit-id", "--name-only", "-r", "-z", "HEAD")
+    except (OSError, UnicodeError, subprocess.CalledProcessError):
+        return set()
 
 
 def _add_test_ref(repo_root: Path, targets: set[str], ref: str) -> None:
@@ -104,12 +74,26 @@ def resolve_test_targets(repo_root: Path, changed_files: set[str]) -> list[str]:
     targets: set[str] = set()
     deps_data = _load_derived_json(repo_root, "deps.json")
     reverse_deps: dict[str, list[str]] = deps_data.get("reverse") or {}
+    if not reverse_deps:
+        for importer, deps in (deps_data.get("edges") or {}).items():
+            for dep in deps:
+                reverse_deps.setdefault(dep, []).append(importer)
     tests_data = _load_derived_json(repo_root, "tests.json")
     covers_index: dict[str, list[str]] = tests_data.get("covers_index") or {}
     trace_data = _load_derived_json(repo_root, "trace.json")
     trace_ids: dict[str, dict] = trace_data.get("ids") or {}
 
-    for rel in changed_files:
+    # Expand reverse dependency closure before choosing tests. Shared modules
+    # may be several import edges away from the test files.
+    frontier = set(changed_files)
+    seen = set(frontier)
+    while frontier:
+        next_frontier = {p for path in frontier for p in reverse_deps.get(path, [])} - seen
+        seen.update(next_frontier)
+        frontier = next_frontier
+    expanded = seen
+
+    for rel in expanded:
         # 1. If a test file itself changed
         if rel.startswith("tests/") and rel.endswith(".py"):
             if (repo_root / rel).is_file():
@@ -162,6 +146,68 @@ def resolve_test_targets(repo_root: Path, changed_files: set[str]) -> list[str]:
                 _add_test_ref(repo_root, targets, tst)
 
     return sorted(targets)
+
+
+def plan_test_targets(repo_root: Path, changed_files: set[str]) -> dict:
+    """Return a conservative test plan and explain every selected test."""
+    def full(reason):
+        tests = sorted(p.relative_to(repo_root).as_posix()
+                       for p in (repo_root / "tests").rglob("test_*.py"))
+        return {"tests": tests, "full": True, "reason": reason,
+                "reasons": {t: [reason] for t in tests}}
+
+    if not changed_files:
+        return full("no reliable change set")
+    if any(not (repo_root / p).exists() for p in changed_files):
+        return full("deleted or renamed input")
+    if any(p.endswith((".yaml", ".yml", ".toml", ".ini", ".cfg", "conftest.py",
+                       "requirements.txt", "test_runner.py")) for p in changed_files):
+        return full("test or project configuration changed")
+    try:
+        index = repo_root / "docs/system/derived/deps.json"
+        payload = json.loads(index.read_text(encoding="utf8"))
+        data = payload["data"]
+        graph = data.get("edges") or data.get("reverse")
+        if not isinstance(graph, dict) or not graph or not all(
+                isinstance(v, list) and all(isinstance(x, str) for x in v) for v in graph.values()):
+            return full("invalid dependency graph")
+        origin = payload["generated_from_commit"]
+        if not re.fullmatch(r"[0-9a-f]{40}", origin):
+            return full("invalid dependency index revision")
+        diff = subprocess.check_output(["git", "diff", "--name-only", origin, "HEAD"],
+                                       cwd=repo_root, stderr=subprocess.PIPE).decode()
+        if any(not p.startswith("docs/system/derived/") and not p.endswith("/verification.json")
+               for p in diff.splitlines()):
+            return full("stale dependency index")
+        reasons = {}
+        for path in sorted(changed_files):
+            if path.startswith("docs/system/derived/") or path.endswith("/verification.json"):
+                continue
+            tests = resolve_test_targets(repo_root, {path})
+            if not tests:
+                return full(f"no safe test mapping for {path}")
+            for test in tests:
+                reasons.setdefault(test, []).append(f"changed input or reverse dependency: {path}")
+    except (ValueError, AttributeError, TypeError, KeyError, OSError, subprocess.CalledProcessError):
+        return full("missing or unreadable dependency index")
+    if not reasons:
+        return full("no selected tests")
+    return {"tests": sorted(reasons), "full": False, "reasons": reasons}
+
+
+def _measure(cmd, root):
+    with tempfile.TemporaryDirectory() as folder:
+        report = Path(folder) / "results.xml"
+        start = time.perf_counter()
+        result = subprocess.run([*cmd, f"--junitxml={report}"], cwd=root)
+        elapsed = time.perf_counter() - start
+        try:
+            cases = ET.parse(report).findall(".//testcase")
+            failures = {f"{c.get('classname')}::{c.get('name')}" for c in cases
+                        if c.find("failure") is not None or c.find("error") is not None}
+        except (OSError, ET.ParseError):
+            failures = None
+        return result.returncode, elapsed, failures
 
 
 def _filter_pytest_args(args: list[str]) -> list[str]:
@@ -219,6 +265,8 @@ def main() -> int:
     repo_root = Path(__file__).resolve().parent.parent
     args = sys.argv[1:]
 
+    compare = "--compare" in args
+    args = [a for a in args if a != "--compare"]
     force_all = "--all" in args
     filtered_args = _filter_pytest_args(args)
     explicit_targets = _has_explicit_targets(filtered_args)
@@ -227,20 +275,30 @@ def main() -> int:
         targets = []
     else:
         changed = get_changed_files(repo_root)
-        targets = resolve_test_targets(repo_root, changed)
+        plan = plan_test_targets(repo_root, changed)
+        targets = plan["tests"] if not plan["full"] else []
 
     pytest_cmd = [sys.executable, "-m", "pytest", "-q"] + filtered_args
 
     if targets:
         print(f"Targeted tests ({len(targets)} files): {', '.join(targets)}")
+        for test in targets:
+            print(f"  {test}: {'; '.join(plan['reasons'].get(test, []))}")
         pytest_cmd.extend(targets)
     elif explicit_targets:
         print("Running explicit test target(s).")
     else:
-        print("No specific target tests detected or running --all; running full test suite.")
-
-    res = subprocess.run(pytest_cmd, cwd=repo_root)
-    return res.returncode
+        reason = "--all requested" if force_all else plan["reason"]
+        print(f"Running full test suite: {reason}.")
+    if not compare or force_all or explicit_targets:
+        return subprocess.run(pytest_cmd, cwd=repo_root).returncode
+    selected, duration, failures = _measure(pytest_cmd, repo_root)
+    control, full_time, full_failures = _measure(
+        [sys.executable, "-m", "pytest", "-q", *filtered_args], repo_root)
+    missed = None if failures is None or full_failures is None else sorted(full_failures - failures)
+    print(json.dumps(dict(selected_seconds=duration, full_seconds=full_time,
+                          selected_exit=selected, full_exit=control, missed_failures=missed)))
+    return selected or control or int(missed is None)
 
 
 if __name__ == "__main__":

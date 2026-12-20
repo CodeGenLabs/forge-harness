@@ -208,7 +208,8 @@ def test_portable_runner_fast_targets_and_all_select_full_suite(monkeypatch, arg
 
     captured = []
     monkeypatch.setattr(test_runner, "get_changed_files", lambda root: {"src/forge/guard.py"})
-    monkeypatch.setattr(test_runner, "resolve_test_targets", lambda root, changed: ["tests/test_guard.py"])
+    monkeypatch.setattr(test_runner, "plan_test_targets", lambda root, changed: {
+        "tests": ["tests/test_guard.py"], "full": False, "reasons": {}})
     monkeypatch.setattr(test_runner.subprocess, "run", lambda cmd, cwd=None:
                         captured.append(cmd) or type("Result", (), {"returncode": 0})())
     monkeypatch.setattr(sys, "argv", ["test_runner.py", *args])

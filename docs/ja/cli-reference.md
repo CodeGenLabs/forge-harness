@@ -52,3 +52,18 @@ Forgeは**バックグラウンドテレメトリ（隠しデータ送信）ゼ�
 - `forge resume --change 1 --json` は作業ツリーのチェックポイントを読み取ります。valid が false の場合、ブランチとタスクを確認しテストを再実行します。
 - `forge context --change 1 --task 2 --budget 1200` は4文字を1トークンと見積もります。必須情報が予算を超えると終了コード1を返し、省略した項目の出典と理由を示します。
 - `forge policy --change 1 --profile critical` で規則を確認します。`.forge/config.yaml` の `execution.profile` (quick、standard、critical)、`execution.triggers` (パスのパターン)、`execution.rules` (追加指示) で設定します。マイグレーション、ARC/API/DAT のアンカー、指定パスの変更にはトラック C が必要です。TDD と G5 は維持されます。
+
+### RED / GREEN · Review
+
+変更の .forge.yaml の quality_requirements に指定した要件だけに品質ゲートを適用します。critical ではブランチの承認も必要です。レビュー担当者は --scenario と --evidence を繰り返して判定を記録します。scripts/test_runner.py --compare で全件実行と比較します。
+
+```sh
+forge tdd red --change 1 --task 1 --req REQ-demo --node tests/test_app.py::test_app
+forge tdd green --change 1 --task 1 --req REQ-demo --node tests/test_app.py::test_app
+forge review packet --change 1
+forge review spec --change 1 --req REQ-demo --reviewer dev --verdict approve --scenario Demo --evidence tests/test_app.py
+forge review technical --change 1 --req REQ-demo --reviewer dev --verdict approve --evidence src/app.py
+forge review summary --change 1
+forge matrix --change 1 --json
+forge health --json
+```

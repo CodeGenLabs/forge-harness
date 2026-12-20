@@ -56,3 +56,18 @@ Forge cam kết **hoàn toàn không thu thập dữ liệu ngầm (Zero Telemet
 - `forge resume --change 1 --json` kiểm tra checkpoint trong Git của worktree. Khi `valid` là false, kiểm tra lại branch, task và chạy lại test. Lệnh này không tự thay đổi trạng thái.
 - `forge context --change 1 --task 2 --budget 1200` ước lượng một token cho bốn ký tự. Mã thoát 1 báo phần bắt buộc vượt ngân sách. Nội dung bị loại chỉ còn thông tin nguồn và lý do.
 - `forge policy --change 1 --profile critical` mô phỏng mức kiểm tra. Trong `.forge/config.yaml`, `execution.profile` nhận `quick`, `standard` hoặc `critical`, `execution.triggers` là danh sách glob, `execution.rules` bổ sung chỉ dẫn. Thay đổi migration, file neo ARC/API/DAT hoặc đường dẫn khớp trigger phải lên track C. Các profile giữ nguyên TDD và G5.
+
+### RED / GREEN · Review
+
+Chỉ các REQ trong danh sách quality_requirements của .forge.yaml chịu cổng chất lượng mới. Profile critical yêu cầu duyệt branch. Review là quyết định do người thực hiện ghi lại. Dùng --scenario và --evidence nhiều lần để liệt kê từng tình huống và bằng chứng. Chạy scripts/test_runner.py --compare để đối chiếu lỗi với toàn bộ suite.
+
+```sh
+forge tdd red --change 1 --task 1 --req REQ-demo --node tests/test_app.py::test_app
+forge tdd green --change 1 --task 1 --req REQ-demo --node tests/test_app.py::test_app
+forge review packet --change 1
+forge review spec --change 1 --req REQ-demo --reviewer dev --verdict approve --scenario Demo --evidence tests/test_app.py
+forge review technical --change 1 --req REQ-demo --reviewer dev --verdict approve --evidence src/app.py
+forge review summary --change 1
+forge matrix --change 1 --json
+forge health --json
+```
