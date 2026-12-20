@@ -170,9 +170,11 @@ def test_the_default_table_matches_the_architecture_document(repo):
         ("spec:post", "store.spec_grammar"),
         ("impact:post", "trace.claim_touch_complete"),
         ("analyze:post", "trace.requirement_task_coverage"),
+        ("analyze:post", "policy.risk_escalation"),
         ("implement:pre", "derived.freshness"),
         ("implement:task:post", "task.scope_and_covers"),
         ("verify:post", "verify.definition_of_done"),
+        ("verify:post", "policy.risk_escalation"),
         ("verify:post", "drift.rules_conformance"),
         ("sync:pre", "store.valid"),
         # The claim-touch check, declared a second time. `impact:post` runs it

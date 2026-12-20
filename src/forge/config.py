@@ -86,6 +86,7 @@ class Config:
     # Advisory unless the project explicitly requires these pending checks.
     required_pending: list[str] = field(default_factory=list)
     pending_policy_error: str | None = None
+    execution: dict = field(default_factory=dict)
 
     def excludes(self, path: str) -> bool:
         return _matches(path, self.exclude)
@@ -135,6 +136,7 @@ def load_config(repo: Path) -> Config:
 
     defaults = Config()
     return Config(
+        execution=raw.get("execution", {}),
         required_pending=sorted({key.strip() for key in required}),
         pending_policy_error=policy_error,
         kernel_version=kernel_version,

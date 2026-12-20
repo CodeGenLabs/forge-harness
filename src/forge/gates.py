@@ -68,6 +68,9 @@ _DEFAULT_GATES_YAML = """\
 - point: analyze:post
   check: trace.requirement_task_coverage
   blocking: true
+- point: analyze:post
+  check: policy.risk_escalation
+  blocking: true
 - point: implement:pre
   check: derived.freshness
   blocking: true
@@ -76,6 +79,9 @@ _DEFAULT_GATES_YAML = """\
   blocking: true
 - point: verify:post
   check: verify.definition_of_done
+  blocking: true
+- point: verify:post
+  check: policy.risk_escalation
   blocking: true
 - point: verify:post
   check: drift.rules_conformance
@@ -291,6 +297,26 @@ def _check_definition_of_done(repo: Path, item: change.Change | None) -> list[Is
     return verification_issues(repo, item)
 
 
+def execution_policy_issues(repo: Path, item: change.Change | None) -> list[Issue]:
+    if item is None:
+        return [_needs_change("policy.risk_escalation")]
+    from . import policy
+    try:
+        result = policy.evaluate(item)
+    except (ValueError, OSError, gitio.GitError) as exc:
+        return [Issue("ERROR", "policy.risk_escalation", item.relative,
+                      str(exc), "check execution configuration and change base")]
+    if not result["blockers"]:
+        return []
+    return [Issue(
+        "ERROR", "policy.risk_escalation", item.relative,
+        "; ".join(result["blockers"])
+        + (f"; missing: {', '.join(result['missing_artifacts'])}"
+           if result["missing_artifacts"] else ""),
+        f"raise the change track to {result['required_track']} and complete its required artifacts",
+    )]
+
+
 def verification_issues(repo: Path, item: change.Change) -> list[Issue]:
     from .verify import pending_policy, read_verification, report_problem
 
@@ -368,6 +394,7 @@ CHECKS = {
     "store.valid": _check_store_valid,
     "repo.clean": _check_repo_clean,
     "verify.definition_of_done": _check_definition_of_done,
+    "policy.risk_escalation": execution_policy_issues,
 }
 
 #: Checks the gate table names that nothing has built. Listed rather than

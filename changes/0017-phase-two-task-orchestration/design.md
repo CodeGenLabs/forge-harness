@@ -1,0 +1,2 @@
+# Design
+Keep task checkpoints private to Git worktrees with exclusive ownership, stable identity and atomic writes. Derive completion from Markdown. Share a read-only recommendation between next and resume. Context stays local and reports mandatory overflow. Profiles can deepen reviews and checks. Risk rules operate on actual diff paths and anchored claims, never prose. No automatic track or approval changes.

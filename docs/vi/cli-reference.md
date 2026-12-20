@@ -48,3 +48,11 @@ Forge cam kết **hoàn toàn không thu thập dữ liệu ngầm (Zero Telemet
 * Toàn bộ thao tác chạy 100% offline trên máy của bạn.
 * Khi gặp lỗi không lường trước hoặc khi chạy `forge report`, Forge tự động ẩn danh hóa toàn bộ đường dẫn cá nhân (thay thế `C:\Users\<tên>` hoặc `/home/<tên>` thành `~`).
 * Người dùng luôn có toàn quyền kiểm tra nội dung trước khi gửi lên GitHub. Chi tiết xem tại [Chính sách Quyền riêng tư (PRIVACY.md)](https://github.com/CodeGenLabs/forge-harness/blob/main/PRIVACY.md).
+
+## Điều phối task cục bộ
+
+- `forge next --json` chỉ đọc và đề xuất bước kế tiếp. Dùng `--change 1` nếu có nhiều change. G5 vẫn cần người duyệt.
+- `forge task list --change 1` liệt kê task theo số thứ tự từ 1. Dùng `forge task start --change 1 --task 2` để nhận task. Giữ nguyên hai cờ này cho các thao tác sau. Ghi lỗi bằng `red --evidence "pytest failed"`, tạm dừng bằng `block --error "cần duyệt"`, tiếp tục bằng `resume`. Cả `review` và `done` đều cần `--evidence` do người chạy cung cấp. Chỉ `done` đánh dấu checkbox.
+- `forge resume --change 1 --json` kiểm tra checkpoint trong Git của worktree. Khi `valid` là false, kiểm tra lại branch, task và chạy lại test. Lệnh này không tự thay đổi trạng thái.
+- `forge context --change 1 --task 2 --budget 1200` ước lượng một token cho bốn ký tự. Mã thoát 1 báo phần bắt buộc vượt ngân sách. Nội dung bị loại chỉ còn thông tin nguồn và lý do.
+- `forge policy --change 1 --profile critical` mô phỏng mức kiểm tra. Trong `.forge/config.yaml`, `execution.profile` nhận `quick`, `standard` hoặc `critical`, `execution.triggers` là danh sách glob, `execution.rules` bổ sung chỉ dẫn. Thay đổi migration, file neo ARC/API/DAT hoặc đường dẫn khớp trigger phải lên track C. Các profile giữ nguyên TDD và G5.

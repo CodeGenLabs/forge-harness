@@ -44,3 +44,11 @@ Forgeは**バックグラウンドテレメトリ（隠しデータ送信）ゼ�
 * すべての処理はローカル環境で100%完結します。
 * `forge report` や予期しないクラッシュ時の報告では、ローカルのユーザー名や絶対パス（`/home/<user>` や `C:\Users\<user>`）はすべて `~` に自動匿名化されます。
 * 詳細は [PRIVACY.md](https://github.com/CodeGenLabs/forge-harness/blob/main/PRIVACY.md) をご確認ください。
+
+## ローカルタスク管理
+
+- `forge next --json` は次の手順を読み取り専用で提案します。変更が複数ある場合は `--change 1` で指定します。G5 には人の承認が必要です。
+- `forge task list --change 1` で一覧を確認し、`forge task start --change 1 --task 2` で2番目のタスクを開始します。同じフラグで `red --evidence "pytest failed"`、`block --error "承認待ち"`、`resume` を使います。`review` と `done` には実行者が `--evidence` を指定します。チェックを付けるのは done のみです。
+- `forge resume --change 1 --json` は作業ツリーのチェックポイントを読み取ります。valid が false の場合、ブランチとタスクを確認しテストを再実行します。
+- `forge context --change 1 --task 2 --budget 1200` は4文字を1トークンと見積もります。必須情報が予算を超えると終了コード1を返し、省略した項目の出典と理由を示します。
+- `forge policy --change 1 --profile critical` で規則を確認します。`.forge/config.yaml` の `execution.profile` (quick、standard、critical)、`execution.triggers` (パスのパターン)、`execution.rules` (追加指示) で設定します。マイグレーション、ARC/API/DAT のアンカー、指定パスの変更にはトラック C が必要です。TDD と G5 は維持されます。

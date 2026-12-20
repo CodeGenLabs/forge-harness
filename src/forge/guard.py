@@ -207,7 +207,11 @@ def check_paths(repo: Path, paths: list[str], item: Change | None, issue,
         return issues
 
     try:
-        state, scopes = _active_task(item, task)
+        from . import taskstate
+        current = taskstate.active(item)
+        if current is not None and task not in (None, current):
+            raise ValueError(f"task {current} is already active")
+        state, scopes = _active_task(item, current if current is not None else task)
         for rel in ordinary:
             if not any(_matches_scope(rel, pattern) for pattern in scopes):
                 issues.append(issue(

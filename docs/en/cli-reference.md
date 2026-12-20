@@ -160,3 +160,11 @@ Forge is committed to **Zero Secret Telemetry**:
 * 100% of core calculations run offline and locally.
 * When reporting issues via `forge report` or during an unexpected crash, all local usernames and paths are scrubbed (`/home/<user>` or `C:\Users\<user>` becomes `~`).
 * Nothing is ever submitted silently; you always review and submit issues yourself. For full details, see [PRIVACY.md](https://github.com/CodeGenLabs/forge-harness/blob/main/PRIVACY.md).
+
+## Local task orchestration
+
+- `forge next --json` recommends a step without writing. Select `--change 1` when ambiguous. G5 requires human approval.
+- `forge task list --change 1` lists one-based tasks. Use `forge task start --change 1 --task 2` to claim one. Keep both flags for subsequent actions. Use `red --evidence "pytest failed"`, `block --error "awaiting approval"` and `resume`. Both `review` and `done` require operator-supplied `--evidence`. Only done ticks the checkbox.
+- `forge resume --change 1 --json` inspects worktree Git metadata without advancing. Recheck branch and task and rerun tests if valid is false.
+- `forge context --change 1 --task 2 --budget 1200` estimates one token per four characters. Exit 1 means mandatory material exceeds budget. Omissions list sources and reasons.
+- `forge policy --change 1 --profile critical` previews effective rules. Configure `execution.profile` (quick, standard or critical), `execution.triggers` (path globs) and `execution.rules` (additional instructions) in `.forge/config.yaml`. Migrations, ARC/API/DAT anchors and matched paths require track C. Profiles preserve TDD and G5.

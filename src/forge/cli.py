@@ -1426,6 +1426,8 @@ def _cmd_archive(args: argparse.Namespace) -> int:
             if result.blocks:
                 blocking.extend(result.errors)
     blocking.extend(gates.verification_issues(repo, item))
+    if not any(issue.code == "policy.risk_escalation" for issue in blocking):
+        blocking.extend(gates.execution_policy_issues(repo, item))
 
     if blocking and not args.force:
         for issue in blocking:
@@ -1987,6 +1989,77 @@ def _cmd_doctor(args: argparse.Namespace) -> int:
     return _EXIT_CHANGED if unresolved else _EXIT_OK
 
 
+def _cmd_orchestration(args: argparse.Namespace) -> int:
+    from . import context, next_action, policy, taskstate
+
+    repo = args.repo.resolve()
+    command = args.command
+    try:
+        if not gitio.is_repo(repo):
+            raise ValueError("expected a Git repository")
+        item, data = next_action.selection(repo, args.change)
+        if item is None:
+            if command not in ("next", "resume"):
+                raise ValueError("select a change with --change")
+        elif command == "next":
+            data = next_action.recommend(item)
+        elif command == "resume":
+            data = taskstate.recovery(item)
+            try:
+                data["next"] = next_action.recommend(item)
+            except ValueError as exc:
+                if data["valid"]:
+                    raise
+                data["next"] = {"action": "inspect_checkpoint", "blockers": [str(exc)]}
+        elif command == "context":
+            data = context.build(item, args.task, args.budget)
+        elif command == "policy":
+            data = policy.evaluate(item, args.profile)
+        elif args.action == "list":
+            data = {"change": item.name, "tasks": taskstate.list_tasks(item)}
+        else:
+            if args.task is None:
+                raise ValueError("select --task N")
+            data = taskstate.transition(item, args.task, args.action,
+                                        evidence=args.evidence, error=args.error)
+    except (ValueError, OSError, gitio.GitError) as exc:
+        if args.json:
+            print(json.dumps({"error": str(exc)}))
+        else:
+            print(f"forge: {exc}", file=sys.stderr)
+        return _EXIT_USAGE
+    print(json.dumps(data, indent=None if args.json else 2, sort_keys=True, ensure_ascii=False))
+    if (command == "context" and data.get("overflow")) or (command == "policy" and data["blockers"]):
+        return _EXIT_CHANGED
+    return _EXIT_OK
+
+
+def _orchestration_parsers(sub):
+    for name, description in (
+        ("next", "recommend the next step without changing the workspace"),
+        ("resume", "assess a local checkpoint and recommend the next step"),
+        ("policy", "explain profile rules and track escalation"),
+        ("context", "assemble local task context within a token budget"),
+        ("task", "list or transition worktree tasks"),
+    ):
+        parser = sub.add_parser(name, help=description)
+        parser.set_defaults(func=_cmd_orchestration)
+        parser.add_argument("--repo", type=Path, default=Path.cwd())
+        parser.add_argument("--change", required=name in ("context", "task", "policy"))
+        parser.add_argument("--json", action="store_true", help="compact JSON")
+        if name == "task":
+            parser.add_argument("action", choices=("list", "start", "red", "block", "resume", "review", "done"))
+            parser.add_argument("--task", type=int)
+            parser.add_argument("--evidence")
+            parser.add_argument("--error")
+        elif name == "context":
+            parser.add_argument("--task", type=int, required=True)
+            parser.add_argument("--budget", type=int, required=True)
+        elif name == "policy":
+            parser.add_argument("--profile")
+
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="forge",
@@ -1994,6 +2067,7 @@ def build_parser() -> argparse.ArgumentParser:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
+    _orchestration_parsers(sub)
     drift = sub.add_parser(
         "drift",
         help="classify anchors between two revisions",
