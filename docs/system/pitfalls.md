@@ -102,10 +102,10 @@ duplicating patterns.
 kind:     pitfall
 status:   asserted
 truth-source: code
-anchors:  ["src/forge/verify.py#verify@edebfa8e36"]
+anchors:  ["src/forge/verify.py#verify@8fa54a0ea1"]
 evidence:
   - test: tests/test_lifecycle.py::test_verify_finishes_build_before_starting_tests
-reviewed: 2026-12-20
+reviewed: 2026-12-21
 ```
 
 On compiled toolchains (`dotnet`, `cargo`, `gradle`), `commands.test` triggers an
