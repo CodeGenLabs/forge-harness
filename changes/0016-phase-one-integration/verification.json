@@ -6,7 +6,7 @@
   "base": "12c840869bce91995c9da76d54bb178006942ee4",
   "blocking_pending": [],
   "change": "0016-phase-one-integration",
-  "commit": "45d476336da38e90b4927bfe29305be439338cce",
+  "commit": "3a3d42b23cc2e7939d5d6469d215742611fc9693",
   "failing": [],
   "format_version": 1,
   "gates": {
@@ -29,7 +29,7 @@
       "status": "pending"
     },
     "derived_fresh": {
-      "commits_behind": 1,
+      "commits_behind": 3,
       "dirty": [],
       "status": "pass"
     },
@@ -63,7 +63,7 @@
     },
     "tests": {
       "cmd": "{python} scripts/test_runner.py --all -n auto",
-      "duration_ms": 255552,
+      "duration_ms": 270507,
       "exit": 0,
       "status": "pass"
     },
@@ -77,9 +77,9 @@
     }
   },
   "inputs": {
-    "head": "b851ae8b22be41a85845faee3bab0f92e62927e7f9343135cadc5503a2c911d2",
-    "index": "1486fc9cd159bb4742b594916a19c6378def1c878fa69f0700d346cbcd823c1b",
-    "workspace": "bf7d9713da6b5aad11a376d1ef1cec66cb697c2903ddef2da2df7cfe7922717d"
+    "head": "b8dc13109e55518c843bd929f885b26512eb5f4aa671bef4e9f62cfe23c6dbc1",
+    "index": "e45079b5ab32a95a57ce0796b91feb7efc7384763873cade83f2a56523f0cb49",
+    "workspace": "25796e1a7fce47c29400f43fee14adc187ea4b25f9eb2e8febd58dd731413722"
   },
   "mode": "full",
   "pending": [

@@ -7,8 +7,8 @@
         "lines": 896
       },
       "markdown": {
-        "files": 172,
-        "lines": 17311
+        "files": 173,
+        "lines": 17562
       },
       "other": {
         "files": 8,
@@ -46,8 +46,8 @@
     "entry_points": [
       "src/forge/cli.py"
     ],
-    "files_considered": 276,
-    "files_tracked": 276,
+    "files_considered": 277,
+    "files_tracked": 277,
     "stack": {
       "python": {
         "lockfile": null,
@@ -139,7 +139,7 @@
       "tools/pressure_test.py"
     ]
   },
-  "generated_from_commit": "45d476336da38e90b4927bfe29305be439338cce",
+  "generated_from_commit": "3a3d42b23cc2e7939d5d6469d215742611fc9693",
   "generator": "forge sync derived",
   "tool": "forge"
 }
