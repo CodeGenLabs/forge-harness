@@ -8,7 +8,7 @@
       },
       "markdown": {
         "files": 173,
-        "lines": 17562
+        "lines": 17793
       },
       "other": {
         "files": 8,
@@ -139,7 +139,7 @@
       "tools/pressure_test.py"
     ]
   },
-  "generated_from_commit": "3a3d42b23cc2e7939d5d6469d215742611fc9693",
+  "generated_from_commit": "4cba5cfaf3f917b87db177de4953cdb640c4e47b",
   "generator": "forge sync derived",
   "tool": "forge"
 }

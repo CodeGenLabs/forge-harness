@@ -188,9 +188,7 @@
           "src/forge/verify.py:470"
         ],
         "candidate": false,
-        "changes": [
-          "0016-phase-one-integration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/pitfalls.md:99",
         "evidence": [
           "test:tests/test_lifecycle.py::test_verify_finishes_build_before_starting_tests"
@@ -372,9 +370,7 @@
           "src/forge/validate.py:253"
         ],
         "candidate": false,
-        "changes": [
-          "0016-phase-one-integration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/pitfalls.md:81",
         "evidence": [
           "test:tests/test_lifecycle.py::test_archive_refuses_bare_placeholder_even_with_force"
@@ -398,9 +394,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0016-phase-one-integration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:126",
         "evidence": [],
         "governed_by": [],
@@ -426,9 +420,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0016-phase-one-integration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:271",
         "evidence": [],
         "governed_by": [],
@@ -576,9 +568,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0016-phase-one-integration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/guard/spec.md:26",
         "evidence": [],
         "governed_by": [],
@@ -638,9 +628,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0016-phase-one-integration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/skills/spec.md:199",
         "evidence": [],
         "governed_by": [],
@@ -713,9 +701,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0016-phase-one-integration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:309",
         "evidence": [],
         "governed_by": [],
@@ -739,9 +725,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0016-phase-one-integration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:230",
         "evidence": [],
         "governed_by": [],
@@ -768,9 +752,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0016-phase-one-integration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:258",
         "evidence": [],
         "governed_by": [],
@@ -1042,9 +1024,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0016-phase-one-integration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:154",
         "evidence": [],
         "governed_by": [],
@@ -1099,9 +1079,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0016-phase-one-integration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:187",
         "evidence": [],
         "governed_by": [],
@@ -1142,7 +1120,7 @@
       "tests_total": 872
     }
   },
-  "generated_from_commit": "edebfa8e36b2744ef18dc61715f80db3bd95862c",
+  "generated_from_commit": "4cba5cfaf3f917b87db177de4953cdb640c4e47b",
   "generator": "forge sync derived",
   "tool": "forge"
 }
