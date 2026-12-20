@@ -182,13 +182,15 @@
           "src/forge/verify.py"
         ],
         "anchors": [
-          "src/forge/verify.py#verify@edebfa8e36"
+          "src/forge/verify.py#verify@8fa54a0ea1"
         ],
         "back_references": [
           "src/forge/verify.py:470"
         ],
         "candidate": false,
-        "changes": [],
+        "changes": [
+          "0018-phase-three-quality"
+        ],
         "defined_in": "docs/system/pitfalls.md:99",
         "evidence": [
           "test:tests/test_lifecycle.py::test_verify_finishes_build_before_starting_tests"
@@ -699,6 +701,35 @@
         ],
         "title": "Track B changes can account for touched claims inline in proposal.md"
       },
+      "REQ-incremental-tests": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0018-phase-three-quality"
+        ],
+        "defined_in": "changes/0018-phase-three-quality/spec/workflow/spec.md:70",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-incremental-tests",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_incremental.py::test_fallback_for_stale_config_deletion_and_rename",
+          "tests/test_incremental.py::test_incremental_compare_runs_selected_and_control_and_reports_missed_failure",
+          "tests/test_incremental.py::test_incremental_shared_dependency_closure_explains_selection",
+          "tests/test_incremental.py::test_incremental_stale_or_missing_index_falls_back_full"
+        ],
+        "title": "Explain dependency-based selection and expand to full tests when fast selection is unsafe"
+      },
       "REQ-interface-points-to-ui-ux": {
         "anchor_paths": [],
         "anchors": [],
@@ -826,6 +857,34 @@
           "tests/test_evidence.py::test_portable_runner_without_xdist_filters_worker_options"
         ],
         "title": "Preserve test selection across systems"
+      },
+      "REQ-quality-matrix": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0018-phase-three-quality"
+        ],
+        "defined_in": "changes/0018-phase-three-quality/spec/workflow/spec.md:52",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-quality-matrix",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_quality.py::test_failed_skipped_and_unexecuted_are_distinct",
+          "tests/test_quality.py::test_links_do_not_prove_execution_or_impose_new_default",
+          "tests/test_quality.py::test_quality_commands"
+        ],
+        "title": "Join scenarios, tasks, test links, actual runs, evidence and reviews for explicitly selected requirements"
       },
       "REQ-risk-escalation": {
         "anchor_paths": [],
@@ -978,6 +1037,60 @@
         ],
         "title": "Forge router supports batch preparation and single decision gate"
       },
+      "REQ-spec-review": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0018-phase-three-quality"
+        ],
+        "defined_in": "changes/0018-phase-three-quality/spec/workflow/spec.md:21",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-spec-review",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_reviews.py::test_missing_scenario_cannot_be_approved",
+          "tests/test_reviews.py::test_packet_exposes_scenarios_diff_and_evidence",
+          "tests/test_reviews.py::test_review_needs_evidence_and_exposes_real_diff"
+        ],
+        "title": "Expose requirement scenarios, diff and evidence and record explicit per-requirement decisions"
+      },
+      "REQ-store-health": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0018-phase-three-quality"
+        ],
+        "defined_in": "changes/0018-phase-three-quality/spec/workflow/spec.md:88",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-store-health",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_health.py::test_mixed_anchor_counts_and_ledger_history"
+        ],
+        "title": "Report read-only claim and anchor health, priorities and ledger status"
+      },
       "REQ-task-context": {
         "anchor_paths": [],
         "anchors": [],
@@ -1058,6 +1171,65 @@
           "tests/test_taskstate.py::test_transitions_require_ordered_evidence_and_tick_only_after_review"
         ],
         "title": "Exclusive task lifecycle"
+      },
+      "REQ-tdd-proof": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0018-phase-three-quality"
+        ],
+        "defined_in": "changes/0018-phase-three-quality/spec/workflow/spec.md:3",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-tdd-proof",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_tdd.py::test_editing_test_after_green_invalidates_pair",
+          "tests/test_tdd.py::test_missing_node_runner_error_and_option_injection_are_distinguished",
+          "tests/test_tdd.py::test_red_then_green_pairs_same_node_task_requirement_and_digest",
+          "tests/test_tdd.py::test_requirement_must_belong_to_task",
+          "tests/test_tdd.py::test_skip_setup_error_and_new_nonassertion_red_cannot_prove_green"
+        ],
+        "title": "Bind RED and GREEN to one executed pytest node, task, requirement and unchanged test digest"
+      },
+      "REQ-technical-review": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0018-phase-three-quality"
+        ],
+        "defined_in": "changes/0018-phase-three-quality/spec/workflow/spec.md:34",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-technical-review",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_reviews.py::test_branch_review_requires_empty_requirement",
+          "tests/test_reviews.py::test_branch_round_cap_requires_human_and_resolution_is_explicit",
+          "tests/test_reviews.py::test_reviews_are_separate_and_stale_after_source_changes",
+          "tests/test_reviews.py::test_technical_findings_are_structured_and_rounds_escalate"
+        ],
+        "title": "Keep technical findings separate, invalidate changed inputs and escalate repeated blocking reviews"
       },
       "REQ-ui-ux-skill": {
         "anchor_paths": [],
@@ -1274,13 +1446,13 @@
       "claims": 10,
       "dangling_references": [],
       "decisions": 1,
-      "ids_indexed": 47,
+      "ids_indexed": 53,
       "invariants_without_tests": [],
-      "tests_tagged": 97,
-      "tests_total": 894
+      "tests_tagged": 117,
+      "tests_total": 914
     }
   },
-  "generated_from_commit": "2e3c91ba28b31f56c065647259a6402b090aaa35",
+  "generated_from_commit": "a3f344c2bfcaa9e7a18d6739df904233b947ed49",
   "generator": "forge sync derived",
   "tool": "forge"
 }

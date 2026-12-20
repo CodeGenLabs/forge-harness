@@ -56,12 +56,16 @@
         "src/forge/gates.py",
         "src/forge/gitio.py",
         "src/forge/guard.py",
+        "src/forge/health.py",
         "src/forge/hooks.py",
         "src/forge/hosts.py",
         "src/forge/impact.py",
         "src/forge/next_action.py",
         "src/forge/policy.py",
+        "src/forge/quality.py",
+        "src/forge/reviews.py",
         "src/forge/taskstate.py",
+        "src/forge/tdd.py",
         "src/forge/validate.py"
       ],
       "src/forge/context.py": [
@@ -93,6 +97,7 @@
         "src/forge/gitio.py",
         "src/forge/impact.py",
         "src/forge/policy.py",
+        "src/forge/quality.py",
         "src/forge/spec.py",
         "src/forge/validate.py",
         "src/forge/verify.py"
@@ -103,6 +108,12 @@
         "src/forge/config.py",
         "src/forge/gitio.py",
         "src/forge/taskstate.py"
+      ],
+      "src/forge/health.py": [
+        "src/forge/__init__.py",
+        "src/forge/anchor.py",
+        "src/forge/ledger.py",
+        "src/forge/store.py"
       ],
       "src/forge/hooks.py": [
         "src/forge/__init__.py",
@@ -157,6 +168,16 @@
         "src/forge/schema.py",
         "src/forge/store.py"
       ],
+      "src/forge/quality.py": [
+        "src/forge/__init__.py",
+        "src/forge/derive.py",
+        "src/forge/gitio.py",
+        "src/forge/policy.py",
+        "src/forge/reviews.py",
+        "src/forge/taskstate.py",
+        "src/forge/tdd.py",
+        "src/forge/walkthrough.py"
+      ],
       "src/forge/reconcile.py": [
         "src/forge/__init__.py",
         "src/forge/anchor.py",
@@ -165,6 +186,13 @@
       ],
       "src/forge/report.py": [
         "src/forge/__init__.py"
+      ],
+      "src/forge/reviews.py": [
+        "src/forge/__init__.py",
+        "src/forge/change.py",
+        "src/forge/gitio.py",
+        "src/forge/impact.py",
+        "src/forge/spec.py"
       ],
       "src/forge/scaffold.py": [
         "src/forge/__init__.py",
@@ -183,6 +211,9 @@
         "src/forge/change.py",
         "src/forge/gitio.py",
         "src/forge/guard.py"
+      ],
+      "src/forge/tdd.py": [
+        "src/forge/change.py"
       ],
       "src/forge/trace.py": [
         "src/forge/__init__.py",
@@ -210,6 +241,7 @@
         "src/forge/gitio.py",
         "src/forge/impact.py",
         "src/forge/ledger.py",
+        "src/forge/quality.py",
         "src/forge/spec.py",
         "src/forge/validate.py",
         "src/forge/walkthrough.py"
@@ -309,6 +341,11 @@
         "src/forge/change.py",
         "src/forge/cli.py"
       ],
+      "tests/test_health.py": [
+        "src/forge/__init__.py",
+        "src/forge/health.py",
+        "src/forge/ledger.py"
+      ],
       "tests/test_hooks.py": [
         "src/forge/__init__.py",
         "src/forge/anchor.py",
@@ -397,6 +434,13 @@
         "src/forge/gates.py",
         "src/forge/policy.py"
       ],
+      "tests/test_quality.py": [
+        "src/forge/__init__.py",
+        "src/forge/change.py",
+        "src/forge/cli.py",
+        "src/forge/gates.py",
+        "src/forge/quality.py"
+      ],
       "tests/test_reconcile.py": [
         "src/forge/__init__.py",
         "src/forge/cli.py",
@@ -408,6 +452,11 @@
         "src/forge/__init__.py",
         "src/forge/cli.py",
         "src/forge/report.py"
+      ],
+      "tests/test_reviews.py": [
+        "src/forge/__init__.py",
+        "src/forge/change.py",
+        "src/forge/reviews.py"
       ],
       "tests/test_scaffold.py": [
         "src/forge/__init__.py",
@@ -447,6 +496,11 @@
         "src/forge/change.py",
         "src/forge/taskstate.py"
       ],
+      "tests/test_tdd.py": [
+        "src/forge/__init__.py",
+        "src/forge/change.py",
+        "src/forge/tdd.py"
+      ],
       "tests/test_trace.py": [
         "src/forge/__init__.py",
         "src/forge/derive.py",
@@ -478,7 +532,7 @@
         "src/forge/skills.py"
       ]
     },
-    "files_with_imports": 67,
+    "files_with_imports": 75,
     "reverse": {
       "src/forge/__init__.py": [
         "src/forge/anchor.py",
@@ -488,6 +542,7 @@
         "src/forge/derive.py",
         "src/forge/gates.py",
         "src/forge/guard.py",
+        "src/forge/health.py",
         "src/forge/hooks.py",
         "src/forge/hosts.py",
         "src/forge/impact.py",
@@ -495,8 +550,10 @@
         "src/forge/ledger.py",
         "src/forge/next_action.py",
         "src/forge/policy.py",
+        "src/forge/quality.py",
         "src/forge/reconcile.py",
         "src/forge/report.py",
+        "src/forge/reviews.py",
         "src/forge/scaffold.py",
         "src/forge/taskstate.py",
         "src/forge/trace.py",
@@ -517,6 +574,7 @@
         "tests/test_fingerprint.py",
         "tests/test_gitio.py",
         "tests/test_guard.py",
+        "tests/test_health.py",
         "tests/test_hooks.py",
         "tests/test_hosts.py",
         "tests/test_impact.py",
@@ -528,14 +586,17 @@
         "tests/test_next_action.py",
         "tests/test_phase_one.py",
         "tests/test_policy.py",
+        "tests/test_quality.py",
         "tests/test_reconcile.py",
         "tests/test_report.py",
+        "tests/test_reviews.py",
         "tests/test_scaffold.py",
         "tests/test_schema.py",
         "tests/test_skill_companions.py",
         "tests/test_skills.py",
         "tests/test_spec.py",
         "tests/test_taskstate.py",
+        "tests/test_tdd.py",
         "tests/test_trace.py",
         "tests/test_validate.py",
         "tests/test_walkthrough.py",
@@ -546,6 +607,7 @@
         "src/forge/bootstrap.py",
         "src/forge/cli.py",
         "src/forge/context.py",
+        "src/forge/health.py",
         "src/forge/impact.py",
         "src/forge/ledger.py",
         "src/forge/policy.py",
@@ -573,8 +635,10 @@
         "src/forge/instructions.py",
         "src/forge/next_action.py",
         "src/forge/policy.py",
+        "src/forge/reviews.py",
         "src/forge/scaffold.py",
         "src/forge/taskstate.py",
+        "src/forge/tdd.py",
         "src/forge/trace.py",
         "src/forge/verify.py",
         "src/forge/walkthrough.py",
@@ -590,8 +654,11 @@
         "tests/test_lifecycle_repairs.py",
         "tests/test_next_action.py",
         "tests/test_policy.py",
+        "tests/test_quality.py",
+        "tests/test_reviews.py",
         "tests/test_spec.py",
         "tests/test_taskstate.py",
+        "tests/test_tdd.py",
         "tests/test_walkthrough.py"
       ],
       "src/forge/cli.py": [
@@ -613,6 +680,7 @@
         "tests/test_lifecycle_repairs.py",
         "tests/test_next_action.py",
         "tests/test_phase_one.py",
+        "tests/test_quality.py",
         "tests/test_reconcile.py",
         "tests/test_report.py",
         "tests/test_scaffold.py",
@@ -649,6 +717,7 @@
         "src/forge/gates.py",
         "src/forge/impact.py",
         "src/forge/instructions.py",
+        "src/forge/quality.py",
         "src/forge/scaffold.py",
         "src/forge/trace.py",
         "src/forge/validate.py",
@@ -689,7 +758,8 @@
         "tests/test_impact_scope.py",
         "tests/test_lifecycle.py",
         "tests/test_lifecycle_repairs.py",
-        "tests/test_policy.py"
+        "tests/test_policy.py",
+        "tests/test_quality.py"
       ],
       "src/forge/gitio.py": [
         "src/forge/anchor.py",
@@ -703,7 +773,9 @@
         "src/forge/impact.py",
         "src/forge/ledger.py",
         "src/forge/policy.py",
+        "src/forge/quality.py",
         "src/forge/reconcile.py",
+        "src/forge/reviews.py",
         "src/forge/taskstate.py",
         "src/forge/trace.py",
         "src/forge/validate.py",
@@ -719,6 +791,10 @@
         "src/forge/cli.py",
         "src/forge/context.py",
         "src/forge/taskstate.py"
+      ],
+      "src/forge/health.py": [
+        "src/forge/cli.py",
+        "tests/test_health.py"
       ],
       "src/forge/hooks.py": [
         "src/forge/cli.py",
@@ -736,6 +812,7 @@
         "src/forge/gates.py",
         "src/forge/instructions.py",
         "src/forge/policy.py",
+        "src/forge/reviews.py",
         "src/forge/verify.py",
         "tests/test_claim_granularity.py",
         "tests/test_impact.py",
@@ -745,8 +822,10 @@
         "tests/test_instructions.py"
       ],
       "src/forge/ledger.py": [
+        "src/forge/health.py",
         "src/forge/reconcile.py",
         "src/forge/verify.py",
+        "tests/test_health.py",
         "tests/test_hooks.py",
         "tests/test_ledger.py",
         "tests/test_reconcile.py"
@@ -758,13 +837,25 @@
         "src/forge/cli.py",
         "src/forge/gates.py",
         "src/forge/next_action.py",
+        "src/forge/quality.py",
         "tests/test_policy.py"
+      ],
+      "src/forge/quality.py": [
+        "src/forge/cli.py",
+        "src/forge/gates.py",
+        "src/forge/verify.py",
+        "tests/test_quality.py"
       ],
       "src/forge/reconcile.py": [
         "tests/test_reconcile.py"
       ],
       "src/forge/report.py": [
         "tests/test_report.py"
+      ],
+      "src/forge/reviews.py": [
+        "src/forge/cli.py",
+        "src/forge/quality.py",
+        "tests/test_reviews.py"
       ],
       "src/forge/scaffold.py": [
         "tests/test_lifecycle_repairs.py",
@@ -796,6 +887,7 @@
       "src/forge/spec.py": [
         "src/forge/context.py",
         "src/forge/gates.py",
+        "src/forge/reviews.py",
         "src/forge/trace.py",
         "src/forge/verify.py",
         "src/forge/walkthrough.py",
@@ -808,6 +900,7 @@
         "src/forge/bootstrap.py",
         "src/forge/context.py",
         "src/forge/evidence.py",
+        "src/forge/health.py",
         "src/forge/impact.py",
         "src/forge/instructions.py",
         "src/forge/ledger.py",
@@ -827,7 +920,13 @@
         "src/forge/cli.py",
         "src/forge/guard.py",
         "src/forge/next_action.py",
+        "src/forge/quality.py",
         "tests/test_taskstate.py"
+      ],
+      "src/forge/tdd.py": [
+        "src/forge/cli.py",
+        "src/forge/quality.py",
+        "tests/test_tdd.py"
       ],
       "src/forge/trace.py": [
         "src/forge/derive.py",
@@ -860,6 +959,7 @@
       ],
       "src/forge/walkthrough.py": [
         "src/forge/next_action.py",
+        "src/forge/quality.py",
         "src/forge/verify.py",
         "tests/test_walkthrough.py"
       ],
@@ -870,7 +970,7 @@
     "tool": "forge",
     "unresolved_imports": 0
   },
-  "generated_from_commit": "640a275d8eae5340b4760e0f8852ab552466bbdb",
+  "generated_from_commit": "a3f344c2bfcaa9e7a18d6739df904233b947ed49",
   "generator": "forge sync derived",
   "tool": "forge"
 }

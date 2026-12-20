@@ -60,6 +60,12 @@
       "REQ-impact-track-b-inline": [
         "tests/test_impact.py::test_track_b_change_reads_claims_touched_from_proposal_md"
       ],
+      "REQ-incremental-tests": [
+        "tests/test_incremental.py::test_fallback_for_stale_config_deletion_and_rename",
+        "tests/test_incremental.py::test_incremental_compare_runs_selected_and_control_and_reports_missed_failure",
+        "tests/test_incremental.py::test_incremental_shared_dependency_closure_explains_selection",
+        "tests/test_incremental.py::test_incremental_stale_or_missing_index_falls_back_full"
+      ],
       "REQ-interface-points-to-ui-ux": [
         "tests/test_skills.py::test_interface_skill_points_to_ui_ux_and_probe"
       ],
@@ -82,6 +88,11 @@
         "tests/test_evidence.py::test_portable_runner_fast_targets_and_all_select_full_suite",
         "tests/test_evidence.py::test_portable_runner_with_xdist_keeps_worker_options",
         "tests/test_evidence.py::test_portable_runner_without_xdist_filters_worker_options"
+      ],
+      "REQ-quality-matrix": [
+        "tests/test_quality.py::test_failed_skipped_and_unexecuted_are_distinct",
+        "tests/test_quality.py::test_links_do_not_prove_execution_or_impose_new_default",
+        "tests/test_quality.py::test_quality_commands"
       ],
       "REQ-risk-escalation": [
         "tests/test_policy.py::test_policy_escalates_for_custom_trigger",
@@ -108,6 +119,14 @@
       "REQ-skill-router-batch": [
         "tests/test_skills.py::test_forge_router_batch_preparation_section"
       ],
+      "REQ-spec-review": [
+        "tests/test_reviews.py::test_missing_scenario_cannot_be_approved",
+        "tests/test_reviews.py::test_packet_exposes_scenarios_diff_and_evidence",
+        "tests/test_reviews.py::test_review_needs_evidence_and_exposes_real_diff"
+      ],
+      "REQ-store-health": [
+        "tests/test_health.py::test_mixed_anchor_counts_and_ledger_history"
+      ],
       "REQ-task-context": [
         "tests/test_context.py::test_context_does_not_read_scope_outside_repository",
         "tests/test_context.py::test_context_includes_ratified_invariant_and_separates_candidate",
@@ -125,6 +144,19 @@
         "tests/test_taskstate.py::test_list_tasks_has_stable_ids_and_parsed_metadata",
         "tests/test_taskstate.py::test_no_second_active_or_silent_reorder",
         "tests/test_taskstate.py::test_transitions_require_ordered_evidence_and_tick_only_after_review"
+      ],
+      "REQ-tdd-proof": [
+        "tests/test_tdd.py::test_editing_test_after_green_invalidates_pair",
+        "tests/test_tdd.py::test_missing_node_runner_error_and_option_injection_are_distinguished",
+        "tests/test_tdd.py::test_red_then_green_pairs_same_node_task_requirement_and_digest",
+        "tests/test_tdd.py::test_requirement_must_belong_to_task",
+        "tests/test_tdd.py::test_skip_setup_error_and_new_nonassertion_red_cannot_prove_green"
+      ],
+      "REQ-technical-review": [
+        "tests/test_reviews.py::test_branch_review_requires_empty_requirement",
+        "tests/test_reviews.py::test_branch_round_cap_requires_human_and_resolution_is_explicit",
+        "tests/test_reviews.py::test_reviews_are_separate_and_stale_after_source_changes",
+        "tests/test_reviews.py::test_technical_findings_are_structured_and_rounds_escalate"
       ],
       "REQ-ui-ux-skill": [
         "tests/test_skills.py::test_ui_ux_skill_properties"
@@ -1809,28 +1841,28 @@
             "covers": [
               "REQ-portable-python-command"
             ],
-            "line": 222,
+            "line": 223,
             "name": "test_portable_python_project_venv_and_arguments"
           },
           {
             "covers": [
               "REQ-portable-python-command"
             ],
-            "line": 246,
+            "line": 247,
             "name": "test_portable_python_fallback_exit_and_timeout"
           },
           {
             "covers": [
               "REQ-portable-python-command"
             ],
-            "line": 257,
+            "line": 258,
             "name": "test_portable_python_evidence_literal_target"
           },
           {
             "covers": [
               "REQ-portable-python-command"
             ],
-            "line": 269,
+            "line": 270,
             "name": "test_portable_python_invalid_and_legacy"
           }
         ],
@@ -2215,6 +2247,19 @@
             ],
             "line": 269,
             "name": "test_active_task_segment_globs"
+          }
+        ],
+        "untagged": 0
+      },
+      "tests/test_health.py": {
+        "language": "python",
+        "tests": [
+          {
+            "covers": [
+              "REQ-store-health"
+            ],
+            "line": 6,
+            "name": "test_mixed_anchor_counts_and_ledger_history"
           }
         ],
         "untagged": 0
@@ -2739,6 +2784,40 @@
           }
         ],
         "untagged": 18
+      },
+      "tests/test_incremental.py": {
+        "language": "python",
+        "tests": [
+          {
+            "covers": [
+              "REQ-incremental-tests"
+            ],
+            "line": 20,
+            "name": "test_incremental_shared_dependency_closure_explains_selection"
+          },
+          {
+            "covers": [
+              "REQ-incremental-tests"
+            ],
+            "line": 39,
+            "name": "test_incremental_stale_or_missing_index_falls_back_full"
+          },
+          {
+            "covers": [
+              "REQ-incremental-tests"
+            ],
+            "line": 54,
+            "name": "test_incremental_compare_runs_selected_and_control_and_reports_missed_failure"
+          },
+          {
+            "covers": [
+              "REQ-incremental-tests"
+            ],
+            "line": 66,
+            "name": "test_fallback_for_stale_config_deletion_and_rename"
+          }
+        ],
+        "untagged": 0
       },
       "tests/test_instructions.py": {
         "language": "python",
@@ -3641,6 +3720,33 @@
         ],
         "untagged": 0
       },
+      "tests/test_quality.py": {
+        "language": "python",
+        "tests": [
+          {
+            "covers": [
+              "REQ-quality-matrix"
+            ],
+            "line": 18,
+            "name": "test_links_do_not_prove_execution_or_impose_new_default"
+          },
+          {
+            "covers": [
+              "REQ-quality-matrix"
+            ],
+            "line": 32,
+            "name": "test_failed_skipped_and_unexecuted_are_distinct"
+          },
+          {
+            "covers": [
+              "REQ-quality-matrix"
+            ],
+            "line": 44,
+            "name": "test_quality_commands"
+          }
+        ],
+        "untagged": 0
+      },
       "tests/test_reconcile.py": {
         "language": "python",
         "tests": [
@@ -3767,6 +3873,61 @@
           }
         ],
         "untagged": 9
+      },
+      "tests/test_reviews.py": {
+        "language": "python",
+        "tests": [
+          {
+            "covers": [
+              "REQ-spec-review"
+            ],
+            "line": 28,
+            "name": "test_packet_exposes_scenarios_diff_and_evidence"
+          },
+          {
+            "covers": [
+              "REQ-spec-review"
+            ],
+            "line": 37,
+            "name": "test_missing_scenario_cannot_be_approved"
+          },
+          {
+            "covers": [
+              "REQ-technical-review"
+            ],
+            "line": 45,
+            "name": "test_reviews_are_separate_and_stale_after_source_changes"
+          },
+          {
+            "covers": [
+              "REQ-technical-review"
+            ],
+            "line": 60,
+            "name": "test_technical_findings_are_structured_and_rounds_escalate"
+          },
+          {
+            "covers": [
+              "REQ-technical-review"
+            ],
+            "line": 77,
+            "name": "test_branch_review_requires_empty_requirement"
+          },
+          {
+            "covers": [
+              "REQ-spec-review"
+            ],
+            "line": 89,
+            "name": "test_review_needs_evidence_and_exposes_real_diff"
+          },
+          {
+            "covers": [
+              "REQ-technical-review"
+            ],
+            "line": 98,
+            "name": "test_branch_round_cap_requires_human_and_resolution_is_explicit"
+          }
+        ],
+        "untagged": 0
       },
       "tests/test_scaffold.py": {
         "language": "python",
@@ -4608,6 +4769,47 @@
         ],
         "untagged": 0
       },
+      "tests/test_tdd.py": {
+        "language": "python",
+        "tests": [
+          {
+            "covers": [
+              "REQ-tdd-proof"
+            ],
+            "line": 17,
+            "name": "test_red_then_green_pairs_same_node_task_requirement_and_digest"
+          },
+          {
+            "covers": [
+              "REQ-tdd-proof"
+            ],
+            "line": 33,
+            "name": "test_missing_node_runner_error_and_option_injection_are_distinguished"
+          },
+          {
+            "covers": [
+              "REQ-tdd-proof"
+            ],
+            "line": 43,
+            "name": "test_editing_test_after_green_invalidates_pair"
+          },
+          {
+            "covers": [
+              "REQ-tdd-proof"
+            ],
+            "line": 59,
+            "name": "test_skip_setup_error_and_new_nonassertion_red_cannot_prove_green"
+          },
+          {
+            "covers": [
+              "REQ-tdd-proof"
+            ],
+            "line": 86,
+            "name": "test_requirement_must_belong_to_task"
+          }
+        ],
+        "untagged": 0
+      },
       "tests/test_trace.py": {
         "language": "python",
         "tests": [
@@ -5074,10 +5276,10 @@
         "untagged": 6
       }
     },
-    "tagged_tests": 97,
-    "total_tests": 894
+    "tagged_tests": 117,
+    "total_tests": 914
   },
-  "generated_from_commit": "640a275d8eae5340b4760e0f8852ab552466bbdb",
+  "generated_from_commit": "a3f344c2bfcaa9e7a18d6739df904233b947ed49",
   "generator": "forge sync derived",
   "tool": "forge"
 }
