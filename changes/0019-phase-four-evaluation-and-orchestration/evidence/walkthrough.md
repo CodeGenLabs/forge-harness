@@ -143,7 +143,7 @@ Local fake agents alternated clean fixtures. An independent verifier deliberatel
 - **Captured Proof:**
   ```text
   $ python -m forge waves --change 1 --json
-  {"blocked": [], "conflicts": [{"reason": "shared contract: API-pay", "tasks": [1, 2]}, {"reason": "migration ordering", "tasks": [3, 4]}], "dependencies": {"1": [], "2": [], "3": [], "4": []}, "tasks": [{"budget": null, "contracts": ["API-pay"], "id": "f211bce58466fa2f", "number"...
+  {"blocked": [], "conflicts": [{"reason": "shared contract: API_pay", "tasks": [1, 2]}, {"reason": "migration ordering", "tasks": [3, 4]}], "dependencies": {"1": [], "2": [], "3": [], "4": []}, "tasks": [{"budget": null, "contracts": ["API_pay"], "id": "f211bce58466fa2f", "number"...
   exit 0
   ```
 - **Result:** PASS
