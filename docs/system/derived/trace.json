@@ -188,7 +188,9 @@
           "src/forge/verify.py:470"
         ],
         "candidate": false,
-        "changes": [],
+        "changes": [
+          "0019-phase-four-evaluation-and-orchestration"
+        ],
         "defined_in": "docs/system/pitfalls.md:99",
         "evidence": [
           "test:tests/test_lifecycle.py::test_verify_finishes_build_before_starting_tests"
@@ -415,6 +417,34 @@
         ],
         "title": "Isolated change creation"
       },
+      "REQ-change-search": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0019-phase-four-evaluation-and-orchestration"
+        ],
+        "defined_in": "changes/0019-phase-four-evaluation-and-orchestration/spec/workflow/spec.md:83",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-change-search",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_learning.py::test_advisory_cli",
+          "tests/test_learning.py::test_symbol_and_req_outrank_keyword",
+          "tests/test_learning.py::test_unreadable_archive_and_retired_claim"
+        ],
+        "title": "Rank historical changes by matching symbols, requirements, paths and current claims without blocking gates"
+      },
       "REQ-ci-lifecycle": {
         "anchor_paths": [],
         "anchors": [],
@@ -440,6 +470,35 @@
           "tests/test_ci_lifecycle.py::test_lifecycle_runs_and_saves_a_log_in_each_matrix_cell"
         ],
         "title": "Exercise the real CLI from change creation through archive preview"
+      },
+      "REQ-controlled-workers": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0019-phase-four-evaluation-and-orchestration"
+        ],
+        "defined_in": "changes/0019-phase-four-evaluation-and-orchestration/spec/workflow/spec.md:47",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-controlled-workers",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_workers.py::test_changed_base_refuses_integration",
+          "tests/test_workers.py::test_failure_preserves_worker",
+          "tests/test_workers.py::test_opt_in_and_isolated_integration",
+          "tests/test_workers.py::test_worker_may_not_commit_on_an_attached_branch"
+        ],
+        "title": "Require explicit host and user opt-in, isolate workers and stop on failure, scope violations, conflicts or base drift"
       },
       "REQ-drift-changed-only": {
         "anchor_paths": [],
@@ -750,6 +809,59 @@
         ],
         "title": "The interface contract names the procedure"
       },
+      "REQ-isolated-pressure": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0019-phase-four-evaluation-and-orchestration"
+        ],
+        "defined_in": "changes/0019-phase-four-evaluation-and-orchestration/spec/workflow/spec.md:3",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-isolated-pressure",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_pressure.py::test_pair_runs_in_clean_fixture_without_host_instructions"
+        ],
+        "title": "Run alternating paired trials from clean copies of one fixture commit with identical budgets and isolated prompts"
+      },
+      "REQ-lesson-proposal": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0019-phase-four-evaluation-and-orchestration"
+        ],
+        "defined_in": "changes/0019-phase-four-evaluation-and-orchestration/spec/workflow/spec.md:70",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-lesson-proposal",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_learning.py::test_idempotent_proposals_never_edit_store",
+          "tests/test_learning.py::test_no_unsupported_or_ratified_claim"
+        ],
+        "title": "Propose evidence-linked lessons without changing claims or duplicating equivalent lessons"
+      },
       "REQ-next-action": {
         "anchor_paths": [],
         "anchors": [],
@@ -853,6 +965,32 @@
           "tests/test_evidence.py::test_portable_runner_without_xdist_filters_worker_options"
         ],
         "title": "Preserve test selection across systems"
+      },
+      "REQ-pressure-results": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0019-phase-four-evaluation-and-orchestration"
+        ],
+        "defined_in": "changes/0019-phase-four-evaluation-and-orchestration/spec/workflow/spec.md:16",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-pressure-results",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_pressure.py::test_report_keeps_unknowns_and_separates_revision"
+        ],
+        "title": "Group comparable trials and separate independent checks from human assessment, preserving unknown metrics"
       },
       "REQ-quality-matrix": {
         "anchor_paths": [],
@@ -1108,6 +1246,35 @@
           "tests/test_context.py::test_omissions_are_metadata_only_and_scope_finds_invariants"
         ],
         "title": "Budgeted local context"
+      },
+      "REQ-task-graph": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0019-phase-four-evaluation-and-orchestration"
+        ],
+        "defined_in": "changes/0019-phase-four-evaluation-and-orchestration/spec/workflow/spec.md:29",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-task-graph",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_waves.py::test_cycle_and_missing",
+          "tests/test_waves.py::test_disjoint_contracts_and_dependencies",
+          "tests/test_waves.py::test_files_on_same_ratified_contract_are_not_parallel",
+          "tests/test_waves.py::test_migrations_and_overlapping_globs_are_serial"
+        ],
+        "title": "Plan stable task waves with cycle witnesses, dependency checks and conservative scope handling"
       },
       "REQ-task-resume": {
         "anchor_paths": [],
@@ -1432,13 +1599,13 @@
       "claims": 10,
       "dangling_references": [],
       "decisions": 1,
-      "ids_indexed": 53,
+      "ids_indexed": 59,
       "invariants_without_tests": [],
-      "tests_tagged": 117,
-      "tests_total": 914
+      "tests_tagged": 132,
+      "tests_total": 929
     }
   },
-  "generated_from_commit": "f9dab77921a3b0520f07500e06d3d22ace27207f",
+  "generated_from_commit": "7114b9ec751acd46bfb1a6b43aadc35c64f28432",
   "generator": "forge sync derived",
   "tool": "forge"
 }

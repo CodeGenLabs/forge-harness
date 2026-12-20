@@ -7,10 +7,21 @@
         "tests/test_change.py::test_atomic_open_respects_sibling_worktree_number",
         "tests/test_change.py::test_atomic_recovery_checks_head_before_rollback"
       ],
+      "REQ-change-search": [
+        "tests/test_learning.py::test_advisory_cli",
+        "tests/test_learning.py::test_symbol_and_req_outrank_keyword",
+        "tests/test_learning.py::test_unreadable_archive_and_retired_claim"
+      ],
       "REQ-ci-lifecycle": [
         "tests/test_ci_lifecycle.py::test_lifecycle_rejects_a_green_report_without_test_execution",
         "tests/test_ci_lifecycle.py::test_lifecycle_rejects_the_wrong_blocker_and_logs_it",
         "tests/test_ci_lifecycle.py::test_lifecycle_runs_and_saves_a_log_in_each_matrix_cell"
+      ],
+      "REQ-controlled-workers": [
+        "tests/test_workers.py::test_changed_base_refuses_integration",
+        "tests/test_workers.py::test_failure_preserves_worker",
+        "tests/test_workers.py::test_opt_in_and_isolated_integration",
+        "tests/test_workers.py::test_worker_may_not_commit_on_an_attached_branch"
       ],
       "REQ-drift-changed-only": [
         "tests/test_anchor_store.py::test_the_filter_keeps_claims_anchoring_a_changed_file"
@@ -69,6 +80,13 @@
       "REQ-interface-points-to-ui-ux": [
         "tests/test_skills.py::test_interface_skill_points_to_ui_ux_and_probe"
       ],
+      "REQ-isolated-pressure": [
+        "tests/test_pressure.py::test_pair_runs_in_clean_fixture_without_host_instructions"
+      ],
+      "REQ-lesson-proposal": [
+        "tests/test_learning.py::test_idempotent_proposals_never_edit_store",
+        "tests/test_learning.py::test_no_unsupported_or_ratified_claim"
+      ],
       "REQ-next-action": [
         "tests/test_next_action.py::test_changed_review_input_requires_rerun",
         "tests/test_next_action.py::test_cli_progression_and_scope",
@@ -88,6 +106,9 @@
         "tests/test_evidence.py::test_portable_runner_fast_targets_and_all_select_full_suite",
         "tests/test_evidence.py::test_portable_runner_with_xdist_keeps_worker_options",
         "tests/test_evidence.py::test_portable_runner_without_xdist_filters_worker_options"
+      ],
+      "REQ-pressure-results": [
+        "tests/test_pressure.py::test_report_keeps_unknowns_and_separates_revision"
       ],
       "REQ-quality-matrix": [
         "tests/test_quality.py::test_failed_skipped_and_unexecuted_are_distinct",
@@ -133,6 +154,12 @@
         "tests/test_context.py::test_context_includes_selected_task_and_reports_budget_overflow",
         "tests/test_context.py::test_context_rejects_invalid_task_number_or_budget",
         "tests/test_context.py::test_omissions_are_metadata_only_and_scope_finds_invariants"
+      ],
+      "REQ-task-graph": [
+        "tests/test_waves.py::test_cycle_and_missing",
+        "tests/test_waves.py::test_disjoint_contracts_and_dependencies",
+        "tests/test_waves.py::test_files_on_same_ratified_contract_are_not_parallel",
+        "tests/test_waves.py::test_migrations_and_overlapping_globs_are_serial"
       ],
       "REQ-task-resume": [
         "tests/test_taskstate.py::test_read_only_and_red_error",
@@ -2910,6 +2937,47 @@
         ],
         "untagged": 17
       },
+      "tests/test_learning.py": {
+        "language": "python",
+        "tests": [
+          {
+            "covers": [
+              "REQ-lesson-proposal"
+            ],
+            "line": 5,
+            "name": "test_idempotent_proposals_never_edit_store"
+          },
+          {
+            "covers": [
+              "REQ-change-search"
+            ],
+            "line": 17,
+            "name": "test_symbol_and_req_outrank_keyword"
+          },
+          {
+            "covers": [
+              "REQ-lesson-proposal"
+            ],
+            "line": 28,
+            "name": "test_no_unsupported_or_ratified_claim"
+          },
+          {
+            "covers": [
+              "REQ-change-search"
+            ],
+            "line": 49,
+            "name": "test_unreadable_archive_and_retired_claim"
+          },
+          {
+            "covers": [
+              "REQ-change-search"
+            ],
+            "line": 65,
+            "name": "test_advisory_cli"
+          }
+        ],
+        "untagged": 0
+      },
       "tests/test_ledger.py": {
         "language": "python",
         "tests": [
@@ -3716,6 +3784,26 @@
             ],
             "line": 74,
             "name": "test_cli_cannot_weaken_explicit_repository_profile"
+          }
+        ],
+        "untagged": 0
+      },
+      "tests/test_pressure.py": {
+        "language": "python",
+        "tests": [
+          {
+            "covers": [
+              "REQ-isolated-pressure"
+            ],
+            "line": 8,
+            "name": "test_pair_runs_in_clean_fixture_without_host_instructions"
+          },
+          {
+            "covers": [
+              "REQ-pressure-results"
+            ],
+            "line": 32,
+            "name": "test_report_keeps_unknowns_and_separates_revision"
           }
         ],
         "untagged": 0
@@ -5274,12 +5362,80 @@
           }
         ],
         "untagged": 6
+      },
+      "tests/test_waves.py": {
+        "language": "python",
+        "tests": [
+          {
+            "covers": [
+              "REQ-task-graph"
+            ],
+            "line": 12,
+            "name": "test_cycle_and_missing"
+          },
+          {
+            "covers": [
+              "REQ-task-graph"
+            ],
+            "line": 20,
+            "name": "test_disjoint_contracts_and_dependencies"
+          },
+          {
+            "covers": [
+              "REQ-task-graph"
+            ],
+            "line": 28,
+            "name": "test_migrations_and_overlapping_globs_are_serial"
+          },
+          {
+            "covers": [
+              "REQ-task-graph"
+            ],
+            "line": 34,
+            "name": "test_files_on_same_ratified_contract_are_not_parallel"
+          }
+        ],
+        "untagged": 0
+      },
+      "tests/test_workers.py": {
+        "language": "python",
+        "tests": [
+          {
+            "covers": [
+              "REQ-controlled-workers"
+            ],
+            "line": 15,
+            "name": "test_opt_in_and_isolated_integration"
+          },
+          {
+            "covers": [
+              "REQ-controlled-workers"
+            ],
+            "line": 30,
+            "name": "test_failure_preserves_worker"
+          },
+          {
+            "covers": [
+              "REQ-controlled-workers"
+            ],
+            "line": 39,
+            "name": "test_changed_base_refuses_integration"
+          },
+          {
+            "covers": [
+              "REQ-controlled-workers"
+            ],
+            "line": 49,
+            "name": "test_worker_may_not_commit_on_an_attached_branch"
+          }
+        ],
+        "untagged": 0
       }
     },
-    "tagged_tests": 117,
-    "total_tests": 914
+    "tagged_tests": 132,
+    "total_tests": 929
   },
-  "generated_from_commit": "a3f344c2bfcaa9e7a18d6739df904233b947ed49",
+  "generated_from_commit": "7114b9ec751acd46bfb1a6b43aadc35c64f28432",
   "generator": "forge sync derived",
   "tool": "forge"
 }

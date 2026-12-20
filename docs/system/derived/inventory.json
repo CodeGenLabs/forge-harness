@@ -7,20 +7,20 @@
         "lines": 896
       },
       "markdown": {
-        "files": 187,
-        "lines": 18978
+        "files": 194,
+        "lines": 19443
       },
       "other": {
-        "files": 10,
-        "lines": 3075
+        "files": 11,
+        "lines": 3519
       },
       "powershell": {
         "files": 1,
         "lines": 118
       },
       "python": {
-        "files": 87,
-        "lines": 31084
+        "files": 94,
+        "lines": 31657
       },
       "script": {
         "files": 1,
@@ -39,15 +39,15 @@
         "lines": 9546
       },
       "yaml": {
-        "files": 18,
-        "lines": 416
+        "files": 19,
+        "lines": 420
       }
     },
     "entry_points": [
       "src/forge/cli.py"
     ],
-    "files_considered": 312,
-    "files_tracked": 312,
+    "files_considered": 328,
+    "files_tracked": 328,
     "stack": {
       "python": {
         "lockfile": null,
@@ -124,6 +124,7 @@
       "tests/test_impact_scope.py",
       "tests/test_incremental.py",
       "tests/test_instructions.py",
+      "tests/test_learning.py",
       "tests/test_ledger.py",
       "tests/test_lifecycle.py",
       "tests/test_lifecycle_repairs.py",
@@ -131,6 +132,7 @@
       "tests/test_perturbations.py",
       "tests/test_phase_one.py",
       "tests/test_policy.py",
+      "tests/test_pressure.py",
       "tests/test_quality.py",
       "tests/test_reconcile.py",
       "tests/test_report.py",
@@ -145,10 +147,12 @@
       "tests/test_trace.py",
       "tests/test_validate.py",
       "tests/test_walkthrough.py",
+      "tests/test_waves.py",
+      "tests/test_workers.py",
       "tools/pressure_test.py"
     ]
   },
-  "generated_from_commit": "f9dab77921a3b0520f07500e06d3d22ace27207f",
+  "generated_from_commit": "7114b9ec751acd46bfb1a6b43aadc35c64f28432",
   "generator": "forge sync derived",
   "tool": "forge"
 }
