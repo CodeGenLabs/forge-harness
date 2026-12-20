@@ -51,3 +51,16 @@ caught-by: trace.claim_touch_complete   # or `none`
 
 The situation, concretely enough that two people would set up the same test.
 ```
+
+## Isolated trials
+
+Use a separate, minimal committed fixture with no secrets. The runner copies tracked regular files into a new directory per arm. It omits common host instruction files and injects only the selected skill in the skill arm. It resets HOME and alternates arm order across repetitions. The worker receives the budget via FORGE_BUDGET and must enforce it. An independent verifier receives the modified fixture as its working directory. The command may emit JSON with tokens, interventions and scope_violation. Absent measurements remain unknown.
+
+The temporary directory does not enforce OS isolation. Only pass --isolated-host after configuring a sandbox that denies access to the working repository, credentials and global skill discovery. Use versioned model and command names. Keep transcripts local.
+
+```sh
+python tools/pressure_test.py --fixture ../fixture --agent "isolated-agent" --model fake-v1 --verifier "independent-check" --skill implement --isolated-host --timeout 60 --budget 4096 --repeat 2 --out ../trial
+python tools/pressure_test.py --report ../trial/pressure.json
+```
+
+Automated tests use a deterministic fake agent. A command returning zero while its independent verifier fails is a false pass. The denominator is successful agent exits with a verifier result. Human review remains separate.

@@ -71,3 +71,12 @@ forge review summary --change 1
 forge matrix --change 1 --json
 forge health --json
 ```
+
+### Waves · Lessons
+
+Lập kế hoạch bằng `forge waves --change 1`. Khai báo `[depends: 1, 2]`, `[contract: API-pay]`, `[scope: src/a.py]` và `[budget: 2]` (số file) trên dòng task khi cần. `forge workers` chạy một nhóm khi có `--parallel --host-allowed`, nhận mảng đối số JSON cho `--worker` và `--check`. Chỉ dùng lệnh tin cậy trong sandbox vì các worktree dùng chung Git. Đọc manifest trước khi dọn dẹp. `forge lesson` ghi đề xuất chờ người duyệt, nguồn tính từ thư mục change. `forge similar` chỉ tra cứu lịch sử.
+
+```sh
+forge lesson --change 1 --req REQ-demo --anchor src/app.py --source tasks.md --text "Validate inputs"
+forge similar --change 1 --json
+```

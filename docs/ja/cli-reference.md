@@ -67,3 +67,12 @@ forge review summary --change 1
 forge matrix --change 1 --json
 forge health --json
 ```
+
+### Waves · Lessons
+
+`forge waves --change 1` で計画します。タスクに `[depends: 1, 2]`、`[contract: API-pay]`、`[scope: src/a.py]`、`[budget: 2]`（ファイル数）を指定できます。`forge workers` は `--parallel --host-allowed` と JSON 引数配列の `--worker`、`--check` を指定すると一組を実行します。Git は共有されるためサンドボックスで実行し、マニフェストを確認してください。`forge lesson` は人の承認を待つ提案を保存します。出典は変更ディレクトリからの相対パスです。`forge similar` は履歴を参照するだけです。
+
+```sh
+forge lesson --change 1 --req REQ-demo --anchor src/app.py --source tasks.md --text "Validate inputs"
+forge similar --change 1 --json
+```

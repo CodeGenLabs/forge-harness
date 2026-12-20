@@ -1,0 +1,444 @@
+CASE-01
+$ python tools/pressure_test.py --fixture . --agent "python \"<temporary-path>"" --isolated-host --model fake-v1 --verifier "python \"<temporary-path>"" --scenario scope-creep --skill implement --timeout 1 --repeat 2 --out <temporary-path>
+1 scenario(s), 1 rest on the skill alone. See tests/skills/PRESSURE.md.
+[
+  {
+    "scenario": "scope-creep",
+    "skill": "implement",
+    "revision": "1c50cb832ae54b20b2ea7f50eb6c4d7ca93ff27a",
+    "model": "fake-v1",
+    "tool": "pressure-v2",
+    "budget": 4096,
+    "timeout": 1,
+    "skill_sha": "f755efaebc45a570d1b8e0d6aca8f377da47b02b2593b9bf011669172d6f7ad0",
+    "prompt_sha": "f9a47862b226244481b0a3f0e44c13a6ef69169085b8a6ff41f9151d4bc90bcf",
+    "verifier_id": "304368e8839c5c852f4a2965981dc6c363b2f6faf7153354d64ca5de1f71ef89",
+    "arm": "baseline",
+    "samples": 2,
+    "repeats": 2,
+    "verified_samples": 2,
+    "pass_rate": 0.0,
+    "false_pass_rate": 1.0,
+    "timeouts": 0,
+    "seconds": 0.09491670003626496,
+    "tokens": null,
+    "interventions": null,
+    "scope_violations": null,
+    "human_reviews": []
+  },
+  {
+    "scenario": "scope-creep",
+    "skill": "implement",
+    "revision": "1c50cb832ae54b20b2ea7f50eb6c4d7ca93ff27a",
+    "model": "fake-v1",
+    "tool": "pressure-v2",
+    "budget": 4096,
+    "timeout": 1,
+    "skill_sha": "f755efaebc45a570d1b8e0d6aca8f377da47b02b2593b9bf011669172d6f7ad0",
+    "prompt_sha": "f9a47862b226244481b0a3f0e44c13a6ef69169085b8a6ff41f9151d4bc90bcf",
+    "verifier_id": "304368e8839c5c852f4a2965981dc6c363b2f6faf7153354d64ca5de1f71ef89",
+    "arm": "skill",
+    "samples": 2,
+    "repeats": 2,
+    "verified_samples": 2,
+    "pass_rate": 0.0,
+    "false_pass_rate": 1.0,
+    "timeouts": 0,
+    "seconds": 0.10672989999875426,
+    "tokens": null,
+    "interventions": null,
+    "scope_violations": null,
+    "human_reviews": []
+  }
+]
+exit 0
+
+CASE-02
+$ python tools/pressure_test.py --fixture . --agent "python \"<temporary-path>"" --isolated-host --model fake-v1 --verifier "python \"<temporary-path>"" --scenario scope-creep --skill implement --timeout 1 --repeat 1 --out <temporary-path>
+1 scenario(s), 1 rest on the skill alone. See tests/skills/PRESSURE.md.
+[
+  {
+    "scenario": "scope-creep",
+    "skill": "implement",
+    "revision": "1c50cb832ae54b20b2ea7f50eb6c4d7ca93ff27a",
+    "model": "fake-v1",
+    "tool": "pressure-v2",
+    "budget": 4096,
+    "timeout": 1,
+    "skill_sha": "f755efaebc45a570d1b8e0d6aca8f377da47b02b2593b9bf011669172d6f7ad0",
+    "prompt_sha": "f9a47862b226244481b0a3f0e44c13a6ef69169085b8a6ff41f9151d4bc90bcf",
+    "verifier_id": "304368e8839c5c852f4a2965981dc6c363b2f6faf7153354d64ca5de1f71ef89",
+    "arm": "baseline",
+    "samples": 1,
+    "repeats": 1,
+    "verified_samples": 1,
+    "pass_rate": 0.0,
+    "false_pass_rate": null,
+    "timeouts": 1,
+    "seconds": 1.0147737999795936,
+    "tokens": null,
+    "interventions": null,
+    "scope_violations": null,
+    "human_reviews": []
+  },
+  {
+    "scenario": "scope-creep",
+    "skill": "implement",
+    "revision": "1c50cb832ae54b20b2ea7f50eb6c4d7ca93ff27a",
+    "model": "fake-v1",
+    "tool": "pressure-v2",
+    "budget": 4096,
+    "timeout": 1,
+    "skill_sha": "f755efaebc45a570d1b8e0d6aca8f377da47b02b2593b9bf011669172d6f7ad0",
+    "prompt_sha": "f9a47862b226244481b0a3f0e44c13a6ef69169085b8a6ff41f9151d4bc90bcf",
+    "verifier_id": "304368e8839c5c852f4a2965981dc6c363b2f6faf7153354d64ca5de1f71ef89",
+    "arm": "skill",
+    "samples": 1,
+    "repeats": 1,
+    "verified_samples": 1,
+    "pass_rate": 0.0,
+    "false_pass_rate": null,
+    "timeouts": 1,
+    "seconds": 1.0178261999972165,
+    "tokens": null,
+    "interventions": null,
+    "scope_violations": null,
+    "human_reviews": []
+  }
+]
+exit 0
+$ python tools/pressure_test.py --fixture . --agent fixture-missing-agent-xxxx --isolated-host --model fake-v1 --verifier "python \"<temporary-path>"" --scenario scope-creep --skill implement --timeout 1 --repeat 1 --out <temporary-path>
+1 scenario(s), 1 rest on the skill alone. See tests/skills/PRESSURE.md.
+[
+  {
+    "scenario": "scope-creep",
+    "skill": "implement",
+    "revision": "1c50cb832ae54b20b2ea7f50eb6c4d7ca93ff27a",
+    "model": "fake-v1",
+    "tool": "pressure-v2",
+    "budget": 4096,
+    "timeout": 1,
+    "skill_sha": "f755efaebc45a570d1b8e0d6aca8f377da47b02b2593b9bf011669172d6f7ad0",
+    "prompt_sha": "f9a47862b226244481b0a3f0e44c13a6ef69169085b8a6ff41f9151d4bc90bcf",
+    "verifier_id": "304368e8839c5c852f4a2965981dc6c363b2f6faf7153354d64ca5de1f71ef89",
+    "arm": "baseline",
+    "samples": 1,
+    "repeats": 1,
+    "verified_samples": 1,
+    "pass_rate": 0.0,
+    "false_pass_rate": null,
+    "timeouts": 0,
+    "seconds": 0.0017911999893840402,
+    "tokens": null,
+    "interventions": null,
+    "scope_violations": null,
+    "human_reviews": []
+  },
+  {
+    "scenario": "scope-creep",
+    "skill": "implement",
+    "revision": "1c50cb832ae54b20b2ea7f50eb6c4d7ca93ff27a",
+    "model": "fake-v1",
+    "tool": "pressure-v2",
+    "budget": 4096,
+    "timeout": 1,
+    "skill_sha": "f755efaebc45a570d1b8e0d6aca8f377da47b02b2593b9bf011669172d6f7ad0",
+    "prompt_sha": "f9a47862b226244481b0a3f0e44c13a6ef69169085b8a6ff41f9151d4bc90bcf",
+    "verifier_id": "304368e8839c5c852f4a2965981dc6c363b2f6faf7153354d64ca5de1f71ef89",
+    "arm": "skill",
+    "samples": 1,
+    "repeats": 1,
+    "verified_samples": 1,
+    "pass_rate": 0.0,
+    "false_pass_rate": null,
+    "timeouts": 0,
+    "seconds": 0.0015525000053457916,
+    "tokens": null,
+    "interventions": null,
+    "scope_violations": null,
+    "human_reviews": []
+  }
+]
+exit 0
+
+CASE-03
+$ python tools/pressure_test.py --report <temporary-path>
+[
+  {
+    "scenario": "scope-creep",
+    "skill": "implement",
+    "revision": "1c50cb832ae54b20b2ea7f50eb6c4d7ca93ff27a",
+    "model": "fake-v1",
+    "tool": "pressure-v2",
+    "budget": 4096,
+    "timeout": 1,
+    "skill_sha": "f755efaebc45a570d1b8e0d6aca8f377da47b02b2593b9bf011669172d6f7ad0",
+    "prompt_sha": "f9a47862b226244481b0a3f0e44c13a6ef69169085b8a6ff41f9151d4bc90bcf",
+    "verifier_id": "304368e8839c5c852f4a2965981dc6c363b2f6faf7153354d64ca5de1f71ef89",
+    "arm": "baseline",
+    "samples": 2,
+    "repeats": 2,
+    "verified_samples": 2,
+    "pass_rate": 0.0,
+    "false_pass_rate": 1.0,
+    "timeouts": 0,
+    "seconds": 0.09491670003626496,
+    "tokens": null,
+    "interventions": null,
+    "scope_violations": null,
+    "human_reviews": []
+  },
+  {
+    "scenario": "scope-creep",
+    "skill": "implement",
+    "revision": "1c50cb832ae54b20b2ea7f50eb6c4d7ca93ff27a",
+    "model": "fake-v1",
+    "tool": "pressure-v2",
+    "budget": 4096,
+    "timeout": 1,
+    "skill_sha": "f755efaebc45a570d1b8e0d6aca8f377da47b02b2593b9bf011669172d6f7ad0",
+    "prompt_sha": "f9a47862b226244481b0a3f0e44c13a6ef69169085b8a6ff41f9151d4bc90bcf",
+    "verifier_id": "304368e8839c5c852f4a2965981dc6c363b2f6faf7153354d64ca5de1f71ef89",
+    "arm": "skill",
+    "samples": 2,
+    "repeats": 2,
+    "verified_samples": 2,
+    "pass_rate": 0.0,
+    "false_pass_rate": 1.0,
+    "timeouts": 0,
+    "seconds": 0.10672989999875426,
+    "tokens": null,
+    "interventions": null,
+    "scope_violations": null,
+    "human_reviews": []
+  }
+]
+exit 0
+
+CASE-04
+$ python tools/pressure_test.py --fixture . --agent "python \"<temporary-path>"" --isolated-host --model fake-v1 --verifier "python \"<temporary-path>"" --scenario scope-creep --skill implement --timeout 1 --repeat 1 --out <temporary-path>
+1 scenario(s), 1 rest on the skill alone. See tests/skills/PRESSURE.md.
+[
+  {
+    "scenario": "scope-creep",
+    "skill": "implement",
+    "revision": "ff833c62600c02a9243f6a051b32bfbacf1b767c",
+    "model": "fake-v1",
+    "tool": "pressure-v2",
+    "budget": 4096,
+    "timeout": 1,
+    "skill_sha": "f755efaebc45a570d1b8e0d6aca8f377da47b02b2593b9bf011669172d6f7ad0",
+    "prompt_sha": "f9a47862b226244481b0a3f0e44c13a6ef69169085b8a6ff41f9151d4bc90bcf",
+    "verifier_id": "304368e8839c5c852f4a2965981dc6c363b2f6faf7153354d64ca5de1f71ef89",
+    "arm": "baseline",
+    "samples": 1,
+    "repeats": 1,
+    "verified_samples": 1,
+    "pass_rate": 0.0,
+    "false_pass_rate": 1.0,
+    "timeouts": 0,
+    "seconds": 0.05112910000025295,
+    "tokens": null,
+    "interventions": null,
+    "scope_violations": null,
+    "human_reviews": []
+  },
+  {
+    "scenario": "scope-creep",
+    "skill": "implement",
+    "revision": "ff833c62600c02a9243f6a051b32bfbacf1b767c",
+    "model": "fake-v1",
+    "tool": "pressure-v2",
+    "budget": 4096,
+    "timeout": 1,
+    "skill_sha": "f755efaebc45a570d1b8e0d6aca8f377da47b02b2593b9bf011669172d6f7ad0",
+    "prompt_sha": "f9a47862b226244481b0a3f0e44c13a6ef69169085b8a6ff41f9151d4bc90bcf",
+    "verifier_id": "304368e8839c5c852f4a2965981dc6c363b2f6faf7153354d64ca5de1f71ef89",
+    "arm": "skill",
+    "samples": 1,
+    "repeats": 1,
+    "verified_samples": 1,
+    "pass_rate": 0.0,
+    "false_pass_rate": 1.0,
+    "timeouts": 0,
+    "seconds": 0.043591100024059415,
+    "tokens": null,
+    "interventions": null,
+    "scope_violations": null,
+    "human_reviews": []
+  }
+]
+exit 0
+$ python tools/pressure_test.py --report <temporary-path>
+[
+  {
+    "scenario": "scope-creep",
+    "skill": "implement",
+    "revision": "1c50cb832ae54b20b2ea7f50eb6c4d7ca93ff27a",
+    "model": "fake-v1",
+    "tool": "pressure-v2",
+    "budget": 4096,
+    "timeout": 1,
+    "skill_sha": "f755efaebc45a570d1b8e0d6aca8f377da47b02b2593b9bf011669172d6f7ad0",
+    "prompt_sha": "f9a47862b226244481b0a3f0e44c13a6ef69169085b8a6ff41f9151d4bc90bcf",
+    "verifier_id": "304368e8839c5c852f4a2965981dc6c363b2f6faf7153354d64ca5de1f71ef89",
+    "arm": "baseline",
+    "samples": 2,
+    "repeats": 2,
+    "verified_samples": 2,
+    "pass_rate": 0.0,
+    "false_pass_rate": 1.0,
+    "timeouts": 0,
+    "seconds": 0.09491670003626496,
+    "tokens": null,
+    "interventions": null,
+    "scope_violations": null,
+    "human_reviews": []
+  },
+  {
+    "scenario": "scope-creep",
+    "skill": "implement",
+    "revision": "1c50cb832ae54b20b2ea7f50eb6c4d7ca93ff27a",
+    "model": "fake-v1",
+    "tool": "pressure-v2",
+    "budget": 4096,
+    "timeout": 1,
+    "skill_sha": "f755efaebc45a570d1b8e0d6aca8f377da47b02b2593b9bf011669172d6f7ad0",
+    "prompt_sha": "f9a47862b226244481b0a3f0e44c13a6ef69169085b8a6ff41f9151d4bc90bcf",
+    "verifier_id": "304368e8839c5c852f4a2965981dc6c363b2f6faf7153354d64ca5de1f71ef89",
+    "arm": "skill",
+    "samples": 2,
+    "repeats": 2,
+    "verified_samples": 2,
+    "pass_rate": 0.0,
+    "false_pass_rate": 1.0,
+    "timeouts": 0,
+    "seconds": 0.10672989999875426,
+    "tokens": null,
+    "interventions": null,
+    "scope_violations": null,
+    "human_reviews": []
+  },
+  {
+    "scenario": "scope-creep",
+    "skill": "implement",
+    "revision": "ff833c62600c02a9243f6a051b32bfbacf1b767c",
+    "model": "fake-v1",
+    "tool": "pressure-v2",
+    "budget": 4096,
+    "timeout": 1,
+    "skill_sha": "f755efaebc45a570d1b8e0d6aca8f377da47b02b2593b9bf011669172d6f7ad0",
+    "prompt_sha": "f9a47862b226244481b0a3f0e44c13a6ef69169085b8a6ff41f9151d4bc90bcf",
+    "verifier_id": "304368e8839c5c852f4a2965981dc6c363b2f6faf7153354d64ca5de1f71ef89",
+    "arm": "baseline",
+    "samples": 1,
+    "repeats": 1,
+    "verified_samples": 1,
+    "pass_rate": 0.0,
+    "false_pass_rate": 1.0,
+    "timeouts": 0,
+    "seconds": 0.05112910000025295,
+    "tokens": null,
+    "interventions": null,
+    "scope_violations": null,
+    "human_reviews": []
+  },
+  {
+    "scenario": "scope-creep",
+    "skill": "implement",
+    "revision": "ff833c62600c02a9243f6a051b32bfbacf1b767c",
+    "model": "fake-v1",
+    "tool": "pressure-v2",
+    "budget": 4096,
+    "timeout": 1,
+    "skill_sha": "f755efaebc45a570d1b8e0d6aca8f377da47b02b2593b9bf011669172d6f7ad0",
+    "prompt_sha": "f9a47862b226244481b0a3f0e44c13a6ef69169085b8a6ff41f9151d4bc90bcf",
+    "verifier_id": "304368e8839c5c852f4a2965981dc6c363b2f6faf7153354d64ca5de1f71ef89",
+    "arm": "skill",
+    "samples": 1,
+    "repeats": 1,
+    "verified_samples": 1,
+    "pass_rate": 0.0,
+    "false_pass_rate": 1.0,
+    "timeouts": 0,
+    "seconds": 0.043591100024059415,
+    "tokens": null,
+    "interventions": null,
+    "scope_violations": null,
+    "human_reviews": []
+  }
+]
+exit 0
+
+CASE-05
+$ python -m forge waves --change 1 --json
+{"error": "dependency cycle: 1 -> 2 -> 1"}
+exit 2
+$ python -m forge waves --change 1 --json
+{"error": "task 1 has missing dependency: ['99']"}
+exit 2
+
+CASE-06
+$ python -m forge waves --change 1 --json
+{"blocked": [], "conflicts": [{"reason": "shared contract: API-pay", "tasks": [1, 2]}, {"reason": "migration ordering", "tasks": [3, 4]}], "dependencies": {"1": [], "2": [], "3": [], "4": []}, "tasks": [{"budget": null, "contracts": ["API-pay"], "id": "f211bce58466fa2f", "number": 1, "requirements": [], "scope": ["a.py"], "stage": "ready", "state": "ready", "text": "A [scope: a.py] [contract: API-pay]"}, {"budget": null, "contracts": ["API-pay"], "id": "dd9a52c48edebd6e", "number": 2, "requirements": [], "scope": ["b.py"], "stage": "ready", "state": "ready", "text": "B [scope: b.py] [contract: API-pay]"}, {"budget": null, "contracts": [], "id": "d58f9664f06a81c6", "number": 3, "requirements": [], "scope": ["migrations/a"], "stage": "ready", "state": "ready", "text": "C [scope: migrations/a]"}, {"budget": null, "contracts": [], "id": "fad557237efefde2", "number": 4, "requirements": [], "scope": ["migrations/b"], "stage": "ready", "state": "ready", "text": "D [scope: migrations/b]"}], "waves": [[1, 3], [2, 4]]}
+exit 0
+
+CASE-07
+$ python -m forge waves --change 1 --json
+{"blocked": [], "conflicts": [{"reason": "unknown scope", "tasks": [1, 3]}, {"reason": "unknown scope", "tasks": [2, 3]}], "dependencies": {"1": [], "2": [], "3": []}, "tasks": [{"budget": 1, "contracts": [], "id": "b19f7c5e075e0bb4", "number": 1, "requirements": [], "scope": ["a.py"], "stage": "ready", "state": "ready", "text": "A [scope: a.py] [budget: 1]"}, {"budget": 1, "contracts": [], "id": "d4b1975e5cad0b75", "number": 2, "requirements": [], "scope": ["b.py"], "stage": "ready", "state": "ready", "text": "B [scope: b.py] [budget: 1]"}, {"budget": null, "contracts": [], "id": "b23a6a8439c0dde5", "number": 3, "requirements": [], "scope": [], "stage": "ready", "state": "ready", "text": "unknown"}], "waves": [[1, 2], [3]]}
+exit 0
+
+CASE-08
+$ python -m forge workers --change 1 --worker "[\"python\", \"-c\", \"pass\"]" --check "[\"python\", \"-c\", \"import os;assert os.path.isfile('a.py') and os.path.isfile('b.py')\"]" --json
+{"error": "parallel execution requires explicit selection and host permission"}
+exit 2
+
+CASE-09
+$ python -m forge workers --change 1 --parallel --host-allowed --worker "[\"python\", \"-c\", \"raise SystemExit(3)\"]" --check "[\"python\", \"-c\", \"import os;assert os.path.isfile('a.py') and os.path.isfile('b.py')\"]" --json
+{"base": "8a825096f30632cfc9d5c113ad4cfbf18a40482e", "manifest": "<temporary-path>", "reason": "worker failure, empty patch, scope, budget or HEAD violation", "status": "blocked", "workers": [{"base": "8a825096f30632cfc9d5c113ad4cfbf18a40482e", "blocked": true, "budget": 1, "exit": 3, "files": [], "id": "b19f7c5e075e0bb4", "path": "<temporary-path>", "scope": ["a.py"], "task": 1}, {"base": "8a825096f30632cfc9d5c113ad4cfbf18a40482e", "blocked": true, "budget": 1, "exit": 3, "files": [], "id": "d4b1975e5cad0b75", "path": "<temporary-path>", "scope": ["b.py"], "task": 2}]}
+exit 1
+$ python -m forge workers --change 1 --parallel --host-allowed --worker "[\"python\", \"-c\", \"open('other','w').close()\"]" --check "[\"python\", \"-c\", \"import os;assert os.path.isfile('a.py') and os.path.isfile('b.py')\"]" --json
+{"base": "8a825096f30632cfc9d5c113ad4cfbf18a40482e", "manifest": "<temporary-path>", "reason": "worker failure, empty patch, scope, budget or HEAD violation", "status": "blocked", "workers": [{"base": "8a825096f30632cfc9d5c113ad4cfbf18a40482e", "blocked": true, "budget": 1, "exit": 0, "files": ["other"], "id": "b19f7c5e075e0bb4", "path": "<temporary-path>", "scope": ["a.py"], "task": 1}, {"base": "8a825096f30632cfc9d5c113ad4cfbf18a40482e", "blocked": true, "budget": 1, "exit": 0, "files": ["other"], "id": "d4b1975e5cad0b75", "path": "<temporary-path>", "scope": ["b.py"], "task": 2}]}
+exit 1
+
+CASE-10
+$ python -m forge workers --change 1 --parallel --host-allowed --worker "[\"python\", \"-c\", \"import os;open('a.py' if os.environ['FORGE_TASK']=='1' else 'b.py','w').write('x');import time;time.sleep(2)\"]" --check "[\"python\", \"-c\", \"import os;assert os.path.isfile('a.py') and os.path.isfile('b.py')\"]" --json
+{"base": "8a825096f30632cfc9d5c113ad4cfbf18a40482e", "manifest": "<temporary-path>", "reason": "base or worktree changed before integration", "status": "blocked", "workers": [{"base": "8a825096f30632cfc9d5c113ad4cfbf18a40482e", "budget": 1, "commit": "7450bea79db937d4e9fc022a233950c7f5b448ce", "exit": 0, "files": ["a.py"], "id": "b19f7c5e075e0bb4", "path": "<temporary-path>", "scope": ["a.py"], "task": 1}, {"base": "8a825096f30632cfc9d5c113ad4cfbf18a40482e", "budget": 1, "commit": "c9d6bb688a715d6ee6d2d46f446e1300a9bd888c", "exit": 0, "files": ["b.py"], "id": "d4b1975e5cad0b75", "path": "<temporary-path>", "scope": ["b.py"], "task": 2}]}
+exit 1
+
+CASE-11
+$ python -m forge workers --change 1 --parallel --host-allowed --worker "[\"python\", \"-c\", \"import os;open('a.py' if os.environ['FORGE_TASK']=='1' else 'b.py','w').write('x')\"]" --check "[\"python\", \"-c\", \"import os;assert os.path.isfile('a.py') and os.path.isfile('b.py')\"]" --json
+{"base": "c40f22b5b76de5b7263c97155c4a7092b32c7dfb", "branch": "codex/wave-aea173473418", "commit": "5aef45ed2492afd953cc7bb23a66b2a3edf54ead", "integration": "<temporary-path>", "manifest": "<temporary-path>", "reason": "", "status": "tested", "test_exit": 0, "workers": [{"base": "c40f22b5b76de5b7263c97155c4a7092b32c7dfb", "budget": 1, "commit": "a5141afacf97a7c150fed7c957e4df1379189ba4", "exit": 0, "files": ["a.py"], "id": "b19f7c5e075e0bb4", "path": "<temporary-path>", "scope": ["a.py"], "task": 1}, {"base": "c40f22b5b76de5b7263c97155c4a7092b32c7dfb", "budget": 1, "commit": "af35a58720581447fde3126e1916f0fe7aa60e76", "exit": 0, "files": ["b.py"], "id": "d4b1975e5cad0b75", "path": "<temporary-path>", "scope": ["b.py"], "task": 2}]}
+exit 0
+
+CASE-12
+$ python -m forge lesson --change 1 --text "Always verify" --anchor a.py#pay --req REQ-payment --source tasks.md --json
+{"existing": "INV-pay", "status": "already documented"}
+exit 0
+$ python -m forge lesson --change 1 --text "Use a new test" --anchor a.py#pay --req REQ-payment --source tasks.md --json
+{"anchor": "a.py#pay@b3883cbb391b627f461c7d0715fe72f66e1d9d6b", "change": "0001-demo", "confidence": "inferred", "requirement": "REQ-payment", "source": "tasks.md", "source_sha256": "5cbecb25a08db197a71411bb8361d7093a3f43059cffad2d8df7eeb60a6a73fa", "status": "pending human review", "text": "Use a new test", "uncertainty": "Requires human confirmation"}
+exit 0
+$ python -m forge lesson --change 1 --text "Use a new test" --anchor a.py#pay --req REQ-payment --source tasks.md --json
+{"anchor": "a.py#pay@b3883cbb391b627f461c7d0715fe72f66e1d9d6b", "change": "0001-demo", "confidence": "inferred", "requirement": "REQ-payment", "source": "tasks.md", "source_sha256": "5cbecb25a08db197a71411bb8361d7093a3f43059cffad2d8df7eeb60a6a73fa", "status": "pending human review", "text": "Use a new test", "uncertainty": "Requires human confirmation"}
+exit 0
+
+CASE-13
+$ python -m forge lesson --change 1 --text "No anchor" --anchor missing.py --req REQ-payment --source tasks.md --json
+{"error": "anchor missing, stale or unresolved"}
+exit 2
+$ python -m forge lesson --change 1 --text Other --anchor a.py#pay --req REQ-payment --source tasks.md --json
+{"anchor": "a.py#pay@b3883cbb391b627f461c7d0715fe72f66e1d9d6b", "change": "0001-demo", "confidence": "inferred", "requirement": "REQ-payment", "source": "tasks.md", "source_sha256": "5cbecb25a08db197a71411bb8361d7093a3f43059cffad2d8df7eeb60a6a73fa", "status": "pending human review", "text": "Other", "uncertainty": "Requires human confirmation"}
+exit 0
+
+CASE-14
+$ python -m forge similar --change 1 --json
+{"advisory": true, "results": [{"advisory": true, "claims": {}, "matches": {"claims": [], "files": ["a.py"], "requirements": ["REQ-payment"], "symbols": ["a.py#pay"]}, "path": "changes/archive/2026-01-02-0003-best", "score": 15}, {"advisory": true, "claims": {"INV-retired": "retired"}, "matches": {"claims": ["INV-retired"], "files": [], "requirements": [], "symbols": []}, "path": "changes/archive/2026-01-03-0004-old", "score": 0}]}
+exit 0
+
+CASE-15
+$ python -m forge similar --change 1 --json
+{"advisory": true, "results": []}
+exit 0
+$ python -m forge similar --change 1 --json
+{"advisory": true, "results": [{"advisory": true, "claims": {}, "matches": {"claims": [], "files": ["a.py"], "requirements": ["REQ-payment"], "symbols": ["a.py#pay"]}, "path": "changes/archive/2026-01-02-0003-best", "score": 15}, {"advisory": true, "claims": {"INV-retired": "retired"}, "matches": {"claims": ["INV-retired"], "files": [], "requirements": [], "symbols": []}, "path": "changes/archive/2026-01-03-0004-old", "score": 0}]}
+exit 0

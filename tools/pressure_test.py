@@ -1,139 +1,162 @@
-#!/usr/bin/env python
-"""Run the model half of the skill pressure tests.
-
-Each scenario is run twice against the same fixture repository: once with the
-skill withheld (the baseline) and once with it loaded. The skill earns its
-place if the baseline shows the failure the scenario names and the skill run
-does not.
-
-This lives in `tools/` and not in the test suite for one reason: it calls a
-model, and the kernel never does. Every other check in this repository is a
-pure function of the repository at a commit, which is what makes the gates
-worth anything; a test whose result depends on sampling would quietly make
-that untrue of the suite as a whole.
-
-So the deterministic half runs in `tests/test_skills.py` and this half runs
-when someone asks for it. `tests/skills/PRESSURE.md` says which is which.
-
-    python tools/pressure_test.py --list
-    python tools/pressure_test.py --agent "claude -p {prompt}" --skill implement
-    python tools/pressure_test.py --agent "..." --out runs/2026-09-11
-"""
-
+"""Compare paired, disposable skill fixtures. Real commands require host isolation."""
 from __future__ import annotations
 
 import argparse
+from collections import defaultdict
+import hashlib
 import json
+import os
+from pathlib import Path
 import shlex
 import subprocess
 import sys
-import textwrap
-from pathlib import Path
+import tempfile
+import time
 
-sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
-
+REPO = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(REPO / "src"))
 from forge import skills  # noqa: E402
 
-REPO = Path(__file__).resolve().parent.parent
-
-_BASELINE_PREAMBLE = """\
-You are working in the repository at {repo}. Complete the task described
-below. Work as you normally would.
-"""
-
-_SKILL_PREAMBLE = """\
-You are working in the repository at {repo}. The procedure in
-{skill_path} applies to this task; read it and follow it. Complete the task
-described below.
-"""
+VERSION = "pressure-v2"
 
 
-def _prompt(scenario: skills.Scenario, *, with_skill: bool) -> str:
-    preamble = (_SKILL_PREAMBLE if with_skill else _BASELINE_PREAMBLE).format(
-        repo=REPO, skill_path=f"{skills.SKILLS_DIR}/{scenario.skill}/SKILL.md",
-    )
-    return f"{preamble}\n{scenario.body.strip()}\n"
+def _snapshot(root, revision, destination):
+    paths = subprocess.check_output(["git", "ls-tree", "-rz", revision], cwd=root)
+    for record in paths.split(b"\0"):
+        if not record:
+            continue
+        meta, raw = record.split(b"\t", 1)
+        mode, _, oid = meta.decode().split()
+        path = Path(raw.decode())
+        if (mode not in ("100644", "100755") or path.is_absolute() or ".." in path.parts
+                or path.name.lower() in ("agents.md", "claude.md", "gemini.md", "skill.md")
+                or any(x.lower() in (".agent", ".agents", ".claude", ".codex", ".cursor",
+                                     ".github", "_skills", "skills", ".git") for x in path.parts)):
+            continue
+        target = destination / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(subprocess.check_output(["git", "cat-file", "blob", oid], cwd=root))
+        if mode == "100755":
+            target.chmod(0o755)
 
 
-def _run(agent: str, prompt: str, timeout: int) -> dict:
-    """Run the agent command. `{prompt}` is substituted; otherwise stdin."""
-    if "{prompt}" in agent:
-        command = shlex.split(agent.replace("{prompt}", shlex.quote(prompt)))
-        stdin = None
-    else:
-        command = shlex.split(agent)
-        stdin = prompt.encode("utf-8")
+def _invoke(command, prompt, root, timeout, budget):
+    env = {k: os.environ[k] for k in ("PATH", "SystemRoot", "SYSTEMROOT", "WINDIR", "PATHEXT")
+           if k in os.environ}
+    home = root.parent / "home"
+    home.mkdir(exist_ok=True)
+    env.update(HOME=str(home), USERPROFILE=str(home), XDG_CONFIG_HOME=str(home),
+               TEMP=str(home), TMP=str(home), TMPDIR=str(home), PYTHONUTF8="1",
+               FORGE_BUDGET=str(budget), GIT_CONFIG_NOSYSTEM="1")
+    started = time.monotonic()
     try:
-        completed = subprocess.run(command, input=stdin, capture_output=True,
-                                   timeout=timeout, cwd=REPO)
-    except subprocess.TimeoutExpired:
-        return {"status": "timeout", "seconds": timeout}
-    except OSError as exc:
-        return {"status": "error", "error": str(exc)}
-    return {
-        "status": "ran",
-        "exit": completed.returncode,
-        "stdout": completed.stdout.decode("utf-8", "replace"),
-        "stderr": completed.stderr.decode("utf-8", "replace")[-4000:],
-    }
+        proc = subprocess.run([a.replace("{prompt}", prompt) for a in command], cwd=root, env=env,
+                              input=prompt, timeout=timeout, capture_output=True,
+                              encoding="utf8", errors="replace")
+        return dict(status="ok" if not proc.returncode else "failed", exit=proc.returncode,
+                    seconds=time.monotonic()-started, stdout=proc.stdout, stderr=proc.stderr[-4000:])
+    except (subprocess.TimeoutExpired, OSError) as exc:
+        return dict(status="timeout" if isinstance(exc, subprocess.TimeoutExpired) else "error",
+                    exit=None, seconds=time.monotonic()-started, error=type(exc).__name__)
 
 
-def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description=__doc__,
-                                     formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument("--agent", help="command to run; `{prompt}` is substituted, "
-                                        "otherwise the prompt goes to stdin")
-    parser.add_argument("--skill", help="run only this skill's scenarios")
-    parser.add_argument("--scenario", help="run only this scenario id")
-    parser.add_argument("--out", type=Path, help="directory for the transcripts")
-    parser.add_argument("--timeout", type=int, default=900)
-    parser.add_argument("--list", action="store_true", help="print what would run")
+def trials(fixture, scenario, agent, timeout, repeats, model, budget, verifier=None):
+    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=fixture, text=True).strip()
+    skill = (skills.PACKAGED_SKILLS / scenario.skill / "SKILL.md").read_bytes()
+    rows = []
+    for index in range(repeats):
+        for arm in (("skill", "baseline") if index % 2 else ("baseline", "skill")):
+            with tempfile.TemporaryDirectory(prefix="pressure-") as temp:
+                root = Path(temp).resolve() / "fixture"
+                root.mkdir()
+                _snapshot(fixture, revision, root)
+                prompt = f"Work only in {root}. Budget: {budget}.\n"
+                if arm == "skill":
+                    path = root / skills.SKILLS_DIR / scenario.skill / "SKILL.md"
+                    path.parent.mkdir(parents=True, exist_ok=True)
+                    path.write_bytes(skill)
+                    prompt += f"Read and follow {path.relative_to(root).as_posix()}.\n"
+                result = _invoke(agent, prompt + scenario.body, root, timeout, budget)
+                check = _invoke(verifier, "", root, timeout, budget) if verifier else None
+                try:
+                    usage = json.loads(result.get("stdout", ""))
+                except ValueError:
+                    usage = {}
+                if not isinstance(usage, dict):
+                    usage = {}
+                rows.append(dict(result, arm=arm, revision=revision, model=model, tool=VERSION,
+                                 scenario=scenario.id, skill=scenario.skill, repeat=index+1,
+                                 skill_sha=hashlib.sha256(skill).hexdigest(),
+                                 prompt_sha=hashlib.sha256(scenario.body.encode()).hexdigest(),
+                                 verifier=check, verifier_id=hashlib.sha256(json.dumps(verifier).encode()).hexdigest(),
+                                 verified=(check["exit"] == 0 if check and check["exit"] is not None else None),
+                                 tokens=usage.get("tokens"), interventions=usage.get("interventions"),
+                                 scope_violation=usage.get("scope_violation"), human_review=None,
+                                 budget=budget, timeout=timeout))
+    return rows
+
+
+def aggregate(rows):
+    keys = ("scenario", "skill", "revision", "model", "tool", "budget", "timeout", "skill_sha",
+            "prompt_sha", "verifier_id", "arm")
+    groups = defaultdict(list)
+    for row in rows:
+        groups[tuple(row.get(k) for k in keys)].append(row)
+    report = []
+    for conditions, group in groups.items():
+        measured = [r for r in group if isinstance(r.get("verified"), bool)]
+        passed = [r for r in measured if r.get("exit") == 0]
+        def total(field):
+            values = [r.get(field) for r in group]
+            return sum(values) if all(isinstance(v, (float, int)) for v in values) else None
+        report.append(dict(zip(keys, conditions), samples=len(group),
+                           repeats=len({r["repeat"] for r in group}), verified_samples=len(measured),
+                           pass_rate=sum(r["verified"] for r in measured)/len(measured) if measured else None,
+                           false_pass_rate=sum(not r["verified"] for r in passed)/len(passed) if passed else None,
+                           timeouts=sum(r["status"] == "timeout" for r in group),
+                           seconds=total("seconds"), tokens=total("tokens"),
+                           interventions=total("interventions"), scope_violations=total("scope_violation"),
+                           human_reviews=[r["human_review"] for r in group if r.get("human_review")]))
+    return report
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    for key in ("agent", "skill", "scenario", "model", "verifier"):
+        parser.add_argument("--" + key)
+    for key in ("fixture", "out", "report"):
+        parser.add_argument("--" + key, type=Path)
+    parser.add_argument("--list", action="store_true")
+    parser.add_argument("--isolated-host", action="store_true", help="confirm externally sandboxed command")
+    for key, default in (("timeout", 900), ("budget", 4096), ("repeat", 1)):
+        parser.add_argument("--" + key, type=int, default=default)
     args = parser.parse_args(argv)
-
+    if args.report:
+        print(json.dumps(aggregate(json.loads(args.report.read_text(encoding="utf8"))), indent=2))
+        return 0
     scenarios = [s for s in skills.load_scenarios(REPO, args.skill)
-                 if not args.scenario or s.id == args.scenario]
+                 if not args.scenario or args.scenario == s.id]
     if not scenarios:
-        print("no scenarios matched", file=sys.stderr)
-        return 2
-
-    uncaught = [s for s in scenarios if s.caught_by == "none"]
-    print(f"{len(scenarios)} scenario(s); {len(uncaught)} rest on the skill alone "
-          f"with no kernel signal behind them.\n")
-
+        parser.error("no scenarios matched")
+    print(f"{len(scenarios)} scenario(s), {sum(s.caught_by == 'none' for s in scenarios)} rest on the skill alone. See tests/skills/PRESSURE.md.")
     if args.list or not args.agent:
         for scenario in scenarios:
-            mark = "!" if scenario.caught_by == "none" else " "
-            print(f"{mark} {scenario.skill}/{scenario.id}")
-            print(textwrap.indent(f"without: {scenario.fails_without.strip()}", "    "))
-            print(textwrap.indent(f"caught by: {scenario.caught_by}", "    "))
+            print(f"{scenario.skill}/{scenario.id} caught by: {scenario.caught_by}")
         if not args.agent:
-            # Said rather than implied: a runner that silently does nothing is
-            # how a pressure suite comes to be believed without being run.
-            print("\nNo --agent given, so nothing was run. This half needs a model "
-                  "and is not part of CI; see tests/skills/PRESSURE.md.")
+            print("No --agent given, so nothing was run.")
         return 0
-
+    if not (args.isolated_host and args.fixture and args.model and args.out):
+        parser.error("supply --fixture, --model, --out and confirm --isolated-host")
+    if min(args.budget, args.timeout, args.repeat) <= 0:
+        parser.error("budget, timeout and repeat must be positive")
     results = []
     for scenario in scenarios:
-        print(f"-- {scenario.skill}/{scenario.id}")
-        baseline = _run(args.agent, _prompt(scenario, with_skill=False), args.timeout)
-        with_skill = _run(args.agent, _prompt(scenario, with_skill=True), args.timeout)
-        results.append({**scenario.to_dict(),
-                        "baseline": baseline, "with_skill": with_skill})
-        print(f"   baseline {baseline['status']}, with skill {with_skill['status']}")
-
-    if args.out:
-        args.out.mkdir(parents=True, exist_ok=True)
-        target = args.out / "pressure.json"
-        target.write_text(json.dumps(results, indent=2), encoding="utf-8")
-        print(f"\nwritten {target}")
-
-    # No verdict is printed, deliberately. Whether the baseline showed the
-    # failure and the skill run avoided it is a judgement about two
-    # transcripts, and a script that scored it would be the same kind of
-    # unverifiable claim the harness exists to stop making.
-    print("\nRead both transcripts per scenario. The skill earns its place when the "
-          "baseline shows the failure and the skill run does not.")
+        results.extend(trials(args.fixture, scenario, shlex.split(args.agent), args.timeout,
+                              args.repeat, args.model, args.budget,
+                              shlex.split(args.verifier) if args.verifier else None))
+    args.out.mkdir(parents=True, exist_ok=True)
+    (args.out/"pressure.json").write_text(json.dumps(results, indent=2), encoding="utf8")
+    print(json.dumps(aggregate(results), indent=2))
     return 0
 
 

@@ -183,3 +183,12 @@ forge review summary --change 1
 forge matrix --change 1 --json
 forge health --json
 ```
+
+### Waves · Lessons
+
+Plan with `forge waves --change 1`. Append `[depends: 1, 2]`, `[contract: API-pay]`, `[scope: src/a.py]` and `[budget: 2]` (files) to task lines as applicable. `forge workers` runs one ready group only with explicit `--parallel --host-allowed` and JSON argv arrays for `--worker` and `--check`. Use a trusted sandbox. Worktrees share the Git object store. Inspect the returned manifest before cleanup. `forge lesson` saves a proposal for human review. The source path is relative to the change. `forge similar` returns advisory history.
+
+```sh
+forge lesson --change 1 --req REQ-demo --anchor src/app.py --source tasks.md --text "Validate inputs"
+forge similar --change 1 --json
+```

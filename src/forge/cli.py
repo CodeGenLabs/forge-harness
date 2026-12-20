@@ -1989,6 +1989,59 @@ def _cmd_doctor(args: argparse.Namespace) -> int:
     return _EXIT_CHANGED if unresolved else _EXIT_OK
 
 
+def _cmd_expansion(args):
+    from . import learning, waves, workers
+
+    code = _EXIT_OK
+    try:
+        item = change.find_change(args.repo.resolve(), args.change)
+        if args.command == "waves":
+            data = waves.plan(item)
+        elif args.command == "workers":
+            command, check = json.loads(args.worker), json.loads(args.check)
+            if any(not isinstance(cmd, list) or not cmd or not all(
+                    isinstance(x, str) for x in cmd) for cmd in (command, check)):
+                raise ValueError("worker and check must be JSON argument arrays")
+            data = workers.run(item, command, check, parallel=args.parallel,
+                               host_allowed=args.host_allowed, timeout=args.timeout)
+            if data["status"] != "tested":
+                code = _EXIT_CHANGED
+        elif args.command == "lesson":
+            data = learning.propose(item, args.text, args.req, args.anchor, args.source,
+                                    uncertainty=args.uncertainty)
+        else:
+            data = {"advisory": True, "results": learning.search(item)}
+    except (ValueError, OSError, gitio.GitError) as exc:
+        data, code = {"error": str(exc)}, _EXIT_USAGE
+    print(json.dumps(data, ensure_ascii=False, sort_keys=True, indent=None if args.json else 2))
+    return code
+
+
+def _expansion_parsers(sub):
+    for name, description in (
+        ("waves", "plan dependent tasks without executing workers"),
+        ("workers", "run the next authorized wave on isolated worktrees"),
+        ("lesson", "propose a lesson for human review"),
+        ("similar", "search the local archive for related work"),
+    ):
+        parser = sub.add_parser(name, help=description)
+        parser.set_defaults(func=_cmd_expansion)
+        parser.add_argument("--repo", type=Path, default=Path.cwd())
+        parser.add_argument("--json", action="store_true")
+        parser.add_argument("--change", required=True)
+        if name == "workers":
+            parser.add_argument("--parallel", action="store_true")
+            parser.add_argument("--host-allowed", action="store_true", help="confirm host permits isolated workers")
+            parser.add_argument("--worker", required=True, help="worker command as a JSON argument array")
+            parser.add_argument("--check", required=True, help="integration test command as a JSON argument array")
+            parser.add_argument("--timeout", type=int, default=900)
+        elif name == "lesson":
+            for flag in ("text", "req", "anchor", "source"):
+                parser.add_argument("--"+flag, required=True)
+            parser.add_argument("--uncertainty", default="Requires human confirmation")
+
+
+
 def _cmd_quality(args):
     from . import health, quality, reviews, tdd
 
@@ -2135,6 +2188,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     _orchestration_parsers(sub)
     _quality_parsers(sub)
+    _expansion_parsers(sub)
     drift = sub.add_parser(
         "drift",
         help="classify anchors between two revisions",
