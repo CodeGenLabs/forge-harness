@@ -102,7 +102,7 @@ duplicating patterns.
 kind:     pitfall
 status:   asserted
 truth-source: code
-anchors:  ["src/forge/verify.py#verify@becd193ed8"]
+anchors:  ["src/forge/verify.py#verify@d9eceac911"]
 evidence:
   - test: tests/test_lifecycle.py::test_verify_finishes_build_before_starting_tests
 reviewed: 2026-12-21

@@ -182,7 +182,7 @@
           "src/forge/verify.py"
         ],
         "anchors": [
-          "src/forge/verify.py#verify@becd193ed8"
+          "src/forge/verify.py#verify@d9eceac911"
         ],
         "back_references": [
           "src/forge/verify.py:470"
@@ -425,14 +425,14 @@
         "changes": [
           "0019-phase-four-evaluation-and-orchestration"
         ],
-        "defined_in": "changes/0019-phase-four-evaluation-and-orchestration/spec/workflow/spec.md:83",
+        "defined_in": "docs/system/specs/workflow/spec.md:588",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-change-search",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -479,14 +479,14 @@
         "changes": [
           "0019-phase-four-evaluation-and-orchestration"
         ],
-        "defined_in": "changes/0019-phase-four-evaluation-and-orchestration/spec/workflow/spec.md:47",
+        "defined_in": "docs/system/specs/workflow/spec.md:552",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-controlled-workers",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -817,14 +817,14 @@
         "changes": [
           "0019-phase-four-evaluation-and-orchestration"
         ],
-        "defined_in": "changes/0019-phase-four-evaluation-and-orchestration/spec/workflow/spec.md:3",
+        "defined_in": "docs/system/specs/workflow/spec.md:508",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-isolated-pressure",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -843,14 +843,14 @@
         "changes": [
           "0019-phase-four-evaluation-and-orchestration"
         ],
-        "defined_in": "changes/0019-phase-four-evaluation-and-orchestration/spec/workflow/spec.md:70",
+        "defined_in": "docs/system/specs/workflow/spec.md:575",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-lesson-proposal",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -974,14 +974,14 @@
         "changes": [
           "0019-phase-four-evaluation-and-orchestration"
         ],
-        "defined_in": "changes/0019-phase-four-evaluation-and-orchestration/spec/workflow/spec.md:16",
+        "defined_in": "docs/system/specs/workflow/spec.md:521",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-pressure-results",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -1255,14 +1255,14 @@
         "changes": [
           "0019-phase-four-evaluation-and-orchestration"
         ],
-        "defined_in": "changes/0019-phase-four-evaluation-and-orchestration/spec/workflow/spec.md:29",
+        "defined_in": "docs/system/specs/workflow/spec.md:534",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-task-graph",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -1605,7 +1605,7 @@
       "tests_total": 929
     }
   },
-  "generated_from_commit": "7114b9ec751acd46bfb1a6b43aadc35c64f28432",
+  "generated_from_commit": "d9eceac91146d5f4828760a7c17d1861afab9347",
   "generator": "forge sync derived",
   "tool": "forge"
 }
