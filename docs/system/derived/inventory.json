@@ -7,20 +7,20 @@
         "lines": 896
       },
       "markdown": {
-        "files": 173,
-        "lines": 17793
+        "files": 180,
+        "lines": 18270
       },
       "other": {
-        "files": 8,
-        "lines": 2771
+        "files": 9,
+        "lines": 2908
       },
       "powershell": {
         "files": 1,
         "lines": 118
       },
       "python": {
-        "files": 70,
-        "lines": 29071
+        "files": 78,
+        "lines": 30174
       },
       "script": {
         "files": 1,
@@ -39,15 +39,15 @@
         "lines": 9546
       },
       "yaml": {
-        "files": 16,
-        "lines": 408
+        "files": 17,
+        "lines": 412
       }
     },
     "entry_points": [
       "src/forge/cli.py"
     ],
-    "files_considered": 277,
-    "files_tracked": 277,
+    "files_considered": 294,
+    "files_tracked": 294,
     "stack": {
       "python": {
         "lockfile": null,
@@ -109,6 +109,7 @@
       "tests/test_claim_granularity.py",
       "tests/test_cli.py",
       "tests/test_config.py",
+      "tests/test_context.py",
       "tests/test_deps.py",
       "tests/test_derive.py",
       "tests/test_docs_conformance.py",
@@ -124,8 +125,10 @@
       "tests/test_ledger.py",
       "tests/test_lifecycle.py",
       "tests/test_lifecycle_repairs.py",
+      "tests/test_next_action.py",
       "tests/test_perturbations.py",
       "tests/test_phase_one.py",
+      "tests/test_policy.py",
       "tests/test_reconcile.py",
       "tests/test_report.py",
       "tests/test_scaffold.py",
@@ -133,13 +136,14 @@
       "tests/test_skill_companions.py",
       "tests/test_skills.py",
       "tests/test_spec.py",
+      "tests/test_taskstate.py",
       "tests/test_trace.py",
       "tests/test_validate.py",
       "tests/test_walkthrough.py",
       "tools/pressure_test.py"
     ]
   },
-  "generated_from_commit": "4cba5cfaf3f917b87db177de4953cdb640c4e47b",
+  "generated_from_commit": "640a275d8eae5340b4760e0f8852ab552466bbdb",
   "generator": "forge sync derived",
   "tool": "forge"
 }

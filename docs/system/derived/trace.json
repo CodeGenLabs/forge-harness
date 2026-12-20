@@ -188,7 +188,9 @@
           "src/forge/verify.py:470"
         ],
         "candidate": false,
-        "changes": [],
+        "changes": [
+          "0017-phase-two-task-orchestration"
+        ],
         "defined_in": "docs/system/pitfalls.md:99",
         "evidence": [
           "test:tests/test_lifecycle.py::test_verify_finishes_build_before_starting_tests"
@@ -370,7 +372,9 @@
           "src/forge/validate.py:253"
         ],
         "candidate": false,
-        "changes": [],
+        "changes": [
+          "0017-phase-two-task-orchestration"
+        ],
         "defined_in": "docs/system/pitfalls.md:81",
         "evidence": [
           "test:tests/test_lifecycle.py::test_archive_refuses_bare_placeholder_even_with_force"
@@ -537,6 +541,35 @@
         ],
         "title": "Evidence init supports selective caps, responsive proof, and incidental findings"
       },
+      "REQ-execution-profile": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0017-phase-two-task-orchestration"
+        ],
+        "defined_in": "changes/0017-phase-two-task-orchestration/spec/workflow/spec.md:65",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-execution-profile",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_policy.py::test_cli_cannot_weaken_explicit_repository_profile",
+          "tests/test_policy.py::test_execution_profile_resolves_rules_with_provenance",
+          "tests/test_policy.py::test_invalid_execution_profile_is_rejected",
+          "tests/test_policy.py::test_invalid_repository_profile"
+        ],
+        "title": "Execution policy provenance"
+      },
       "REQ-guard-command-safety": {
         "anchor_paths": [],
         "anchors": [],
@@ -696,6 +729,35 @@
         ],
         "title": "The interface contract names the procedure"
       },
+      "REQ-next-action": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0017-phase-two-task-orchestration"
+        ],
+        "defined_in": "changes/0017-phase-two-task-orchestration/spec/workflow/spec.md:21",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-next-action",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_next_action.py::test_changed_review_input_requires_rerun",
+          "tests/test_next_action.py::test_cli_progression_and_scope",
+          "tests/test_next_action.py::test_no_implicit_choice",
+          "tests/test_next_action.py::test_stale_pass_is_not_approval"
+        ],
+        "title": "Read-only workflow recommendation"
+      },
       "REQ-phase-one": {
         "anchor_paths": [],
         "anchors": [],
@@ -772,6 +834,33 @@
           "tests/test_evidence.py::test_portable_runner_without_xdist_filters_worker_options"
         ],
         "title": "Preserve test selection across systems"
+      },
+      "REQ-risk-escalation": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0017-phase-two-task-orchestration"
+        ],
+        "defined_in": "changes/0017-phase-two-task-orchestration/spec/workflow/spec.md:78",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-risk-escalation",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_policy.py::test_policy_escalates_for_custom_trigger",
+          "tests/test_policy.py::test_real_change_escalates_and_gate_blocks"
+        ],
+        "title": "Risk-based track gate"
       },
       "REQ-skill-companions-ship": {
         "anchor_paths": [],
@@ -898,6 +987,93 @@
           "tests/test_skills.py::test_forge_router_batch_preparation_section"
         ],
         "title": "Forge router supports batch preparation and single decision gate"
+      },
+      "REQ-task-context": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0017-phase-two-task-orchestration"
+        ],
+        "defined_in": "changes/0017-phase-two-task-orchestration/spec/workflow/spec.md:52",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-task-context",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_context.py::test_context_does_not_read_scope_outside_repository",
+          "tests/test_context.py::test_context_includes_ratified_invariant_and_separates_candidate",
+          "tests/test_context.py::test_context_includes_selected_task_and_reports_budget_overflow",
+          "tests/test_context.py::test_context_rejects_invalid_task_number_or_budget",
+          "tests/test_context.py::test_omissions_are_metadata_only_and_scope_finds_invariants"
+        ],
+        "title": "Budgeted local context"
+      },
+      "REQ-task-resume": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0017-phase-two-task-orchestration"
+        ],
+        "defined_in": "changes/0017-phase-two-task-orchestration/spec/workflow/spec.md:39",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-task-resume",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_taskstate.py::test_read_only_and_red_error",
+          "tests/test_taskstate.py::test_recovery_assesses_checkpoint_and_detects_task_reordering",
+          "tests/test_taskstate.py::test_recovery_invalidates_base_branch_tests_and_corrupt_state"
+        ],
+        "title": "Worktree checkpoint recovery"
+      },
+      "REQ-task-state": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0017-phase-two-task-orchestration"
+        ],
+        "defined_in": "changes/0017-phase-two-task-orchestration/spec/workflow/spec.md:3",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-task-state",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_taskstate.py::test_linked_worktree_cannot_acquire_an_owned_task",
+          "tests/test_taskstate.py::test_list_tasks_has_stable_ids_and_parsed_metadata",
+          "tests/test_taskstate.py::test_no_second_active_or_silent_reorder",
+          "tests/test_taskstate.py::test_transitions_require_ordered_evidence_and_tick_only_after_review"
+        ],
+        "title": "Exclusive task lifecycle"
       },
       "REQ-ui-ux-skill": {
         "anchor_paths": [],
@@ -1114,13 +1290,13 @@
       "claims": 10,
       "dangling_references": [],
       "decisions": 1,
-      "ids_indexed": 41,
+      "ids_indexed": 47,
       "invariants_without_tests": [],
-      "tests_tagged": 75,
-      "tests_total": 872
+      "tests_tagged": 97,
+      "tests_total": 894
     }
   },
-  "generated_from_commit": "4cba5cfaf3f917b87db177de4953cdb640c4e47b",
+  "generated_from_commit": "640a275d8eae5340b4760e0f8852ab552466bbdb",
   "generator": "forge sync derived",
   "tool": "forge"
 }

@@ -24,6 +24,12 @@
       "REQ-evidence-selective-responsive": [
         "tests/test_walkthrough.py::test_evidence_init_supports_cases_max_and_responsive_template"
       ],
+      "REQ-execution-profile": [
+        "tests/test_policy.py::test_cli_cannot_weaken_explicit_repository_profile",
+        "tests/test_policy.py::test_execution_profile_resolves_rules_with_provenance",
+        "tests/test_policy.py::test_invalid_execution_profile_is_rejected",
+        "tests/test_policy.py::test_invalid_repository_profile"
+      ],
       "REQ-guard-command-safety": [
         "tests/test_guard.py::test_commit_on_protected_main_branch_is_blocked",
         "tests/test_guard.py::test_destructive_git_and_fs_commands_are_blocked",
@@ -57,6 +63,12 @@
       "REQ-interface-points-to-ui-ux": [
         "tests/test_skills.py::test_interface_skill_points_to_ui_ux_and_probe"
       ],
+      "REQ-next-action": [
+        "tests/test_next_action.py::test_changed_review_input_requires_rerun",
+        "tests/test_next_action.py::test_cli_progression_and_scope",
+        "tests/test_next_action.py::test_no_implicit_choice",
+        "tests/test_next_action.py::test_stale_pass_is_not_approval"
+      ],
       "REQ-phase-one": [
         "tests/test_phase_one.py::test_phase_one_pointer_and_guard_cli_surfaces_coexist"
       ],
@@ -70,6 +82,10 @@
         "tests/test_evidence.py::test_portable_runner_fast_targets_and_all_select_full_suite",
         "tests/test_evidence.py::test_portable_runner_with_xdist_keeps_worker_options",
         "tests/test_evidence.py::test_portable_runner_without_xdist_filters_worker_options"
+      ],
+      "REQ-risk-escalation": [
+        "tests/test_policy.py::test_policy_escalates_for_custom_trigger",
+        "tests/test_policy.py::test_real_change_escalates_and_gate_blocks"
       ],
       "REQ-skill-companions-ship": [
         "tests/test_skill_companions.py::test_a_copy_host_exports_companions",
@@ -91,6 +107,24 @@
       ],
       "REQ-skill-router-batch": [
         "tests/test_skills.py::test_forge_router_batch_preparation_section"
+      ],
+      "REQ-task-context": [
+        "tests/test_context.py::test_context_does_not_read_scope_outside_repository",
+        "tests/test_context.py::test_context_includes_ratified_invariant_and_separates_candidate",
+        "tests/test_context.py::test_context_includes_selected_task_and_reports_budget_overflow",
+        "tests/test_context.py::test_context_rejects_invalid_task_number_or_budget",
+        "tests/test_context.py::test_omissions_are_metadata_only_and_scope_finds_invariants"
+      ],
+      "REQ-task-resume": [
+        "tests/test_taskstate.py::test_read_only_and_red_error",
+        "tests/test_taskstate.py::test_recovery_assesses_checkpoint_and_detects_task_reordering",
+        "tests/test_taskstate.py::test_recovery_invalidates_base_branch_tests_and_corrupt_state"
+      ],
+      "REQ-task-state": [
+        "tests/test_taskstate.py::test_linked_worktree_cannot_acquire_an_owned_task",
+        "tests/test_taskstate.py::test_list_tasks_has_stable_ids_and_parsed_metadata",
+        "tests/test_taskstate.py::test_no_second_active_or_silent_reorder",
+        "tests/test_taskstate.py::test_transitions_require_ordered_evidence_and_tick_only_after_review"
       ],
       "REQ-ui-ux-skill": [
         "tests/test_skills.py::test_ui_ux_skill_properties"
@@ -1222,6 +1256,47 @@
           }
         ],
         "untagged": 12
+      },
+      "tests/test_context.py": {
+        "language": "python",
+        "tests": [
+          {
+            "covers": [
+              "REQ-task-context"
+            ],
+            "line": 9,
+            "name": "test_context_includes_selected_task_and_reports_budget_overflow"
+          },
+          {
+            "covers": [
+              "REQ-task-context"
+            ],
+            "line": 33,
+            "name": "test_context_rejects_invalid_task_number_or_budget"
+          },
+          {
+            "covers": [
+              "REQ-task-context"
+            ],
+            "line": 40,
+            "name": "test_context_includes_ratified_invariant_and_separates_candidate"
+          },
+          {
+            "covers": [
+              "REQ-task-context"
+            ],
+            "line": 105,
+            "name": "test_context_does_not_read_scope_outside_repository"
+          },
+          {
+            "covers": [
+              "REQ-task-context"
+            ],
+            "line": 120,
+            "name": "test_omissions_are_metadata_only_and_scope_finds_invariants"
+          }
+        ],
+        "untagged": 0
       },
       "tests/test_deps.py": {
         "language": "python",
@@ -2902,348 +2977,348 @@
           },
           {
             "covers": [],
-            "line": 183,
+            "line": 185,
             "name": "test_the_claim_touch_check_is_advisory_early_and_blocking_late"
           },
           {
             "covers": [],
-            "line": 191,
+            "line": 193,
             "name": "test_a_project_can_replace_the_table"
           },
           {
             "covers": [],
-            "line": 200,
+            "line": 202,
             "name": "test_an_unimplemented_check_never_passes_silently"
           },
           {
             "covers": [],
-            "line": 215,
+            "line": 217,
             "name": "test_an_unimplemented_check_does_not_block_either"
           },
           {
             "covers": [],
-            "line": 221,
+            "line": 223,
             "name": "test_a_non_blocking_gate_still_reports_what_it_found"
           },
           {
             "covers": [],
-            "line": 230,
+            "line": 232,
             "name": "test_the_same_check_at_a_later_point_does_block"
           },
           {
             "covers": [],
-            "line": 247,
+            "line": 249,
             "name": "test_an_unknown_point_is_a_usage_error"
           },
           {
             "covers": [],
-            "line": 253,
+            "line": 255,
             "name": "test_a_change_scoped_check_without_a_change_says_so"
           },
           {
             "covers": [],
-            "line": 263,
+            "line": 265,
             "name": "test_spec_post_blocks_until_a_delta_exists"
           },
           {
             "covers": [],
-            "line": 268,
+            "line": 270,
             "name": "test_spec_post_accepts_a_named_skip"
           },
           {
             "covers": [],
-            "line": 280,
+            "line": 282,
             "name": "test_sync_pre_blocks_until_every_claim_is_accounted_for"
           },
           {
             "covers": [],
-            "line": 290,
+            "line": 292,
             "name": "test_impact_post_reports_the_same_finding_without_blocking"
           },
           {
             "covers": [],
-            "line": 299,
+            "line": 301,
             "name": "test_analyze_post_blocks_until_tasks_discharge_the_requirements"
           },
           {
             "covers": [],
-            "line": 308,
+            "line": 310,
             "name": "test_a_task_naming_no_requirement_blocks"
           },
           {
             "covers": [],
-            "line": 317,
+            "line": 319,
             "name": "test_a_chore_task_needs_no_requirement"
           },
           {
             "covers": [],
-            "line": 323,
+            "line": 325,
             "name": "test_converge_post_blocks_on_a_dirty_tree"
           },
           {
             "covers": [],
-            "line": 329,
+            "line": 331,
             "name": "test_converge_post_passes_on_a_clean_tree"
           },
           {
             "covers": [],
-            "line": 338,
+            "line": 340,
             "name": "test_verify_records_every_condition_not_just_the_tests"
           },
           {
             "covers": [],
-            "line": 343,
+            "line": 345,
             "name": "test_an_undeclared_command_is_unavailable_and_blocks_the_verdict"
           },
           {
             "covers": [],
-            "line": 352,
+            "line": 354,
             "name": "test_ui_is_a_condition_of_its_own"
           },
           {
             "covers": [],
-            "line": 379,
+            "line": 381,
             "name": "test_a_kernel_owed_condition_is_pending_and_does_not_block"
           },
           {
             "covers": [],
-            "line": 391,
+            "line": 393,
             "name": "test_a_clean_ledger_passes_the_drift_condition"
           },
           {
             "covers": [],
-            "line": 399,
+            "line": 401,
             "name": "test_an_undischarged_requirement_fails_verification"
           },
           {
             "covers": [],
-            "line": 406,
+            "line": 408,
             "name": "test_a_tagged_test_discharges_it"
           },
           {
             "covers": [],
-            "line": 416,
+            "line": 418,
             "name": "test_a_failing_command_fails_the_verdict_and_keeps_its_output"
           },
           {
             "covers": [],
-            "line": 427,
+            "line": 429,
             "name": "test_an_unaccounted_claim_fails_verification"
           },
           {
             "covers": [],
-            "line": 441,
+            "line": 443,
             "name": "test_no_run_records_the_commands_as_unproven"
           },
           {
             "covers": [],
-            "line": 447,
+            "line": 449,
             "name": "test_a_waiver_is_recorded_in_the_report"
           },
           {
             "covers": [],
-            "line": 453,
+            "line": 455,
             "name": "test_verify_writes_the_report"
           },
           {
             "covers": [],
-            "line": 461,
+            "line": 463,
             "name": "test_verify_post_reads_the_report"
           },
           {
             "covers": [],
-            "line": 476,
+            "line": 478,
             "name": "test_archive_refuses_without_a_passing_verification"
           },
           {
             "covers": [],
-            "line": 483,
+            "line": 485,
             "name": "test_archive_folds_then_moves"
           },
           {
             "covers": [],
-            "line": 494,
+            "line": 496,
             "name": "test_archive_dry_run_changes_nothing"
           },
           {
             "covers": [],
-            "line": 503,
+            "line": 505,
             "name": "test_force_records_which_blockers_were_overridden"
           },
           {
             "covers": [],
-            "line": 513,
+            "line": 515,
             "name": "test_an_archived_number_is_never_reused"
           },
           {
             "covers": [],
-            "line": 520,
+            "line": 522,
             "name": "test_archive_folds_inline_code_tokens_and_passes_check"
           },
           {
             "covers": [],
-            "line": 542,
+            "line": 544,
             "name": "test_archive_refuses_bare_placeholder_even_with_force"
           },
           {
             "covers": [],
-            "line": 559,
+            "line": 561,
             "name": "test_the_archive_is_not_a_citation"
           },
           {
             "covers": [],
-            "line": 588,
+            "line": 590,
             "name": "test_the_acceptance_case"
           },
           {
             "covers": [],
-            "line": 635,
+            "line": 637,
             "name": "test_a_folded_requirement_is_not_a_dangling_reference"
           },
           {
             "covers": [],
-            "line": 648,
+            "line": 650,
             "name": "test_verify_with_amend_auto_syncs_and_amends"
           },
           {
             "covers": [],
-            "line": 666,
+            "line": 668,
             "name": "test_archive_auto_syncs_and_restamps"
           },
           {
             "covers": [],
-            "line": 678,
+            "line": 680,
             "name": "test_archive_with_amend"
           },
           {
             "covers": [
               "REQ-verify-parallel-commands"
             ],
-            "line": 694,
+            "line": 696,
             "name": "test_verify_runs_commands_and_records_duration_ms"
           },
           {
             "covers": [
               "REQ-verify-parallel-commands"
             ],
-            "line": 706,
+            "line": 708,
             "name": "test_verify_finishes_build_before_starting_tests"
           },
           {
             "covers": [],
-            "line": 722,
+            "line": 724,
             "name": "test_verify_fast_uses_test_fast_and_skips_ui_and_derived"
           },
           {
             "covers": [
               "REQ-verify-functional-evidence"
             ],
-            "line": 755,
+            "line": 757,
             "name": "test_functional_evidence_condition_gates_full_verify_and_skips_in_fast"
           },
           {
             "covers": [
               "REQ-verify-input-freshness"
             ],
-            "line": 804,
+            "line": 806,
             "name": "test_freshness_committed_source"
           },
           {
             "covers": [
               "REQ-verify-input-freshness"
             ],
-            "line": 821,
+            "line": 823,
             "name": "test_freshness_workspace"
           },
           {
             "covers": [
               "REQ-verify-input-freshness"
             ],
-            "line": 844,
+            "line": 846,
             "name": "test_freshness_publication"
           },
           {
             "covers": [
               "REQ-verify-input-freshness"
             ],
-            "line": 857,
+            "line": 859,
             "name": "test_freshness_invalid_reports"
           },
           {
             "covers": [
               "REQ-verify-input-freshness"
             ],
-            "line": 874,
+            "line": 876,
             "name": "test_freshness_during_verification"
           },
           {
             "covers": [
               "REQ-verify-input-freshness"
             ],
-            "line": 886,
+            "line": 888,
             "name": "test_freshness_force_records_stale"
           },
           {
             "covers": [
               "REQ-verify-input-freshness"
             ],
-            "line": 896,
+            "line": 898,
             "name": "test_freshness_ignored_local_config"
           },
           {
             "covers": [
               "REQ-verify-pending-policy"
             ],
-            "line": 923,
+            "line": 925,
             "name": "test_pending_policy_advisory_and_legacy"
           },
           {
             "covers": [
               "REQ-verify-pending-policy"
             ],
-            "line": 938,
+            "line": 940,
             "name": "test_pending_policy_required"
           },
           {
             "covers": [
               "REQ-verify-pending-policy"
             ],
-            "line": 958,
+            "line": 960,
             "name": "test_pending_policy_conflicting_waiver"
           },
           {
             "covers": [
               "REQ-verify-pending-policy"
             ],
-            "line": 968,
+            "line": 970,
             "name": "test_pending_policy_optional_waiver"
           },
           {
             "covers": [
               "REQ-verify-pending-policy"
             ],
-            "line": 980,
+            "line": 982,
             "name": "test_pending_policy_invalid"
           },
           {
             "covers": [
               "REQ-verify-pending-policy"
             ],
-            "line": 989,
+            "line": 991,
             "name": "test_pending_policy_fail_precedence"
           },
           {
             "covers": [
               "REQ-verify-pending-policy"
             ],
-            "line": 1000,
+            "line": 1002,
             "name": "test_pending_policy_fast_and_stale"
           },
           {
             "covers": [
               "REQ-verify-pending-policy"
             ],
-            "line": 1012,
+            "line": 1014,
             "name": "test_pending_policy_rejects_claim_of_unmeasured_pass"
           }
         ],
@@ -3435,6 +3510,40 @@
         ],
         "untagged": 36
       },
+      "tests/test_next_action.py": {
+        "language": "python",
+        "tests": [
+          {
+            "covers": [
+              "REQ-next-action"
+            ],
+            "line": 26,
+            "name": "test_no_implicit_choice"
+          },
+          {
+            "covers": [
+              "REQ-next-action"
+            ],
+            "line": 46,
+            "name": "test_cli_progression_and_scope"
+          },
+          {
+            "covers": [
+              "REQ-next-action"
+            ],
+            "line": 66,
+            "name": "test_stale_pass_is_not_approval"
+          },
+          {
+            "covers": [
+              "REQ-next-action"
+            ],
+            "line": 77,
+            "name": "test_changed_review_input_requires_rerun"
+          }
+        ],
+        "untagged": 0
+      },
       "tests/test_perturbations.py": {
         "language": "python",
         "tests": [
@@ -3480,6 +3589,54 @@
             ],
             "line": 8,
             "name": "test_phase_one_pointer_and_guard_cli_surfaces_coexist"
+          }
+        ],
+        "untagged": 0
+      },
+      "tests/test_policy.py": {
+        "language": "python",
+        "tests": [
+          {
+            "covers": [
+              "REQ-execution-profile"
+            ],
+            "line": 8,
+            "name": "test_execution_profile_resolves_rules_with_provenance"
+          },
+          {
+            "covers": [
+              "REQ-execution-profile"
+            ],
+            "line": 19,
+            "name": "test_invalid_execution_profile_is_rejected"
+          },
+          {
+            "covers": [
+              "REQ-risk-escalation"
+            ],
+            "line": 26,
+            "name": "test_policy_escalates_for_custom_trigger"
+          },
+          {
+            "covers": [
+              "REQ-risk-escalation"
+            ],
+            "line": 42,
+            "name": "test_real_change_escalates_and_gate_blocks"
+          },
+          {
+            "covers": [
+              "REQ-execution-profile"
+            ],
+            "line": 66,
+            "name": "test_invalid_repository_profile"
+          },
+          {
+            "covers": [
+              "REQ-execution-profile"
+            ],
+            "line": 74,
+            "name": "test_cli_cannot_weaken_explicit_repository_profile"
           }
         ],
         "untagged": 0
@@ -4396,6 +4553,61 @@
         ],
         "untagged": 43
       },
+      "tests/test_taskstate.py": {
+        "language": "python",
+        "tests": [
+          {
+            "covers": [
+              "REQ-task-state"
+            ],
+            "line": 22,
+            "name": "test_list_tasks_has_stable_ids_and_parsed_metadata"
+          },
+          {
+            "covers": [
+              "REQ-task-state"
+            ],
+            "line": 36,
+            "name": "test_transitions_require_ordered_evidence_and_tick_only_after_review"
+          },
+          {
+            "covers": [
+              "REQ-task-resume"
+            ],
+            "line": 51,
+            "name": "test_recovery_assesses_checkpoint_and_detects_task_reordering"
+          },
+          {
+            "covers": [
+              "REQ-task-state"
+            ],
+            "line": 65,
+            "name": "test_linked_worktree_cannot_acquire_an_owned_task"
+          },
+          {
+            "covers": [
+              "REQ-task-resume"
+            ],
+            "line": 77,
+            "name": "test_recovery_invalidates_base_branch_tests_and_corrupt_state"
+          },
+          {
+            "covers": [
+              "REQ-task-state"
+            ],
+            "line": 94,
+            "name": "test_no_second_active_or_silent_reorder"
+          },
+          {
+            "covers": [
+              "REQ-task-resume"
+            ],
+            "line": 108,
+            "name": "test_read_only_and_red_error"
+          }
+        ],
+        "untagged": 0
+      },
       "tests/test_trace.py": {
         "language": "python",
         "tests": [
@@ -4862,10 +5074,10 @@
         "untagged": 6
       }
     },
-    "tagged_tests": 75,
-    "total_tests": 872
+    "tagged_tests": 97,
+    "total_tests": 894
   },
-  "generated_from_commit": "1c6200c15a192d19133631e1d7a77d49cfa0d81f",
+  "generated_from_commit": "640a275d8eae5340b4760e0f8852ab552466bbdb",
   "generator": "forge sync derived",
   "tool": "forge"
 }
