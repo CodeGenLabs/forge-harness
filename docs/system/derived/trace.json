@@ -188,9 +188,7 @@
           "src/forge/verify.py:470"
         ],
         "candidate": false,
-        "changes": [
-          "0019-phase-four-evaluation-and-orchestration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/pitfalls.md:99",
         "evidence": [
           "test:tests/test_lifecycle.py::test_verify_finishes_build_before_starting_tests"
@@ -422,9 +420,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0019-phase-four-evaluation-and-orchestration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:588",
         "evidence": [],
         "governed_by": [],
@@ -476,9 +472,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0019-phase-four-evaluation-and-orchestration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:552",
         "evidence": [],
         "governed_by": [],
@@ -814,9 +808,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0019-phase-four-evaluation-and-orchestration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:508",
         "evidence": [],
         "governed_by": [],
@@ -840,9 +832,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0019-phase-four-evaluation-and-orchestration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:575",
         "evidence": [],
         "governed_by": [],
@@ -971,9 +961,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0019-phase-four-evaluation-and-orchestration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:521",
         "evidence": [],
         "governed_by": [],
@@ -1252,9 +1240,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0019-phase-four-evaluation-and-orchestration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:534",
         "evidence": [],
         "governed_by": [],
@@ -1605,7 +1591,7 @@
       "tests_total": 929
     }
   },
-  "generated_from_commit": "d9eceac91146d5f4828760a7c17d1861afab9347",
+  "generated_from_commit": "6ad10ce97ea8b3b19ea0b2c7bf5a21135668fa92",
   "generator": "forge sync derived",
   "tool": "forge"
 }
