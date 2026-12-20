@@ -182,7 +182,7 @@
           "src/forge/verify.py"
         ],
         "anchors": [
-          "src/forge/verify.py#verify@1c6200c15a"
+          "src/forge/verify.py#verify@edebfa8e36"
         ],
         "back_references": [
           "src/forge/verify.py:470"
@@ -401,14 +401,14 @@
         "changes": [
           "0016-phase-one-integration"
         ],
-        "defined_in": "changes/0016-phase-one-integration/spec/workflow/spec.md:3",
+        "defined_in": "docs/system/specs/workflow/spec.md:126",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-change-atomic-open",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -429,14 +429,14 @@
         "changes": [
           "0016-phase-one-integration"
         ],
-        "defined_in": "changes/0016-phase-one-integration/spec/workflow/spec.md:148",
+        "defined_in": "docs/system/specs/workflow/spec.md:271",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-ci-lifecycle",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -606,7 +606,7 @@
           "tests/test_guard.py::test_active_task_symlink_escape",
           "tests/test_guard.py::test_path_guard_enforces_declared_task_scopes"
         ],
-        "title": "Path guard enforces declared task file scopes"
+        "title": "Path guard enforces one active task"
       },
       "REQ-host-antigravity-rules": {
         "anchor_paths": [],
@@ -641,14 +641,14 @@
         "changes": [
           "0016-phase-one-integration"
         ],
-        "defined_in": "changes/0016-phase-one-integration/spec/skills/spec.md:3",
+        "defined_in": "docs/system/specs/skills/spec.md:199",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-host-skill-command",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -666,7 +666,7 @@
         "back_references": [],
         "candidate": false,
         "changes": [],
-        "defined_in": "docs/system/specs/guard/spec.md:50",
+        "defined_in": "docs/system/specs/guard/spec.md:73",
         "evidence": [],
         "governed_by": [],
         "governs": [],
@@ -716,14 +716,14 @@
         "changes": [
           "0016-phase-one-integration"
         ],
-        "defined_in": "changes/0016-phase-one-integration/spec/workflow/spec.md:186",
+        "defined_in": "docs/system/specs/workflow/spec.md:309",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-phase-one",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -742,14 +742,14 @@
         "changes": [
           "0016-phase-one-integration"
         ],
-        "defined_in": "changes/0016-phase-one-integration/spec/workflow/spec.md:107",
+        "defined_in": "docs/system/specs/workflow/spec.md:230",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-portable-python-command",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -771,14 +771,14 @@
         "changes": [
           "0016-phase-one-integration"
         ],
-        "defined_in": "changes/0016-phase-one-integration/spec/workflow/spec.md:135",
+        "defined_in": "docs/system/specs/workflow/spec.md:258",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-portable-test-runner",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -1045,14 +1045,14 @@
         "changes": [
           "0016-phase-one-integration"
         ],
-        "defined_in": "changes/0016-phase-one-integration/spec/workflow/spec.md:31",
+        "defined_in": "docs/system/specs/workflow/spec.md:154",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-verify-input-freshness",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -1075,7 +1075,7 @@
         "back_references": [],
         "candidate": false,
         "changes": [],
-        "defined_in": "docs/system/specs/guard/spec.md:41",
+        "defined_in": "docs/system/specs/guard/spec.md:64",
         "evidence": [],
         "governed_by": [],
         "governs": [],
@@ -1102,14 +1102,14 @@
         "changes": [
           "0016-phase-one-integration"
         ],
-        "defined_in": "changes/0016-phase-one-integration/spec/workflow/spec.md:64",
+        "defined_in": "docs/system/specs/workflow/spec.md:187",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-verify-pending-policy",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -1142,7 +1142,7 @@
       "tests_total": 872
     }
   },
-  "generated_from_commit": "bbc827ec0cf1a3e0ba2dc65126e9a242ab6cd3f5",
+  "generated_from_commit": "edebfa8e36b2744ef18dc61715f80db3bd95862c",
   "generator": "forge sync derived",
   "tool": "forge"
 }

@@ -23,20 +23,43 @@ The system SHALL provide a `forge guard --cmd <command>` check that rejects dest
 - **AND** `forge guard --cmd "git commit -m test"` is run
 - **THEN** the command exits 1 and emits a `guard.protected_branch` error
 
-### Requirement: REQ-guard-task-scope - Path guard enforces declared task file scopes
-The system SHALL provide a `forge guard --paths <path>... --change <id>` check that parses `[scope: <glob>, ...]` annotations from unchecked tasks in `tasks.md` and reports a `guard.out_of_scope` error when a target path outside the change directory does not match any active task scope.
+### Requirement: REQ-guard-task-scope - Path guard enforces one active task
+Forge SHALL validate paths against one unfinished task per change and worktree. The one-based task number counts every checkbox. A successful explicit selection SHALL persist locally. Missing, completed, stale or unscoped selections SHALL NOT grant broader access. Exact paths SHALL match only themselves, * SHALL match within a segment, and ** or a trailing slash SHALL allow descendants.
 
-#### Scenario: Path within declared task scope passes
+#### Scenario: Isolate two unfinished tasks
+- Given checkout and payment scopes on separate unchecked tasks
+- When task 1 is selected and payment is checked later
+- Then checkout passes and payment fails with guard.out_of_scope
 
-- **GIVEN** an open change whose unchecked task declares `[scope: src/forge/guard.py, tests/test_guard.py]`
-- **WHEN** `forge guard --change 1 --paths src/forge/guard.py` is run
-- **THEN** the command exits 0 with no issues
+#### Scenario: Missing selection and scope
+- Given multiple pending tasks without selection or one unscoped task
+- When checking an ordinary source file
+- Then Forge blocks and gives corrective guidance
 
-#### Scenario: Path outside declared task scope is rejected
+#### Scenario: Completed or edited task
+- Given a persisted selection
+- When the task is completed, reordered or its declaration changes
+- Then no ordinary file is authorized until explicit reselection
 
-- **GIVEN** an open change whose unchecked task declares `[scope: src/forge/guard.py]`
-- **WHEN** `forge guard --change 1 --paths src/forge/store.py` is run
-- **THEN** the command exits 1 and emits a `guard.out_of_scope` error naming `src/forge/store.py`
+#### Scenario: Legacy single task and own artifacts
+- Given no stored selection
+- When one unchecked task remains or the caller edits an artifact under the chosen change
+- Then the sole scope is usable and own artifacts remain editable
+
+#### Scenario: Canonical paths
+- Given a declared scope including a dot directory
+- When absolute paths, Windows separators, dot segments or paths leaving the repository are checked
+- Then only paths inside the repository and authorized scope pass
+
+#### Scenario: Linked worktrees
+- Given two worktrees with the same change
+- When each selects a different task
+- Then neither selection affects the other or creates tracked state
+
+#### Scenario: Ambiguous change
+- Given more than one open change
+- When paths are checked without identifying a change
+- Then Forge blocks and requests a change identifier
 
 ### Requirement: REQ-verify-parallel-commands - Verification runs build first, then independent commands concurrently, and records duration
 `forge verify` SHALL execute `build` before fanning out the remaining runnable commands (`typecheck`, `lint`, `tests`, `ui`) concurrently, so compiled toolchains never race on shared build outputs, and SHALL record `duration_ms` (non-negative integer milliseconds) in each executed command's gate dictionary in `verification.json`.
