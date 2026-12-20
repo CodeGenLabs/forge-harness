@@ -1,0 +1,99 @@
+{
+  "advisory_pending": [
+    "debt",
+    "no_new_skips"
+  ],
+  "base": "112c936ee9a5bda958d72bfcd7fd3054a5114820",
+  "blocking_pending": [],
+  "change": "0018-phase-three-quality",
+  "commit": "a3f344c2bfcaa9e7a18d6739df904233b947ed49",
+  "failing": [],
+  "format_version": 1,
+  "gates": {
+    "build": {
+      "reason": "`commands.build: none` - this project has no build step",
+      "status": "skipped"
+    },
+    "claim_evidence": {
+      "enforced_claims": 0,
+      "failing": [],
+      "status": "pass"
+    },
+    "claim_touch": {
+      "status": "pass",
+      "unaccounted": []
+    },
+    "debt": {
+      "fix": "until the ledger exists, look for stubs and TODOs added by this change",
+      "reason": "DEBT.md is not built yet",
+      "status": "pending"
+    },
+    "derived_fresh": {
+      "commits_behind": 11,
+      "dirty": [],
+      "status": "pass"
+    },
+    "drift": {
+      "claims": [],
+      "open": [],
+      "reason": "every claim this change touches is either fresh or has a recorded verdict",
+      "status": "pass"
+    },
+    "functional_evidence": {
+      "mode": "captured",
+      "status": "pass"
+    },
+    "input_freshness": {
+      "status": "pass"
+    },
+    "lint": {
+      "reason": "`commands.lint: none` - this project has no lint step",
+      "status": "skipped"
+    },
+    "no_new_skips": {
+      "fix": "until the runner records per-test results, check the suite output for newly skipped tests",
+      "reason": "no baseline test run to compare against",
+      "status": "pending"
+    },
+    "requirement_cover": {
+      "discharged": 6,
+      "requirements": 6,
+      "status": "pass",
+      "undischarged": []
+    },
+    "tests": {
+      "cmd": "{python} scripts/test_runner.py --all -n auto",
+      "duration_ms": 255715,
+      "exit": 0,
+      "status": "pass"
+    },
+    "typecheck": {
+      "reason": "`commands.typecheck: none` - this project has no typecheck step",
+      "status": "skipped"
+    },
+    "ui": {
+      "reason": "`commands.ui: none` - this project has no ui step",
+      "status": "skipped"
+    }
+  },
+  "inputs": {
+    "head": "3715f73886a19e3f427e0be5f95ce60cca8db34c3e54245ec81d8b76c8f580c6",
+    "index": "41ec57ed7d535a69d4aa0605fd71e8e39f3c7cc40583dc16643da52152501901",
+    "workspace": "b96542ab425faef7aa180c13d8931055e49426ae7a5c0a19dba1eb8b6149595f"
+  },
+  "mode": "full",
+  "pending": [
+    "debt",
+    "no_new_skips"
+  ],
+  "policy_error": null,
+  "skipped": [
+    "build",
+    "lint",
+    "typecheck",
+    "ui"
+  ],
+  "unproven": [],
+  "verdict": "pass",
+  "waived": []
+}

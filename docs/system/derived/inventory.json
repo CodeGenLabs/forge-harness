@@ -7,20 +7,20 @@
         "lines": 896
       },
       "markdown": {
-        "files": 180,
-        "lines": 18363
+        "files": 187,
+        "lines": 18978
       },
       "other": {
-        "files": 9,
-        "lines": 2908
+        "files": 10,
+        "lines": 3075
       },
       "powershell": {
         "files": 1,
         "lines": 118
       },
       "python": {
-        "files": 78,
-        "lines": 30174
+        "files": 87,
+        "lines": 31084
       },
       "script": {
         "files": 1,
@@ -39,15 +39,15 @@
         "lines": 9546
       },
       "yaml": {
-        "files": 17,
-        "lines": 412
+        "files": 18,
+        "lines": 416
       }
     },
     "entry_points": [
       "src/forge/cli.py"
     ],
-    "files_considered": 294,
-    "files_tracked": 294,
+    "files_considered": 312,
+    "files_tracked": 312,
     "stack": {
       "python": {
         "lockfile": null,
@@ -117,10 +117,12 @@
       "tests/test_fingerprint.py",
       "tests/test_gitio.py",
       "tests/test_guard.py",
+      "tests/test_health.py",
       "tests/test_hooks.py",
       "tests/test_hosts.py",
       "tests/test_impact.py",
       "tests/test_impact_scope.py",
+      "tests/test_incremental.py",
       "tests/test_instructions.py",
       "tests/test_ledger.py",
       "tests/test_lifecycle.py",
@@ -129,21 +131,24 @@
       "tests/test_perturbations.py",
       "tests/test_phase_one.py",
       "tests/test_policy.py",
+      "tests/test_quality.py",
       "tests/test_reconcile.py",
       "tests/test_report.py",
+      "tests/test_reviews.py",
       "tests/test_scaffold.py",
       "tests/test_schema.py",
       "tests/test_skill_companions.py",
       "tests/test_skills.py",
       "tests/test_spec.py",
       "tests/test_taskstate.py",
+      "tests/test_tdd.py",
       "tests/test_trace.py",
       "tests/test_validate.py",
       "tests/test_walkthrough.py",
       "tools/pressure_test.py"
     ]
   },
-  "generated_from_commit": "2e3c91ba28b31f56c065647259a6402b090aaa35",
+  "generated_from_commit": "f9dab77921a3b0520f07500e06d3d22ace27207f",
   "generator": "forge sync derived",
   "tool": "forge"
 }
