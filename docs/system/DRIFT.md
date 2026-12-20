@@ -117,3 +117,20 @@ verdict: confirmed
 resolved: '2026-11-29'
 evidence: re-confirmed at d3096ee138; anchors restamped, prose unchanged
 ```
+
+## D-007 - PIT-build-before-parallel-verify shifted
+
+```drift
+claim: PIT-build-before-parallel-verify
+detected: '2026-12-20'
+detected_by: forge drift
+signal: shifted
+anchors_changed:
+- src/forge/verify.py#verify@d3096ee138 (shifted)
+proposed_reasoning: The body changed and the signature did not. Often harmless; the question
+  is whether the property the claim asserts survived.
+status: resolved
+verdict: confirmed
+resolved: '2026-12-20'
+evidence: Agent review delegated by user at 1c6200c15a. Build ordering unchanged. test_verify_finishes_build_before_starting_tests passed.
+```

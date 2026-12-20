@@ -70,12 +70,12 @@ Cases 01–43 preserve original feature runs before integration. Case 44 and the
 Actual CLI excerpts from temporary Git repositories built with the test_lifecycle project fixture. Commands ran via python -m forge. Each edit in CASE-02 was restored before the next.
 
 #### F04 source: 0012-f04-active-task-scope
-Real python -m forge invocations in a temporary Git fixture. Paths abbreviated. Primary and second share a commit containing these checkbox tasks. CASE-02 additionally removes the scope. CASE-03 changes the first scope, then completes the first task. CASE-04 starts with task 1 complete and no stored selection.
+Real python -m forge invocations in a temporary Git fixture. Paths abbreviated. Primary and second share a commit containing these checkbox tasks (fixture-only requirement IDs omitted). CASE-02 additionally removes the scope. CASE-03 changes the first scope, then completes the first task. CASE-04 starts with task 1 complete and no stored selection.
 
 ~~~markdown
-- [ ] Checkout (REQ-checkout)
+- [ ] Checkout
   [scope: src/checkout/**, .settings/local.json]
-- [ ] Payment (REQ-payment) [scope: src/payment/**]
+- [ ] Payment [scope: src/payment/**]
 ~~~
 
 #### F05 source: 0013-f05-pending-verification-policy
