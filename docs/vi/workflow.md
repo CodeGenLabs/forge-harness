@@ -110,17 +110,36 @@ flowchart TD
 ### 3.9 `verify` (Kiểm chứng Cơ học Toàn diện)
 - **Mục đích:** Nghiệm thu chất lượng độc lập bằng máy móc trước khi hợp nhất vào `main`.
 - **Lệnh CLI:** `forge verify --change <N> --sync` (hoặc `forge verify --change <N> --fast` khi lặp nhanh trên nhánh feature)
-- **13 tín hiệu cổng kiểm tra cho các điều kiện Definition-of-Done:**
+- **14 tín hiệu cổng kiểm tra cho các điều kiện Definition-of-Done:**
   1. Các lệnh toolchain (`build`, `typecheck`, `lint`, `tests`, `ui`) đều pass (`build` chạy trước khi chạy song song các lệnh còn lại).
   2. `requirement_cover`: Mọi `REQ-*` đều có ít nhất một test gắn `@covers`.
   3. `claim_evidence`: Mọi claim `enforced` trong vùng chạm đều còn chứng minh được qua `evidence:`.
   4. `claim_touch`: Đã giải trình đủ tập claim bị chạm trong `impact.md` (hoặc `proposal.md` ở Track B).
   5. `functional_evidence`: Đã có `evidence/walkthrough.md` hợp lệ hoặc `skip_evidence` kèm lý do rõ ràng (`skipped` ở chế độ `--fast`).
   6. `drift`: Không còn mục drift mở chưa waive chạm vào các claim của change (`--waive drift`).
-  7. `debt`: Đang ghi `pending` cho tới khi có debt ledger (`--waive debt`).
+  7. `debt`: `pending` vì hiện chưa triển khai đo debt.
   8. `derived_fresh`: Tầng `docs/system/derived/` khớp hoàn toàn với `HEAD` (`forge sync derived`).
-  9. `no_new_skips`: Đang ghi `pending` cho tới khi runner lưu baseline skip.
+  9. `no_new_skips`: `pending` vì hiện chưa có dữ liệu đối chiếu từng test bị bỏ qua.
+  10. `input_freshness` so sánh đầu vào trước và sau khi chạy, rồi kiểm tra lại khi sử dụng báo cáo.
 - **Đầu ra:** File `changes/NNNN/verification.json` mang kết quả xác thực cơ học (`forge archive` yêu cầu bản chạy đầy đủ, không chấp nhận `--fast`).
+
+Trong `.forge/config.yaml`, chọn điều kiện bắt buộc bằng danh sách sau. Chỉ chấp nhận `debt` và `no_new_skips`.
+
+```yaml
+verification:
+  required_pending: [no_new_skips]
+```
+
+| Trạng thái | Kết quả |
+|---|---|
+| `fail` | Ưu tiên cao nhất, mã thoát 1 |
+| `unavailable`, cấu hình sai hoặc `pending` bắt buộc | `unproven`, mã thoát 1 |
+| `pending` thông thường | Cảnh báo, vẫn có thể đạt. Mặc định danh sách bắt buộc là `[]` |
+| `skipped` | Ghi nhận lệnh khai báo `none`, không tính là đã chạy |
+| `waived` | Chỉ cho phép với `drift` hoặc `debt` không bắt buộc |
+| Báo cáo cũ hoặc `--fast` | Chặn archive thông thường. `--force` vẫn ghi lại lý do chặn |
+
+JSON giữ `pending` và bổ sung `advisory_pending`, `blocking_pending`, `policy_error`. Cả hai phép đo đều chưa được triển khai. Nếu bắt buộc một trong hai, chỉ chạy lại lệnh sẽ không đủ để đạt.
 
 ### 3.10 `sync` (Đồng bộ Tri thức Hệ thống)
 - **Mục đích:** Gập (fold) các đặc tả delta trong change vào tài liệu năng lực vĩnh viễn của hệ thống tại `docs/system/`, cập nhật commit hash cho các anchor, và xử lý các mục trong sổ cái độ lệch.

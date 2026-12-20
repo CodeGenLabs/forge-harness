@@ -28,7 +28,25 @@ Forgeにおける変更開発サイクルと機械的ゲートの完全な定義
 ## 4. 検証条件と高速開発ループ (`forge verify`)
 デフォルト (`workflow.verify_on_merge_only: true`) では、フィーチャーブランチ上の各プロンプト後は対象テストと `forge check --fast`（または `forge verify --fast`）のみを実行し、フル検証と `forge sync derived` は `main` へのマージ前（Merge Gate）に1度だけ実行します。
 
-フル検証では以下の13個のゲート信号（`build`, `typecheck`, `lint`, `tests`, `ui`, `requirement_cover`, `claim_evidence`, `claim_touch`, `functional_evidence`, `drift`, `debt`, `derived_fresh`, `no_new_skips`）を評価し、`forge archive` は `--fast` ではない完全な検証通過を要求します（`--fast` 時は `ui`, `functional_evidence`, `derived_fresh` をスキップ）。
+フル検証の14項目は `build`, `typecheck`, `lint`, `tests`, `ui`, `requirement_cover`, `claim_evidence`, `claim_touch`, `functional_evidence`, `drift`, `debt`, `derived_fresh`, `no_new_skips`, `input_freshness` です。
+
+```yaml
+verification:
+  required_pending: [no_new_skips]
+```
+
+`.forge/config.yaml` の設定には `debt` と `no_new_skips` を指定できます。どちらも未実装のため、必須にすると再実行だけでは合格できません。
+
+| 状態 | 判定 |
+|---|---|
+| `fail` | 最優先で失敗、終了コード1 |
+| `unavailable`、設定不正、必須項目の `pending` | `unproven`、終了コード1 |
+| 通常の `pending` | 既定の `[]` では警告のみ |
+| `skipped` | `none` と宣言されたコマンドは未実行 |
+| `waived` | `drift` と必須でない `debt` のみ免除可能 |
+| `--fast` または入力変更後の古い報告 | アーカイブ不可。明示的な `--force` は理由を記録 |
+
+JSON には `pending`, `advisory_pending`, `blocking_pending`, `policy_error` が含まれます。
 
 ---
 

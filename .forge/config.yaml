@@ -41,16 +41,8 @@ commands:
   # This suite takes longer than the kernel's 900s default, so `tests`
   # reported `unavailable` on every run - correctly, but uselessly.
   timeout: 2400
-  # Not the bare `pytest` that `forge bootstrap seal` detected from the
-  # manifest: `forge verify` runs this line through the shell, and a bare
-  # console script is only on PATH when the virtualenv is activated. Every
-  # run without it reported the suite failing when the suite passed, which
-  # is the one thing a verification report must never do.
-  # Backslashes: this line is handed to the host shell, and cmd.exe rejects
-  # a leading `.venv/...`. The kernel has no notion of how to spell a path
-  # for the shell it will be run under, so the config carries the host's
-  # spelling and a project on two platforms needs two configs.
-  test_fast: .venv\Scripts\python.exe scripts/test_runner.py -n auto
-  test: .venv\Scripts\python.exe scripts/test_runner.py --all -n auto
+  # Use the project virtual environment on either OS, or Forge's interpreter.
+  test_fast: '{python} scripts/test_runner.py -n auto'
+  test: '{python} scripts/test_runner.py --all -n auto'
   # The kernel is a CLI; there is no browser UI to check.
   ui: none

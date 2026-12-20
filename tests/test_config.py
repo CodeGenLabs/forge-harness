@@ -125,3 +125,39 @@ def test_workflow_verify_on_merge_only_defaults_true_and_can_be_disabled(tmp_pat
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text("workflow:\n  verify_on_merge_only: false\n", encoding="utf-8")
     assert config.load_config(tmp_path).verify_on_merge_only is False
+
+
+# @covers REQ-verify-pending-policy
+def test_pending_policy_defaults_to_no_required_pending(tmp_path):
+    cfg = config.load_config(tmp_path)
+    assert cfg.required_pending == []
+    assert cfg.pending_policy_error is None
+
+
+# @covers REQ-verify-pending-policy
+def test_pending_policy_trims_sorts_and_deduplicates(tmp_path):
+    target = tmp_path / config.CONFIG_PATH
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(
+        "verification:\n  required_pending: [' debt ', no_new_skips, debt]\n",
+        encoding="utf-8",
+    )
+    cfg = config.load_config(tmp_path)
+    assert cfg.required_pending == ["debt", "no_new_skips"]
+    assert cfg.pending_policy_error is None
+
+
+# @covers REQ-verify-pending-policy
+@pytest.mark.parametrize("body", [
+    "verification: [bad]\n",
+    "verification:\n  required_pending: debt\n",
+    "verification:\n  required_pending: [7]\n",
+    "verification:\n  required_pending: [unknown_condition]\n",
+])
+def test_pending_policy_rejects_invalid_values(tmp_path, body):
+    target = tmp_path / config.CONFIG_PATH
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(body, encoding="utf-8")
+    cfg = config.load_config(tmp_path)
+    assert cfg.pending_policy_error is not None
+    assert "verification.required_pending" in cfg.pending_policy_error

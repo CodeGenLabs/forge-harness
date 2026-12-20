@@ -1,0 +1,495 @@
+Windows 3.13.7
+$ git init -q -b main
+
+exit 0
+$ git config user.name "Forge CI"
+
+exit 0
+$ git config user.email fixture@example.invalid
+
+exit 0
+$ git config core.autocrlf false
+
+exit 0
+$ python -m forge init --no-skills
+created    .forge/config.yaml
+created    .forge/schema/bugfix.yaml
+created    .forge/schema/feature.yaml
+created    docs/system/OVERVIEW.md
+created    docs/system/architecture.md
+created    docs/system/components.md
+created    docs/system/decisions/ADR-0001-adopt-forge.md
+created    docs/system/domain.md
+created    docs/system/pitfalls.md
+created    docs/system/product.md
+
+The scaffold holds no claims on purpose. Writing plausible ones for a
+codebase nobody has read is the failure the candidates tier exists to
+prevent, so claims arrive one at a time:
+  forge claim new invariant --append
+  forge sync derived
+  forge check
+exit 0
+$ git add -A
+
+exit 0
+$ git commit -qm "initialize fixture"
+
+exit 0
+$ git branch change/0001-collision
+
+exit 0
+$ python -m forge change new collision --branch
+forge: branch change/0001-collision already exists
+exit 2
+$ git branch --show-current
+main
+exit 0
+$ git status --porcelain
+
+exit 0
+$ python -m forge change new greeting --track B --branch
+created    changes/0002-greeting/
+track      B
+branch     change/0002-greeting
+artifacts  proposal, spec, tasks, verification, evidence
+exit 0
+$ git branch --show-current
+change/0002-greeting
+exit 0
+$ git add -A
+
+exit 0
+$ git commit -qm "implement greeting"
+
+exit 0
+$ python -m forge doctor
+kernel           0.4.0
+python           3.13.7
+grammars         python, typescript, tsx, go, csharp
+git              2.45.1.windows.1
+test             {python} -m unittest discover -s tests -v
+test_fast        {python} -m unittest discover -s tests -v
+exit 0
+$ python -m forge gate spec:post --change 2
+pass     store.spec_grammar
+exit 0
+$ python -m unittest discover -s tests -v
+test_ada (test_greeting.Greeting.test_ada) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+exit 0
+$ python -m forge sync derived
+updated  docs/system/derived/inventory.json
+updated  docs/system/derived/deps.json
+updated  docs/system/derived/tests.json
+updated  docs/system/derived/backrefs.json
+updated  docs/system/derived/trace.json
+
+Commit these with:
+  git add docs/system/derived && git commit --amend --no-edit
+or as a separate commit:
+  git add docs/system/derived && git commit -m 'chore: sync derived tier'
+exit 0
+$ git add -A
+
+exit 0
+$ git commit -qm "sync fixture"
+
+exit 0
+$ python -m forge verify --change 2 --fast --json
+{
+  "advisory_pending": [
+    "debt",
+    "no_new_skips"
+  ],
+  "base": "3ca6850a49c82ed5cd70f9fa444b437aeed64322",
+  "blocking_pending": [],
+  "change": "0002-greeting",
+  "commit": "dbe3c6d0c0d56c3bfe33aae5008bb6b78ab30825",
+  "failing": [],
+  "format_version": 1,
+  "gates": {
+    "build": {
+      "reason": "`commands.build: none` - this project has no build step",
+      "status": "skipped"
+    },
+    "claim_evidence": {
+      "enforced_claims": 0,
+      "failing": [],
+      "status": "pass"
+    },
+    "claim_touch": {
+      "status": "pass",
+      "unaccounted": []
+    },
+    "debt": {
+      "fix": "until the ledger exists, look for stubs and TODOs added by this change",
+      "reason": "DEBT.md is not built yet",
+      "status": "pending"
+    },
+    "derived_fresh": {
+      "reason": "deferred in --fast mode; run forge sync derived and full forge verify before merging",
+      "status": "skipped"
+    },
+    "drift": {
+      "claims": [],
+      "open": [],
+      "reason": "every claim this change touches is either fresh or has a recorded verdict",
+      "status": "pass"
+    },
+    "functional_evidence": {
+      "reason": "deferred in --fast mode; run capture-evidence before full merge-gate verify",
+      "status": "skipped"
+    },
+    "input_freshness": {
+      "reason": "full verification only",
+      "status": "skipped"
+    },
+    "lint": {
+      "reason": "`commands.lint: none` - this project has no lint step",
+      "status": "skipped"
+    },
+    "no_new_skips": {
+      "fix": "until the runner records per-test results, check the suite output for newly skipped tests",
+      "reason": "no baseline test run to compare against",
+      "status": "pending"
+    },
+    "requirement_cover": {
+      "discharged": 1,
+      "requirements": 1,
+      "status": "pass",
+      "undischarged": []
+    },
+    "tests": {
+      "cmd": "{python} -m unittest discover -s tests -v",
+      "duration_ms": 146,
+      "exit": 0,
+      "status": "pass"
+    },
+    "typecheck": {
+      "reason": "`commands.typecheck: none` - this project has no typecheck step",
+      "status": "skipped"
+    },
+    "ui": {
+      "reason": "skipped in --fast mode; run full forge verify before merging",
+      "status": "skipped"
+    }
+  },
+  "inputs": {},
+  "mode": "fast",
+  "pending": [
+    "debt",
+    "no_new_skips"
+  ],
+  "policy_error": null,
+  "skipped": [
+    "build",
+    "derived_fresh",
+    "functional_evidence",
+    "input_freshness",
+    "lint",
+    "typecheck",
+    "ui"
+  ],
+  "unproven": [],
+  "verdict": "pass",
+  "waived": []
+}
+exit 0
+observed fixture test marker
+$ python -m forge archive --change 2 --dry-run
+ERROR  verify.definition_of_done  changes/0002-greeting/verification.json
+       verification report was produced with --fast; run full verification
+       fix: forge verify --change 2 --sync
+
+1 blocker(s); nothing archived. --force records the archive anyway and says so.
+exit 1
+$ python -m forge evidence plan --change 2
+change     0002-greeting
+surface    library (terminal-transcript, command-output)
+cases      1 total (P0=1, P1=0, P2=0)
+recommend  full
+guide      docs/guides/greeting.md
+  CASE-01 [P0] (REQ-greet-user) Greet Ada
+exit 0
+$ python -m forge evidence init --change 2 --mode full
+created    changes/0002-greeting/evidence/walkthrough.md (1/1 cases, mode=full)
+assets     changes/0002-greeting/evidence/assets
+exit 0
+$ python greeting.py
+Hello Ada
+exit 0
+$ python -m forge evidence check --change 2
+ok - evidence check passed.
+exit 0
+$ git add -A
+
+exit 0
+$ git commit -qm "record evidence"
+
+exit 0
+$ python -m forge verify --change 2 --sync --json
+{
+  "advisory_pending": [
+    "debt",
+    "no_new_skips"
+  ],
+  "base": "3ca6850a49c82ed5cd70f9fa444b437aeed64322",
+  "blocking_pending": [],
+  "change": "0002-greeting",
+  "commit": "4e0b869f812e56ef32603f2460d6a44f9708b010",
+  "failing": [],
+  "format_version": 1,
+  "gates": {
+    "build": {
+      "reason": "`commands.build: none` - this project has no build step",
+      "status": "skipped"
+    },
+    "claim_evidence": {
+      "enforced_claims": 0,
+      "failing": [],
+      "status": "pass"
+    },
+    "claim_touch": {
+      "status": "pass",
+      "unaccounted": []
+    },
+    "debt": {
+      "fix": "until the ledger exists, look for stubs and TODOs added by this change",
+      "reason": "DEBT.md is not built yet",
+      "status": "pending"
+    },
+    "derived_fresh": {
+      "commits_behind": 1,
+      "dirty": [],
+      "status": "pass"
+    },
+    "drift": {
+      "claims": [],
+      "open": [],
+      "reason": "every claim this change touches is either fresh or has a recorded verdict",
+      "status": "pass"
+    },
+    "functional_evidence": {
+      "mode": "captured",
+      "status": "pass"
+    },
+    "input_freshness": {
+      "status": "pass"
+    },
+    "lint": {
+      "reason": "`commands.lint: none` - this project has no lint step",
+      "status": "skipped"
+    },
+    "no_new_skips": {
+      "fix": "until the runner records per-test results, check the suite output for newly skipped tests",
+      "reason": "no baseline test run to compare against",
+      "status": "pending"
+    },
+    "requirement_cover": {
+      "discharged": 1,
+      "requirements": 1,
+      "status": "pass",
+      "undischarged": []
+    },
+    "tests": {
+      "cmd": "{python} -m unittest discover -s tests -v",
+      "duration_ms": 162,
+      "exit": 0,
+      "status": "pass"
+    },
+    "typecheck": {
+      "reason": "`commands.typecheck: none` - this project has no typecheck step",
+      "status": "skipped"
+    },
+    "ui": {
+      "reason": "`commands.ui: none` - this project has no ui step",
+      "status": "skipped"
+    }
+  },
+  "inputs": {
+    "head": "0534d5acefa35bb1f00e6c58908935bd78948aa9c757b24e43f44a219ef89125",
+    "index": "9f4a76c03c62fb764ca199e8de2abcc975558c4561cd33c4059adb808cfe4d8f",
+    "workspace": "9376e6b2047c49da96db5d8c226b3e45a7a66e13e13dd71f7cc4dfaea3093795"
+  },
+  "mode": "full",
+  "pending": [
+    "debt",
+    "no_new_skips"
+  ],
+  "policy_error": null,
+  "skipped": [
+    "build",
+    "lint",
+    "typecheck",
+    "ui"
+  ],
+  "unproven": [],
+  "verdict": "pass",
+  "waived": []
+}
+exit 0
+observed fixture test marker
+$ git add -A
+
+exit 0
+$ git commit -qm "publish full report"
+
+exit 0
+$ python -m forge gate verify:post --change 2
+pass     verify.definition_of_done
+unproven drift.rules_conformance
+         WARNING .: drift.rules_conformance is not implemented, so this gate proves nothing. Waiting on: unscheduled. It needs the rule tier - `.forge/rules/` and the `forge:<ID>` back-references that bind a rule to a claim
+         fix: check it by hand at this point, and do not read the gate's silence as a pass
+exit 0
+$ python -m forge archive --change 2 --dry-run
+would fold   docs/system/specs/greeting/spec.md  (1 added)
+would move  changes/0002-greeting -> changes/archive/2026-12-20-0002-greeting
+exit 0
+$ git status --porcelain
+
+exit 0
+$ git add -A
+
+exit 0
+$ git commit -qm "change code without reverification"
+
+exit 0
+$ python -m forge gate verify:post --change 2
+BLOCK    verify.definition_of_done
+         ERROR changes/0002-greeting/verification.json: stale verification report; changed inputs: head, index, workspace
+         fix: forge verify --change 2 --sync
+unproven drift.rules_conformance
+         WARNING .: drift.rules_conformance is not implemented, so this gate proves nothing. Waiting on: unscheduled. It needs the rule tier - `.forge/rules/` and the `forge:<ID>` back-references that bind a rule to a claim
+         fix: check it by hand at this point, and do not read the gate's silence as a pass
+
+verify:post is blocked.
+exit 1
+$ python -m forge archive --change 2 --dry-run
+ERROR  verify.definition_of_done  changes/0002-greeting/verification.json
+       stale verification report; changed inputs: head, index, workspace
+       fix: forge verify --change 2 --sync
+
+1 blocker(s); nothing archived. --force records the archive anyway and says so.
+exit 1
+$ git add -A
+
+exit 0
+$ git commit -qm "require proof"
+
+exit 0
+$ python -m forge verify --change 2 --sync --json
+{
+  "advisory_pending": [
+    "debt"
+  ],
+  "base": "3ca6850a49c82ed5cd70f9fa444b437aeed64322",
+  "blocking_pending": [
+    "no_new_skips"
+  ],
+  "change": "0002-greeting",
+  "commit": "11faa44860e7b3b14e641d4d6af0377dbb4846a2",
+  "failing": [],
+  "format_version": 1,
+  "gates": {
+    "build": {
+      "reason": "`commands.build: none` - this project has no build step",
+      "status": "skipped"
+    },
+    "claim_evidence": {
+      "enforced_claims": 0,
+      "failing": [],
+      "status": "pass"
+    },
+    "claim_touch": {
+      "status": "pass",
+      "unaccounted": []
+    },
+    "debt": {
+      "fix": "until the ledger exists, look for stubs and TODOs added by this change",
+      "reason": "DEBT.md is not built yet",
+      "status": "pending"
+    },
+    "derived_fresh": {
+      "commits_behind": 4,
+      "dirty": [],
+      "status": "pass"
+    },
+    "drift": {
+      "claims": [],
+      "open": [],
+      "reason": "every claim this change touches is either fresh or has a recorded verdict",
+      "status": "pass"
+    },
+    "functional_evidence": {
+      "mode": "captured",
+      "status": "pass"
+    },
+    "input_freshness": {
+      "status": "pass"
+    },
+    "lint": {
+      "reason": "`commands.lint: none` - this project has no lint step",
+      "status": "skipped"
+    },
+    "no_new_skips": {
+      "fix": "until the runner records per-test results, check the suite output for newly skipped tests",
+      "reason": "no baseline test run to compare against",
+      "status": "pending"
+    },
+    "requirement_cover": {
+      "discharged": 1,
+      "requirements": 1,
+      "status": "pass",
+      "undischarged": []
+    },
+    "tests": {
+      "cmd": "{python} -m unittest discover -s tests -v",
+      "duration_ms": 167,
+      "exit": 0,
+      "status": "pass"
+    },
+    "typecheck": {
+      "reason": "`commands.typecheck: none` - this project has no typecheck step",
+      "status": "skipped"
+    },
+    "ui": {
+      "reason": "`commands.ui: none` - this project has no ui step",
+      "status": "skipped"
+    }
+  },
+  "inputs": {
+    "head": "397d7168aca3fdb56c7aa5f64c244785c4ac4820754b6b75c6dd1eb18980d76d",
+    "index": "c2943587410130ea2e030428fe16016e2e8ec56f03f623374dbfbd366de1ab4b",
+    "workspace": "e0e428c63ba364a5a76a4bd6c2ed148570dca98f0e43476c670081b09b4df713"
+  },
+  "mode": "full",
+  "pending": [
+    "debt",
+    "no_new_skips"
+  ],
+  "policy_error": null,
+  "skipped": [
+    "build",
+    "lint",
+    "typecheck",
+    "ui"
+  ],
+  "unproven": [],
+  "verdict": "unproven",
+  "waived": []
+}
+exit 1
+observed fixture test marker
+$ python -m forge archive --change 2 --dry-run
+ERROR  verify.definition_of_done  changes/0002-greeting/verification.json
+       verification verdict is 'unproven'; required but unchecked: no_new_skips (not blocking: debt - the kernel owes those)
+       fix: fix what failed and re-run `forge verify --change 2`. Tests passing is one of eight conditions, not the condition
+
+1 blocker(s); nothing archived. --force records the archive anyway and says so.
+exit 1
+PASS: lifecycle

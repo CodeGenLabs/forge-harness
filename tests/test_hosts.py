@@ -81,6 +81,31 @@ def test_a_pointer_manifest_names_every_skill(project):
         assert f"`{skill.name}`" in text
 
 
+# @covers REQ-host-skill-command
+@pytest.mark.parametrize("host", ["agents-md", "codex"])
+def test_packaged_pointer_command_runs(tmp_path, host, capsys):
+    hosts.export(tmp_path, host)
+    text = (tmp_path / "AGENTS.md").read_text(encoding="utf-8")
+    spans = [span for line in text.splitlines() for span in line.split("`")[1::2]]
+    assert "forge skill show <name>" in spans
+    command = next(span for span in spans if span.startswith("forge skill show "))
+    args = command.split()[1:-1]
+    assert main([*args, "investigate", "--repo", str(tmp_path)]) == 0
+    assert "name: investigate" in capsys.readouterr().out
+    assert main([*args, "nonesuch", "--repo", str(tmp_path)]) != 0
+    assert "no skill named 'nonesuch'" in capsys.readouterr().err
+
+
+# @covers REQ-host-skill-command
+def test_pointer_preserves_local_skill_path(tmp_path):
+    shutil.copytree(skills.PACKAGED_SKILLS / "investigate",
+                    tmp_path / skills.SKILLS_DIR / "investigate")
+    hosts.export(tmp_path, "agents-md")
+    text = (tmp_path / "AGENTS.md").read_text(encoding="utf-8")
+    assert "`.forge/skills`" in text
+    assert "forge skill show <name>" not in text
+
+
 def test_it_merges_into_a_file_the_project_already_owns(project):
     """A manifest that overwrites somebody's AGENTS.md is a manifest they
     delete. The monorepo this was exercised on carries its own, in Vietnamese."""

@@ -168,22 +168,32 @@ def _filter_pytest_args(args: list[str]) -> list[str]:
     import importlib.util
 
     has_xdist = importlib.util.find_spec("xdist") is not None
+    def worker_count(value: str) -> bool:
+        return value in ("auto", "logical") or value.isdigit()
+
     out: list[str] = []
-    skip_next = False
-    for idx, arg in enumerate(args):
-        if skip_next:
-            skip_next = False
-            continue
+    idx = 0
+    while idx < len(args):
+        arg = args[idx]
         if arg == "--all":
+            idx += 1
             continue
         if not has_xdist:
             if arg in ("-n", "--numprocesses"):
-                if idx + 1 < len(args):
-                    skip_next = True
+                # Consume a worker count only when the next token is a value;
+                # a following option or target belongs to pytest as-is.
+                if idx + 1 < len(args) and worker_count(args[idx + 1]):
+                    idx += 2
+                else:
+                    idx += 1
                 continue
-            if arg.startswith("-n=") or arg.startswith("--numprocesses="):
+            if arg.startswith(("-n=", "--numprocesses=")) or (
+                arg.startswith("-n") and worker_count(arg[2:])
+            ):
+                idx += 1
                 continue
         out.append(arg)
+        idx += 1
     return out
 
 

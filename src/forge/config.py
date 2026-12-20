@@ -14,6 +14,9 @@ ARCHITECTURE.md arrives with the milestone that needs it.
 from __future__ import annotations
 
 import fnmatch
+import os
+import shlex
+import sys
 from dataclasses import dataclass, field
 from pathlib import Path
 
@@ -22,6 +25,21 @@ import yaml
 __all__ = ["Config", "load_config", "CONFIG_PATH", "detect_kernel_skew"]
 
 CONFIG_PATH = ".forge/config.yaml"
+PENDING_CHECKS = ("debt", "no_new_skips")
+
+
+def python_argv(repo: Path, line: str) -> list[str] | None:
+    """Resolve an opt-in Python command. Ordinary strings keep shell semantics."""
+    tokens = line.split(maxsplit=1)
+    if not tokens or tokens[0] != "{python}":
+        return None
+    local = repo / ".venv" / ("Scripts/python.exe" if os.name == "nt" else "bin/python")
+    # Preserve the venv symlink itself. Resolving it would lose the environment.
+    executable = str(local.absolute()) if local.is_file() else sys.executable
+    if not executable or not Path(executable).is_file() or not os.access(executable, os.X_OK):
+        raise ValueError("no runnable Python interpreter for {python}")
+    args = shlex.split(tokens[1], posix=True) if len(tokens) == 2 else []
+    return [executable, *args]
 
 
 @dataclass
@@ -65,6 +83,10 @@ class Config:
     #: Populated when the file exists but could not be read.
     error: str | None = None
 
+    # Advisory unless the project explicitly requires these pending checks.
+    required_pending: list[str] = field(default_factory=list)
+    pending_policy_error: str | None = None
+
     def excludes(self, path: str) -> bool:
         return _matches(path, self.exclude)
 
@@ -101,8 +123,20 @@ def load_config(repo: Path) -> Config:
         if parsed:
             rules[str(key)] = parsed
 
+    policy = raw.get("verification", {})
+    required = policy.get("required_pending", []) if isinstance(policy, dict) else None
+    policy_error = None
+    if not isinstance(required, list) or any(
+        not isinstance(key, str) or key.strip() not in PENDING_CHECKS
+        for key in required
+    ):
+        policy_error = "verification.required_pending must be a list of debt and/or no_new_skips"
+        required = []
+
     defaults = Config()
     return Config(
+        required_pending=sorted({key.strip() for key in required}),
+        pending_policy_error=policy_error,
         kernel_version=kernel_version,
         exclude=_string_list(derive_section.get("exclude")),
         exclude_id_scan=_string_list(derive_section.get("exclude_id_scan")),

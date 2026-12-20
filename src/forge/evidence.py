@@ -15,6 +15,8 @@ from typing import TYPE_CHECKING
 
 import yaml
 
+from .config import python_argv
+
 if TYPE_CHECKING:
     from .store import Claim
 
@@ -198,11 +200,18 @@ def run_evidence_test(
             reason="no test command configured in .forge/config.yaml",
         )
 
-    cmd = build_test_command(cmd_base, target, repo)
+    try:
+        args = python_argv(repo, cmd_base)
+    except ValueError as exc:
+        return EvidenceResult(target=target, status="unavailable", cmd=cmd_base,
+                              reason=f"invalid Python command: {exc}")
+    # Never re-parse a target as shell syntax in portable mode.
+    cmd = build_test_command(cmd_base, target, repo) if args is None else f"{cmd_base} {target}"
+    command = cmd if args is None else [*args, target]
     start = time.perf_counter()
     try:
         completed = subprocess.run(
-            cmd, cwd=repo, shell=True, capture_output=True, timeout=timeout,
+            command, cwd=repo, shell=args is None, capture_output=True, timeout=timeout,
         )
     except subprocess.TimeoutExpired:
         duration = time.perf_counter() - start

@@ -18,16 +18,17 @@ pass":
 7. `derived/` regenerates to a no-op
 8. no test skipped that was passing before this change
 
-Conditions 5, 6 and 8 need ledgers and a baseline test run that no milestone
-has built. They are reported as `unavailable`, never as `pass`: a condition
-that reports success because nothing checked it is the thing this file exists
-to prevent.
+Drift is checked against the ledger. Debt and new skips remain pending
+until their measurements exist. Projects can require either as a blocker.
 """
 
 from __future__ import annotations
 
 import concurrent.futures
+import hashlib
 import json
+import os
+import stat
 import re
 import shutil as _shutil
 import subprocess
@@ -37,7 +38,7 @@ from pathlib import Path
 
 from . import derive, gitio, impact, spec, validate
 from .change import Change
-from .config import load_config
+from .config import PENDING_CHECKS, Config, load_config, python_argv
 
 __all__ = ["VERIFICATION_FILE", "verify", "read_verification", "CONDITIONS",
            "resolve_command", "DEFAULT_TIMEOUT"]
@@ -49,6 +50,7 @@ __all__ = ["VERIFICATION_FILE", "verify", "read_verification", "CONDITIONS",
 DEFAULT_TIMEOUT = 900
 
 VERIFICATION_FILE = "verification.json"
+REPORT_VERSION = 1
 
 #: Which conditions may be waived, from WORKFLOW.md section 3.9. Conditions
 #: 1-4 and 7 are not waivable: they are the ones that say whether the change
@@ -60,7 +62,7 @@ CONDITIONS = (
     "build", "typecheck", "lint", "tests", "ui",
     "requirement_cover", "claim_evidence", "claim_touch",
     "functional_evidence",
-    "drift", "debt", "derived_fresh", "no_new_skips",
+    "drift", "debt", "derived_fresh", "no_new_skips", "input_freshness",
 )
 
 
@@ -117,6 +119,21 @@ def commands(repo: Path) -> dict[str, str]:
 
 
 def resolve_command(repo: Path, line: str) -> str | None:
+    """Use the same preflight for doctor and execution."""
+    return _prepare_command(repo, line)[1]
+
+
+def _prepare_command(repo: Path, line: str) -> tuple[str | list[str], str | None]:
+    try:
+        args = python_argv(repo, line)
+    except ValueError as exc:
+        return line, f"invalid Python command: {exc}"
+    if args is not None:
+        return args, None
+    return line, _shell_problem(repo, line)
+
+
+def _shell_problem(repo: Path, line: str) -> str | None:
     """Why *line* cannot be run, or None if it can.
 
     `forge bootstrap seal` detects `pytest` from a manifest, and a bare console
@@ -150,7 +167,7 @@ def resolve_command(repo: Path, line: str) -> str | None:
 
 
 def _run(repo: Path, name: str, line: str, timeout: int) -> dict:
-    unresolvable = resolve_command(repo, line)
+    command, unresolvable = _prepare_command(repo, line)
     if unresolvable:
         # `unavailable`, not `fail`. The project declared a command this
         # machine cannot run; that is a fact about the setup, and calling it a
@@ -163,7 +180,7 @@ def _run(repo: Path, name: str, line: str, timeout: int) -> dict:
     t0 = time.perf_counter()
     try:
         completed = subprocess.run(
-            line, cwd=repo, shell=True, capture_output=True, timeout=timeout,
+            command, cwd=repo, shell=isinstance(command, str), capture_output=True, timeout=timeout,
         )
     except subprocess.TimeoutExpired:
         # Also `unavailable`: a command that ran out of time did not fail, and
@@ -258,13 +275,144 @@ def _deltas(repo: Path, item: Change) -> list[spec.Delta]:
     ]
 
 
+def _input_snapshot(repo: Path, item: Change) -> dict[str, str]:
+    """Hash Git identities separately from actual bytes used by commands.
+
+    Publishing a report never counts as an edit. Derived files count by
+    working content only, since --amend stages them after verification.
+    """
+    report = f"{item.relative}/{VERIFICATION_FILE}"
+    # Forge reads these even when a project keeps its local policy out of Git.
+    paths = {".forge/config.yaml", f".forge/schema/{item.workflow}.yaml"}
+    snapshot = {}
+    for layer, args in (
+        ("head", ("ls-tree", "-rz", "HEAD")),
+        ("index", ("ls-files", "--stage", "-z")),
+    ):
+        digest = hashlib.sha256()
+        for entry in gitio.git(repo, *args).split("\0"):
+            if not entry:
+                continue
+            _, name = entry.split("\t", 1)
+            if name == report:
+                continue
+            paths.add(name)
+            if not name.startswith(derive.DERIVED_DIR + "/"):
+                digest.update(entry.encode("utf-8") + b"\0")
+        snapshot[layer] = digest.hexdigest()
+
+    others = gitio.git(repo, "ls-files", "--others", "--exclude-standard", "-z")
+    paths.update(name for name in others.split("\0") if name and name != report)
+    ignored = gitio.git(repo, "ls-files", "--others", "--ignored", "--exclude-standard",
+                        "-z", "--", item.relative, "docs/system", ".forge/schema")
+    paths.update(name for name in ignored.split("\0") if name and name != report)
+    digest = hashlib.sha256()
+    for name in sorted(paths):
+        path = repo / name
+        digest.update(name.encode("utf-8") + b"\0")
+        try:
+            mode = path.lstat().st_mode
+        except (FileNotFoundError, NotADirectoryError):
+            digest.update(b"missing\0")
+            continue
+        digest.update(str(mode).encode() + b"\0")
+        if stat.S_ISLNK(mode):
+            digest.update(os.fsencode(path.readlink()) + b"\0")
+        elif stat.S_ISREG(mode):
+            content = hashlib.sha256()
+            with path.open("rb") as stream:
+                for block in iter(lambda: stream.read(1024 * 1024), b""):
+                    content.update(block)
+            digest.update(content.digest())
+        elif stat.S_ISDIR(mode):
+            # A gitlink is represented by its commit in the index. Also
+            # distinguish a submodule checked out at another commit.
+            if (path / ".git").exists():
+                digest.update(gitio.rev_parse(path, "HEAD").encode() + b"\0")
+        else:
+            raise OSError(f"unsupported verification input: {name}")
+    snapshot["workspace"] = digest.hexdigest()
+    return snapshot
+
+
+def _sample(repo: Path, item: Change) -> tuple[dict[str, str], str]:
+    try:
+        return _input_snapshot(repo, item), ""
+    except (OSError, gitio.GitError) as exc:
+        return {}, f"could not inspect verification inputs: {exc}"
+
+
+def pending_policy(cfg: Config, gates: dict, waived: tuple[str, ...] = ()) -> dict:
+    """Compute policy from observed statuses, never from a stored verdict."""
+    pending = {k for k, g in gates.items() if g.get("status") == "pending"}
+    required = set(cfg.required_pending)
+    conflict = required.intersection(waived)
+    error = cfg.pending_policy_error or cfg.error
+    if conflict:
+        error = "cannot waive required checks: " + ", ".join(sorted(conflict))
+    return {
+        "blocking_pending": sorted(pending & required),
+        "advisory_pending": sorted(pending - required),
+        "policy_error": error,
+    }
+
+
+def report_problem(repo: Path, item: Change, report: dict) -> str:
+    """Return the reason this full pass cannot be reused, or an empty string."""
+    if report.get("mode") == "fast":
+        return "verification report was produced with --fast; run full verification"
+    commit = report.get("commit")
+    if (type(report.get("format_version")) is not int or report["format_version"] != REPORT_VERSION
+            or report.get("mode") != "full" or report.get("change") != item.name
+            or not isinstance(commit, str) or not re.fullmatch(r"[0-9a-f]{40}([0-9a-f]{24})?", commit)
+            or "base" not in report or not isinstance(report.get("inputs"), dict)):
+        return "incomplete, incompatible or wrong-change verification report"
+    gates = report.get("gates")
+    if not isinstance(gates, dict) or set(gates) != set(CONDITIONS):
+        return "incomplete verification conditions"
+    summaries = {"waived": [], "pending": [], "skipped": [], "failing": [], "unproven": []}
+    for key, gate in gates.items():
+        status = gate.get("status") if isinstance(gate, dict) else None
+        if status == "pass":
+            if key in PENDING_CHECKS:
+                return f"unsupported pass for unmeasured condition: {key}"
+            continue
+        if ((status == "waived" and key in WAIVABLE)
+                or (status == "pending" and key in PENDING_CHECKS)
+                or (status == "skipped" and key in ("build", "typecheck", "lint", "tests", "ui"))):
+            summaries[status].append(key)
+        else:
+            return f"inconsistent verification condition: {key}"
+    if any(report.get(key) != sorted(names) for key, names in summaries.items()):
+        return "incomplete or inconsistent verification summaries"
+    current, error = _sample(repo, item)
+    if error:
+        return error
+    if report["inputs"] != current:
+        changed = [k for k in current if report["inputs"].get(k) != current[k]]
+        return "stale verification report; changed inputs: " + ", ".join(changed)
+    cfg = load_config(repo)
+    policy = pending_policy(cfg, gates, tuple(summaries["waived"]))
+    if policy["policy_error"]:
+        return policy["policy_error"]
+    if policy["blocking_pending"]:
+        return "required but unchecked: " + ", ".join(policy["blocking_pending"])
+    # F03 passes without these additive fields remain valid under the default.
+    if cfg.required_pending or policy.keys() & report.keys():
+        if any(key not in report or report[key] != value for key, value in policy.items()):
+            return "inconsistent pending verification policy"
+    return ""
+
+
 def verify(repo: Path, item: Change, *, waived: tuple[str, ...] = (),
            timeout: int | None = None, run_commands: bool = True,
            fast: bool = False) -> dict:
     """Produce the verification report. Writes nothing; the caller decides."""
     from .validate import Issue
 
+    inputs, sample_error = ({}, "") if fast else _sample(repo, item)
     gates: dict[str, dict] = {}
+    cfg = load_config(repo)
     commands = _commands(repo)
     if timeout is None:
         # `commands.timeout` sits beside the commands it bounds, because
@@ -451,25 +599,43 @@ def verify(repo: Path, item: Change, *, waived: tuple[str, ...] = (),
             "commits_behind": behind,
         }
 
+    if fast:
+        gates["input_freshness"] = {"status": "skipped", "reason": "full verification only"}
+    else:
+        after, error = _sample(repo, item)
+        if sample_error or error:
+            gates["input_freshness"] = _unavailable(sample_error or error, "retry full verification")
+        elif inputs != after:
+            gates["input_freshness"] = {
+                "status": "fail", "reason": "inputs changed during verification; rerun full verification",
+            }
+        else:
+            gates["input_freshness"] = {"status": "pass"}
+
     for name in waived:
-        if name in gates and name in WAIVABLE:
+        if name in gates and name in WAIVABLE and name not in cfg.required_pending:
             gates[name] = {**gates[name], "status": "waived"}
 
+    policy = pending_policy(cfg, gates, waived)
     hard_fail = [n for n, g in gates.items() if g["status"] == "fail"]
     unproven = [n for n, g in gates.items() if g["status"] == "unavailable"]
     pending = [n for n, g in gates.items() if g["status"] == "pending"]
     # Listed, not hidden. A step somebody declared absent is a claim about the
     # project, and a reader of the report is entitled to disagree with it.
     skipped = [n for n, g in gates.items() if g["status"] == "skipped"]
-    verdict = "fail" if hard_fail else "unproven" if unproven else "pass"
+    incomplete = unproven or policy["blocking_pending"] or policy["policy_error"]
+    verdict = "fail" if hard_fail else "unproven" if incomplete else "pass"
 
     return {
+        "format_version": REPORT_VERSION,
+        "inputs": inputs,
         "change": item.name,
         "mode": "fast" if fast else "full",
         "commit": gitio.rev_parse(repo, "HEAD"),
         "base": computed.base,
         "gates": {k: gates[k] for k in CONDITIONS if k in gates},
-        "waived": sorted(waived),
+        **policy,
+        "waived": sorted(n for n, gate in gates.items() if gate["status"] == "waived"),
         "failing": sorted(hard_fail),
         "unproven": sorted(unproven),
         "pending": sorted(pending),
@@ -491,6 +657,7 @@ def read_verification(repo: Path, item: Change) -> dict | None:
     if not target.is_file():
         return None
     try:
-        return json.loads(target.read_text(encoding="utf-8"))
-    except (OSError, json.JSONDecodeError):
+        data = json.loads(target.read_text(encoding="utf-8"))
+        return data if isinstance(data, dict) else None
+    except (OSError, UnicodeError, json.JSONDecodeError):
         return None

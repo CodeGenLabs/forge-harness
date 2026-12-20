@@ -789,3 +789,232 @@ def test_functional_evidence_condition_gates_full_verify_and_skips_in_fast(proje
 
 
 
+
+
+def _freshness_gate(project):
+    return next(r for r in run(project, "verify:post")
+                if r.gate.check == "verify.definition_of_done")
+
+
+def _preview(project):
+    return main(["archive", "--change", "1", "--dry-run", "--repo", str(project.root)])
+
+
+# @covers REQ-verify-input-freshness
+def test_freshness_committed_source(project, capsys):
+    _complete(project)
+    project.commit("record report")
+    assert _preview(project) == 0
+    project.write("src/pay.py", PAY + "\ndef added(): return 3\n")
+    project.commit("source changed after verification")
+    capsys.readouterr()
+    result = _freshness_gate(project)
+    assert result.blocks and "stale" in result.errors[0].message
+    assert _preview(project) == 1
+    output = capsys.readouterr().out
+    assert "stale" in output and "forge verify --change 1" in output
+    assert item(project).root.is_dir()
+    assert not (project.root / spec.SPECS_DIR / "payments/spec.md").exists()
+
+
+# @covers REQ-verify-input-freshness
+def test_freshness_workspace(project):
+    _complete(project)
+    assert not _freshness_gate(project).blocks
+    for path in ("tests/test_pay.py", ".forge/config.yaml", ".forge/schema/feature.yaml",
+                 "src/pay.py", "new.py", "docs/system/derived/tests.json",
+                 "changes/0001-refund-support/spec/payments/spec.md",
+                 "changes/0001-refund-support/evidence/result.txt"):
+        target = project.root / path
+        old = target.read_bytes() if target.exists() else None
+        project.write(path, (old or b"") + b"\n# changed\n")
+        assert _freshness_gate(project).blocks, path
+        if old is None:
+            target.unlink()
+        else:
+            target.write_bytes(old)
+    assert not _freshness_gate(project).blocks
+    project.write("src/pay.py", PAY + "\n# staged")
+    project._git("add", "src/pay.py")
+    project.write("src/pay.py", PAY)
+    assert _freshness_gate(project).blocks
+
+
+# @covers REQ-verify-input-freshness
+def test_freshness_publication(project):
+    _complete(project)
+    assert _preview(project) == 0
+    project.commit("report only")
+    assert _preview(project) == 0
+    project.write("src/another.py", "value = 1\n")
+    project.commit("a new input")
+    assert main(["verify", "--change", "1", "--amend", "--repo", str(project.root)]) == 0
+    assert not _freshness_gate(project).blocks
+    assert _preview(project) == 0
+
+
+# @covers REQ-verify-input-freshness
+def test_freshness_invalid_reports(project):
+    _complete(project)
+    path = item(project).root / verify.VERIFICATION_FILE
+    good = json.loads(path.read_text(encoding="utf-8"))
+    for key in ("waived", "pending", "base", "skipped", "failing", "unproven"):
+        path.write_text(json.dumps({k: v for k, v in good.items() if k != key}), encoding="utf-8")
+        assert _freshness_gate(project).blocks, key
+    for raw in [b"{", b"[]", bytes([255]), b'{"verdict":"pass"}', *[
+            json.dumps({**good, key: val}).encode() for key, val in (
+                ("change", "other"), ("mode", "fast"), ("mode", None),
+                ("format_version", 99), ("inputs", {}), ("gates", {}), ("commit", None))]]:
+        path.write_bytes(raw)
+        assert _freshness_gate(project).blocks, raw[:80]
+        assert _preview(project) == 1
+
+
+# @covers REQ-verify-input-freshness
+def test_freshness_during_verification(project):
+    cfg = project.root / ".forge/config.yaml"
+    cfg.write_text(cfg.read_text(encoding="utf-8").replace(
+        'test: python -c "pass"', '''test: python -c "from pathlib import Path; Path('new.py').touch()"'''),
+        encoding="utf-8")
+    report = verify.verify(project.root, item(project))
+    assert (project.root / "new.py").exists()
+    assert report["verdict"] != "pass"
+    assert "input_freshness" in report["failing"]
+
+
+# @covers REQ-verify-input-freshness
+def test_freshness_force_records_stale(project):
+    _complete(project)
+    project.write("new.py", "pass")
+    assert main(["archive", "--change", "1", "--force", "--date", "2026-09-11",
+                 "--repo", str(project.root)]) == 0
+    archived = project.root / change.ARCHIVE_DIR / "2026-09-11-0001-refund-support"
+    assert "verify.definition_of_done" in (archived / change.META_FILE).read_text(encoding="utf-8")
+
+
+# @covers REQ-verify-input-freshness
+def test_freshness_ignored_local_config(project):
+    cfg = ".forge/config.yaml"
+    project._git("rm", "--cached", cfg)
+    project.write(".gitignore", cfg + "\n")
+    project.commit("keep local command config out of Git")
+    _complete(project)
+    assert not _freshness_gate(project).blocks
+    append(project, cfg, "\n# edited local commands\n")
+    assert _freshness_gate(project).blocks
+
+
+def _set_pending_policy(project, value):
+    append(project, ".forge/config.yaml", f"\nverification:\n  required_pending: {value}\n")
+    project.commit("set pending policy")
+    sync(project)
+
+
+def _policy_cli(project, capsys, *flags, expected=0):
+    capsys.readouterr()
+    assert main(["verify", "--change", "1", "--repo", str(project.root),
+                 "--json", *flags]) == expected
+    report = json.loads(capsys.readouterr().out)
+    assert report == verify.read_verification(project.root, item(project))
+    return report
+
+
+# @covers REQ-verify-pending-policy
+def test_pending_policy_advisory_and_legacy(project, capsys):
+    _complete(project)
+    assert "still unchecked by this kernel" in capsys.readouterr().out
+    report = verify.read_verification(project.root, item(project))
+    assert report["advisory_pending"] == ["debt", "no_new_skips"]
+    assert report["blocking_pending"] == []
+    assert _preview(project) == 0
+    for key in ("blocking_pending", "advisory_pending", "policy_error"):
+        report.pop(key, None)
+    verify.write_verification(project.root, item(project), report)
+    assert not _freshness_gate(project).blocks
+    assert _preview(project) == 0
+
+
+# @covers REQ-verify-pending-policy
+def test_pending_policy_required(project, capsys):
+    _set_pending_policy(project, "[no_new_skips]")
+    _complete(project)
+    out = capsys.readouterr().out
+    assert "required but unchecked: no_new_skips" in out
+    report = _policy_cli(project, capsys, expected=1)
+    assert report["verdict"] == "unproven"
+    assert report["blocking_pending"] == ["no_new_skips"]
+    assert report["advisory_pending"] == ["debt"]
+    assert report["gates"]["no_new_skips"]["status"] == "pending"
+    assert _freshness_gate(project).blocks
+    assert _preview(project) == 1
+    assert "required but unchecked: no_new_skips" in capsys.readouterr().out
+    report.update(verdict="pass", blocking_pending=[], advisory_pending=report["pending"])
+    verify.write_verification(project.root, item(project), report)
+    assert _freshness_gate(project).blocks
+    assert _preview(project) == 1
+
+
+# @covers REQ-verify-pending-policy
+def test_pending_policy_conflicting_waiver(project, capsys):
+    _set_pending_policy(project, "[debt]")
+    report = _policy_cli(project, capsys, "--waive", "debt", expected=1)
+    assert report["gates"]["debt"]["status"] == "pending"
+    assert report["waived"] == []
+    assert "debt" in report["policy_error"]
+    assert report["blocking_pending"] == ["debt"]
+
+
+# @covers REQ-verify-pending-policy
+def test_pending_policy_optional_waiver(project, capsys):
+    report = _policy_cli(project, capsys, "--waive", "debt")
+    assert report["advisory_pending"] == ["no_new_skips"]
+    assert report["waived"] == ["debt"]
+    assert "ui" in report["skipped"]
+    assert not _freshness_gate(project).blocks
+    report["advisory_pending"] = []
+    verify.write_verification(project.root, item(project), report)
+    assert _freshness_gate(project).blocks
+
+
+# @covers REQ-verify-pending-policy
+def test_pending_policy_invalid(project, capsys):
+    _set_pending_policy(project, "[typo]")
+    report = _policy_cli(project, capsys, expected=1)
+    assert report["verdict"] == "unproven"
+    assert "verification.required_pending" in report["policy_error"]
+    assert _freshness_gate(project).blocks
+
+
+# @covers REQ-verify-pending-policy
+def test_pending_policy_fail_precedence(project, capsys):
+    _set_pending_policy(project, "[debt]")
+    cfg = project.root / ".forge/config.yaml"
+    cfg.write_text(cfg.read_text(encoding="utf-8").replace(
+        'test: python -c "pass"', 'test: python -c "raise SystemExit(1)"'), encoding="utf-8")
+    report = _policy_cli(project, capsys, expected=1)
+    assert report["verdict"] == "fail" and "tests" in report["failing"]
+    assert report["blocking_pending"] == ["debt"]
+
+
+# @covers REQ-verify-pending-policy
+def test_pending_policy_fast_and_stale(project, capsys):
+    _complete(project)
+    append(project, ".forge/config.yaml", "\nverification:\n  required_pending: [debt]\n")
+    assert _preview(project) == 1
+    assert "stale" in capsys.readouterr().out
+    report = _policy_cli(project, capsys, "--fast", expected=1)
+    assert report["blocking_pending"] == ["debt"]
+    assert _preview(project) == 1
+    assert "--fast" in capsys.readouterr().out
+
+
+# @covers REQ-verify-pending-policy
+def test_pending_policy_rejects_claim_of_unmeasured_pass(project):
+    _set_pending_policy(project, "[debt]")
+    _complete(project)
+    report = verify.read_verification(project.root, item(project))
+    report["gates"]["debt"] = {"status": "pass"}
+    report.update(verdict="pass", pending=["no_new_skips"], blocking_pending=[])
+    verify.write_verification(project.root, item(project), report)
+    assert _freshness_gate(project).blocks
+    assert _preview(project) == 1

@@ -24,7 +24,7 @@ Comprehensive documentation for all subcommands available in the `forge` command
 | `forge spec` | Fold delta specifications into system store | `fold`, `--change <id>`, `--dry-run` |
 | `forge gate` | Evaluate lifecycle checkpoint gates | `<point>`, `--change <id>` |
 | `forge impact` | Compute blast radius and claim-touch set | `--change <id>`, `--base <rev>` |
-| `forge guard` | Pre-execution command safety and task file-scope guard | `--cmd <cmd>`, `--paths <path>...`, `--change <id>` |
+| `forge guard` | Pre-execution command safety and task file-scope guard | `--cmd <cmd>`, `--paths <path>...`, `--change <id>`, `--task <n>` |
 | `forge verify` | Execute tests, UI probe, and claim-touch accounting | `--change <id>`, `--fast`, `--sync`, `--amend`, `--no-run`, `--timeout`, `--waive <cond>` |
 | `forge evidence` | Plan, initialize, check, and publish functional walkthrough proof | `plan`, `init [--mode <critical\|full\|skip>] [--cases <ids>] [--max <n>]`, `check`, `publish` |
 | `forge archive` | Fold spec deltas, restamp claims, and archive change | `--change <id>`, `--amend`, `--dry-run`, `--force`, `--date` |
@@ -87,8 +87,11 @@ forge sync derived [--repo <path>] [--amend]
 Checks shell commands for destructive actions or protected branch commits, and checks target file paths against active task `[scope: ...]` declarations in `tasks.md`:
 ```bash
 forge guard --cmd "pytest -q"
-forge guard --change 1 --paths src/app.py tests/test_app.py
+forge guard --change 1 --task 1 --paths src/app.py tests/test_app.py
 ```
+`--task <n>` selects and saves one checkbox task by its one-based position in `tasks.md` (completed tasks count), for that change in the current worktree. When no task is selected and exactly one task is unfinished, the guard uses it automatically. If the saved selection becomes stale, select a task again.
+
+Use exact file names, `src/*.py` for a single directory, or `src/**` (also `src/`) for descendants. Files within the selected change directory are exempt after path resolution. This check runs only when invoked.
 
 ### `forge claim`
 Scaffolds, inspects, and stamps claims in the system store:

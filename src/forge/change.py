@@ -8,7 +8,7 @@ from those three facts.
 That is OpenSpec's mechanism and it is worth the sentence of justification:
 with no state format there is no migration path for it, no way for state and
 filesystem to disagree, `git checkout` of an old commit gives you that commit's
-harness state exactly, and two sessions never fight over a lockfile.
+harness state exactly. Only creation needs a short-lived allocation lock.
 
 `.forge.yaml` inside the change is the one exception, and it holds only what
 the filesystem genuinely cannot answer: which track this change is on, what it
@@ -19,9 +19,11 @@ and why.
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from contextlib import contextmanager
+from dataclasses import dataclass, field, replace
 from datetime import date
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import yaml
 
@@ -370,13 +372,21 @@ def next_number(repo: Path) -> int:
     return max(used, default=0) + 1
 
 
-def new_change(repo: Path, title: str, *, track: str = "C",
-               workflow: str = "feature", today: date | None = None) -> Change:
+def prepare_change(repo: Path, title: str, *, track: str = "C",
+                   workflow: str = "feature", today: date | None = None,
+                   reserved: set[str] | None = None) -> Change:
     track = track.strip().upper()
     if track not in TRACKS:
         raise ChangeError(f"{track!r} is not a track; tracks are {', '.join(TRACKS)}")
     slug = slugify(title)
     number = next_number(repo)
+    if reserved:
+        if f"change/{number:04d}-{slug}" in reserved:
+            raise ChangeError(f"branch change/{number:04d}-{slug} already exists")
+        used = {int(m[1]) for ref in reserved
+                if (m := re.fullmatch(r"change/([0-9]{4,})-.+", ref))}
+        while number in used:
+            number += 1
     root = repo / CHANGES_DIR / f"{number:04d}-{slug}"
     if root.exists():
         raise ChangeError(f"{root.relative_to(repo).as_posix()} already exists")
@@ -386,5 +396,40 @@ def new_change(repo: Path, title: str, *, track: str = "C",
         "created": (today or date.today()).isoformat(),
         "title": title.strip(),
     })
-    change.write_meta()
     return change
+
+
+def publish_change(item: Change) -> None:
+    """Expose the new directory only after the entire metadata write succeeds."""
+    parent = item.root.parent
+    parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=parent, prefix=".forge-new-") as staging:
+        staged = replace(item, root=Path(staging))
+        staged.write_meta()
+        if item.root.exists():
+            raise ChangeError(f"{item.relative} already exists")
+        staged.root.rename(item.root)
+
+
+def new_change(repo: Path, title: str, *, track: str = "C",
+               workflow: str = "feature", today: date | None = None) -> Change:
+    item = prepare_change(repo, title, track=track, workflow=workflow, today=today)
+    publish_change(item)
+    return item
+
+
+@contextmanager
+def creation_lock(common_dir: Path):
+    """Serialize CLI allocation across all worktrees of this local clone."""
+    lock = common_dir / "forge-change-new.lock"
+    try:
+        lock.touch(exist_ok=False)
+    except FileExistsError:
+        raise ChangeError(
+            f"change creation busy; retry later. If interrupted, confirm no creator "
+            f"is running before removing {lock}"
+        ) from None
+    try:
+        yield
+    finally:
+        lock.unlink()

@@ -910,6 +910,19 @@ def _cmd_change_new(args: argparse.Namespace) -> int:
         print(f"forge: {repo} is not a git repository", file=sys.stderr)
         return _EXIT_USAGE
 
+    loaded = _load_schema(repo, args.workflow)
+    if loaded is None:
+        return _EXIT_USAGE
+    try:
+        common = gitio.git(repo, "rev-parse", "--git-common-dir").strip()
+        with change.creation_lock(repo / common):
+            return _open_change(repo, args, loaded)
+    except (change.ChangeError, gitio.GitError, OSError) as exc:
+        print(f"forge: {exc}", file=sys.stderr)
+        return _EXIT_USAGE
+
+
+def _open_change(repo: Path, args: argparse.Namespace, loaded: schema.Schema) -> int:
     cfg = config.load_config(repo)
     branch = gitio.current_branch(repo)
     is_wt = gitio.is_worktree(repo)
@@ -928,26 +941,36 @@ def _cmd_change_new(args: argparse.Namespace) -> int:
             )
             return _EXIT_USAGE
 
-    try:
-        created = change.new_change(repo, args.title, track=args.track,
-                                    workflow=args.workflow)
-    except change.ChangeError as exc:
-        print(f"forge: {exc}", file=sys.stderr)
-        return _EXIT_USAGE
-
+    refs = gitio.git(repo, "for-each-ref", "--format=%(refname:lstrip=2)",
+                     "refs/heads/change/").splitlines()
+    created = change.prepare_change(repo, args.title, track=args.track,
+                                    workflow=args.workflow, reserved=set(refs))
     branch_created = None
-    if getattr(args, "branch", False):
-        branch_name = f"change/{created.name}"
-        try:
-            gitio.git(repo, "checkout", "-b", branch_name)
-            branch_created = branch_name
-        except gitio.GitError as exc:
-            print(f"forge: failed to create git branch {branch_name!r}: {exc}", file=sys.stderr)
-            return _EXIT_USAGE
-
-    loaded = _load_schema(repo, created.workflow)
-    if loaded is None:
-        return _EXIT_USAGE
+    if args.branch:
+        branch_created = f"change/{created.name}"
+        base = gitio.git(repo, "rev-parse", "--verify", "HEAD", check=False).strip()
+        gitio.git(repo, "checkout", "-b", branch_created)
+        if gitio.current_branch(repo) != branch_created:
+            raise change.ChangeError("checkout changed unexpectedly; inspect git status before retrying")
+    try:
+        change.publish_change(created)
+    except (OSError, change.ChangeError) as exc:
+        if branch_created:
+            try:
+                if (not base or gitio.current_branch(repo) != branch_created
+                        or gitio.rev_parse(repo, "HEAD") != base):
+                    raise change.ChangeError("checkout or HEAD changed, or branch is unborn")
+                if branch:
+                    gitio.git(repo, "switch", branch)
+                else:
+                    gitio.git(repo, "switch", "--detach", base)
+                gitio.git(repo, "update-ref", "-d", f"refs/heads/{branch_created}", base)
+            except (gitio.GitError, change.ChangeError) as recovery:
+                raise change.ChangeError(
+                    f"{exc}; could not restore checkout: {recovery}. Inspect git status "
+                    f"and {branch_created} before returning to {branch or base}."
+                ) from exc
+        raise
     print(f"created    {created.relative}/")
     print(f"track      {created.track}")
     if branch_created:
@@ -1368,11 +1391,12 @@ def _cmd_verify(args: argparse.Namespace) -> int:
             # Said plainly, because "one of eight" is the whole point and a
             # reader who only sees a red line will assume the tests failed.
             print("Tests passing is one of eight conditions, not the condition.")
-        if report.get("pending"):
-            # A pass with pending conditions is not a full verification, and
-            # the report must say so where the verdict is read, not only in
-            # the JSON.
-            print(f"still unchecked by this kernel: {', '.join(report['pending'])}")
+        if report["policy_error"]:
+            print(f"verification policy error: {report['policy_error']}")
+        if report["blocking_pending"]:
+            print("required but unchecked: " + ", ".join(report["blocking_pending"]))
+        if report["advisory_pending"]:
+            print("warning: still unchecked by this kernel: " + ", ".join(report["advisory_pending"]))
         print(f"written  {rel_target}")
         if amended:
             scope_note = rel_target if fast else f"derived tier and {rel_target}"
@@ -1401,22 +1425,7 @@ def _cmd_archive(args: argparse.Namespace) -> int:
         for result in gates.run_gate(repo, point, item):
             if result.blocks:
                 blocking.extend(result.errors)
-    report = verify.read_verification(repo, item)
-    if report is None or report.get("verdict") != "pass":
-        blocking.append(Issue(
-            "ERROR", "verify.definition_of_done",
-            f"{item.relative}/{verify.VERIFICATION_FILE}",
-            "no passing verification report"
-            if report is None else f"verification verdict is {report.get('verdict')!r}",
-            f"forge verify --change {item.number}",
-        ))
-    elif report.get("mode") == "fast":
-        blocking.append(Issue(
-            "ERROR", "verify.definition_of_done",
-            f"{item.relative}/{verify.VERIFICATION_FILE}",
-            "verification report was produced with --fast; run full verification before archiving or merging",
-            f"forge verify --change {item.number} --sync",
-        ))
+    blocking.extend(gates.verification_issues(repo, item))
 
     if blocking and not args.force:
         for issue in blocking:
@@ -1634,7 +1643,8 @@ def _cmd_skill_show(args: argparse.Namespace) -> int:
         known = ", ".join(s.name for s in skills.load_skills(repo)) or "none"
         print(f"forge: no skill named {args.name!r}; found: {known}", file=sys.stderr)
         return _EXIT_USAGE
-    print((repo / found[0].path).read_text(encoding="utf-8"), end="")
+    path = skills._skill_dir(repo, found[0]) / "SKILL.md"
+    print(path.read_text(encoding="utf-8"), end="")
     return _EXIT_OK
 
 
@@ -2436,7 +2446,9 @@ def build_parser() -> argparse.ArgumentParser:
                     "protected main branch, or edits files outside the active task scope.",
     )
     grd.add_argument("--cmd", help="shell command string to inspect before execution")
-    grd.add_argument("--paths", nargs="*", default=None,
+    grd.add_argument("--task", type=int, metavar="N",
+                     help="select task N for this worktree (count all checkboxes from 1)")
+    grd.add_argument("--paths", nargs="+", default=None,
                      help="target file paths to check against active task scopes")
     grd.add_argument("--change", help="change number or slug for task scope checking")
     grd.add_argument("--repo", type=Path, default=Path.cwd())
@@ -2580,7 +2592,7 @@ def _cmd_guard(args: argparse.Namespace) -> int:
     if args.cmd:
         issues.extend(guard.check_command(repo, args.cmd, Issue))
 
-    if args.paths is not None:
+    if args.paths is not None or args.task is not None:
         item = None
         if args.change:
             try:
@@ -2592,7 +2604,8 @@ def _cmd_guard(args: argparse.Namespace) -> int:
             open_changes = change.list_changes(repo)
             if len(open_changes) == 1:
                 item = open_changes[0]
-        issues.extend(guard.check_paths(repo, args.paths, item, Issue))
+        issues.extend(guard.check_paths(repo, args.paths or [], item, Issue,
+                                        task=args.task, persist=not issues))
 
     errors = [i for i in issues if i.level == "ERROR"]
     if args.json:

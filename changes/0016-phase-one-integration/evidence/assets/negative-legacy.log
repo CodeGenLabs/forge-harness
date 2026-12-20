@@ -1,0 +1,251 @@
+Windows 3.13.7
+$ git init -q -b main
+
+exit 0
+$ git config user.name "Forge CI"
+
+exit 0
+$ git config user.email fixture@example.invalid
+
+exit 0
+$ git config core.autocrlf false
+
+exit 0
+$ python -m forge init --no-skills
+created    .forge/config.yaml
+created    .forge/schema/bugfix.yaml
+created    .forge/schema/feature.yaml
+created    docs/system/OVERVIEW.md
+created    docs/system/architecture.md
+created    docs/system/components.md
+created    docs/system/decisions/ADR-0001-adopt-forge.md
+created    docs/system/domain.md
+created    docs/system/pitfalls.md
+created    docs/system/product.md
+
+The scaffold holds no claims on purpose. Writing plausible ones for a
+codebase nobody has read is the failure the candidates tier exists to
+prevent, so claims arrive one at a time:
+  forge claim new invariant --append
+  forge sync derived
+  forge check
+exit 0
+$ git add -A
+
+exit 0
+$ git commit -qm "initialize fixture"
+
+exit 0
+$ git branch change/0001-collision
+
+exit 0
+$ python -m forge change new collision --branch
+forge: branch change/0001-collision already exists
+exit 2
+$ git branch --show-current
+main
+exit 0
+$ git status --porcelain
+
+exit 0
+$ python -m forge change new greeting --track B --branch
+created    changes/0002-greeting/
+track      B
+branch     change/0002-greeting
+artifacts  proposal, spec, tasks, verification, evidence
+exit 0
+$ git branch --show-current
+change/0002-greeting
+exit 0
+$ git add -A
+
+exit 0
+$ git commit -qm "implement greeting"
+
+exit 0
+$ python -m forge doctor
+kernel           0.4.0
+python           3.13.7
+grammars         python, typescript, tsx, go, csharp
+git              2.45.1.windows.1
+test             {python} -m unittest discover -s tests -v
+test_fast        {python} -m unittest discover -s tests -v
+exit 0
+$ python -m forge gate spec:post --change 2
+pass     store.spec_grammar
+exit 0
+$ python -m unittest discover -s tests -v
+test_ada (test_greeting.Greeting.test_ada) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+OK
+exit 0
+$ python -m forge sync derived
+updated  docs/system/derived/inventory.json
+updated  docs/system/derived/deps.json
+updated  docs/system/derived/tests.json
+updated  docs/system/derived/backrefs.json
+updated  docs/system/derived/trace.json
+
+Commit these with:
+  git add docs/system/derived && git commit --amend --no-edit
+or as a separate commit:
+  git add docs/system/derived && git commit -m 'chore: sync derived tier'
+exit 0
+$ git add -A
+
+exit 0
+$ git commit -qm "sync fixture"
+
+exit 0
+$ python -m forge verify --change 2 --fast --json
+{
+  "advisory_pending": [
+    "debt",
+    "no_new_skips"
+  ],
+  "base": "9ba448192b03ee11aad54c789643a1b1511e6131",
+  "blocking_pending": [],
+  "change": "0002-greeting",
+  "commit": "f67e77a089087c4cca672612cc851d2577c11bca",
+  "failing": [
+    "tests"
+  ],
+  "format_version": 1,
+  "gates": {
+    "build": {
+      "reason": "`commands.build: none` - this project has no build step",
+      "status": "skipped"
+    },
+    "claim_evidence": {
+      "enforced_claims": 0,
+      "failing": [],
+      "status": "pass"
+    },
+    "claim_touch": {
+      "status": "pass",
+      "unaccounted": []
+    },
+    "debt": {
+      "fix": "until the ledger exists, look for stubs and TODOs added by this change",
+      "reason": "DEBT.md is not built yet",
+      "status": "pending"
+    },
+    "derived_fresh": {
+      "reason": "deferred in --fast mode; run forge sync derived and full forge verify before merging",
+      "status": "skipped"
+    },
+    "drift": {
+      "claims": [],
+      "open": [],
+      "reason": "every claim this change touches is either fresh or has a recorded verdict",
+      "status": "pass"
+    },
+    "functional_evidence": {
+      "reason": "deferred in --fast mode; run capture-evidence before full merge-gate verify",
+      "status": "skipped"
+    },
+    "input_freshness": {
+      "reason": "full verification only",
+      "status": "skipped"
+    },
+    "lint": {
+      "reason": "`commands.lint: none` - this project has no lint step",
+      "status": "skipped"
+    },
+    "no_new_skips": {
+      "fix": "until the runner records per-test results, check the suite output for newly skipped tests",
+      "reason": "no baseline test run to compare against",
+      "status": "pending"
+    },
+    "requirement_cover": {
+      "discharged": 1,
+      "requirements": 1,
+      "status": "pass",
+      "undischarged": []
+    },
+    "tests": {
+      "cmd": ".venv\\Scripts\\python.exe -m unittest discover -s tests -v",
+      "duration_ms": 31,
+      "exit": 1,
+      "failures": [],
+      "status": "fail",
+      "tail": [
+        "The system cannot find the path specified."
+      ]
+    },
+    "typecheck": {
+      "reason": "`commands.typecheck: none` - this project has no typecheck step",
+      "status": "skipped"
+    },
+    "ui": {
+      "reason": "skipped in --fast mode; run full forge verify before merging",
+      "status": "skipped"
+    }
+  },
+  "inputs": {},
+  "mode": "fast",
+  "pending": [
+    "debt",
+    "no_new_skips"
+  ],
+  "policy_error": null,
+  "skipped": [
+    "build",
+    "derived_fresh",
+    "functional_evidence",
+    "input_freshness",
+    "lint",
+    "typecheck",
+    "ui"
+  ],
+  "unproven": [],
+  "verdict": "fail",
+  "waived": []
+}
+exit 1
+FAIL: ('python', '-m', 'forge', 'verify', '--change', '2', '--fast', '--json'): expected exit 0 containing '', got 1: ents": 1,
+      "status": "pass",
+      "undischarged": []
+    },
+    "tests": {
+      "cmd": ".venv\\Scripts\\python.exe -m unittest discover -s tests -v",
+      "duration_ms": 31,
+      "exit": 1,
+      "failures": [],
+      "status": "fail",
+      "tail": [
+        "The system cannot find the path specified."
+      ]
+    },
+    "typecheck": {
+      "reason": "`commands.typecheck: none` - this project has no typecheck step",
+      "status": "skipped"
+    },
+    "ui": {
+      "reason": "skipped in --fast mode; run full forge verify before merging",
+      "status": "skipped"
+    }
+  },
+  "inputs": {},
+  "mode": "fast",
+  "pending": [
+    "debt",
+    "no_new_skips"
+  ],
+  "policy_error": null,
+  "skipped": [
+    "build",
+    "derived_fresh",
+    "functional_evidence",
+    "input_freshness",
+    "lint",
+    "typecheck",
+    "ui"
+  ],
+  "unproven": [],
+  "verdict": "fail",
+  "waived": []
+}

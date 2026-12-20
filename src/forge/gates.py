@@ -288,7 +288,11 @@ def _check_repo_clean(repo: Path, item: change.Change | None) -> list[Issue]:
 def _check_definition_of_done(repo: Path, item: change.Change | None) -> list[Issue]:
     if item is None:
         return [_needs_change("verify.definition_of_done")]
-    from .verify import read_verification
+    return verification_issues(repo, item)
+
+
+def verification_issues(repo: Path, item: change.Change) -> list[Issue]:
+    from .verify import pending_policy, read_verification, report_problem
 
     report = read_verification(repo, item)
     if report is None:
@@ -297,25 +301,28 @@ def _check_definition_of_done(repo: Path, item: change.Change | None) -> list[Is
             "no verification report; nothing has been verified at this point",
             f"forge verify --change {item.number}",
         )]
-    if report.get("mode") == "fast":
+    if report.get("verdict") == "pass" or report.get("mode") == "fast":
+        problem = report_problem(repo, item, report)
+        if not problem:
+            return []
         return [Issue(
             "ERROR", "verify.definition_of_done", f"{item.relative}/verification.json",
-            "verification report was produced with --fast; run full verification before merging or archiving",
-            f"forge verify --change {item.number} --sync",
+            problem, f"forge verify --change {item.number} --sync",
         )]
-    if report.get("verdict") == "pass":
-        return []
-    # Three lists, not one. An earlier version put every non-passing condition
-    # under the word "failing", which put the kernel's own `pending` ones there
-    # too - and reading that line instead of the code is how this project came
-    # to record, wrongly, that no repository could ever archive a change.
-    # `pending` does not block the verdict; `fail` and `unavailable` do.
+    # Keep measurement failures, missing proof and advisory checks distinct.
     gates = report.get("gates") or {}
+    if not isinstance(gates, dict) or not all(isinstance(g, dict) for g in gates.values()):
+        gates = {}
     failing = [n for n, g in gates.items() if g.get("status") == "fail"]
     unproven = [n for n, g in gates.items() if g.get("status") == "unavailable"]
-    pending = [n for n, g in gates.items() if g.get("status") == "pending"]
+    policy = pending_policy(load_config(repo), gates)
+    pending = policy["advisory_pending"]
 
     parts = []
+    if report.get("policy_error") or policy["policy_error"]:
+        parts.append(str(report.get("policy_error") or policy["policy_error"]))
+    if policy["blocking_pending"]:
+        parts.append("required but unchecked: " + ", ".join(policy["blocking_pending"]))
     if failing:
         parts.append(f"failing: {', '.join(sorted(failing))}")
     if unproven:

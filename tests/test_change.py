@@ -369,3 +369,80 @@ def test_change_new_creates_and_switches_branch(repo, capsys):
     out = capsys.readouterr().out
     assert "branch     change/0001-my-feature" in out
 
+
+
+def _open_atomic(project, *extra):
+    return main(["change", "new", "sample", "--branch", "--repo", str(project.root), *extra])
+
+
+def _snapshot(project):
+    return (project.head, project._git("branch", "--show-current"),
+            project._git("show-ref", "--heads"), project._git("status", "--porcelain"))
+
+
+# @covers REQ-change-atomic-open
+@pytest.mark.parametrize("failure", ["collision", "checkout", "schema", "metadata", "busy"])
+def test_atomic_open_preserves_checkout(project, monkeypatch, capsys, failure):
+    extra = []
+    lock = project.root / ".git/forge-change-new.lock"
+    if failure == "collision":
+        project._git("branch", "change/0001-sample")
+    elif failure == "checkout":
+        # Git cannot create change/0001-sample below an existing change ref.
+        project._git("branch", "change")
+    elif failure == "schema":
+        extra = ["--workflow", "unknown-workflow"]
+    elif failure == "metadata":
+        def fail_write(item):
+            item.root.mkdir(parents=True, exist_ok=True)
+            (item.root / change.META_FILE).write_text("partial", encoding="utf-8")
+            raise OSError("disk full")
+        monkeypatch.setattr(change.Change, "write_meta", fail_write)
+    else:
+        lock.write_text("another worker", encoding="utf-8")
+    project.write("README.md", "local edits")
+    project.write("notes.txt", "untracked")
+    before = _snapshot(project)
+    capsys.readouterr()
+    assert _open_atomic(project, *extra) != 0
+    err = capsys.readouterr().err
+    assert err and "internal error" not in err
+    assert _snapshot(project) == before
+    assert not (project.root / "changes/0001-sample").exists()
+    assert (project.root / "README.md").read_text() == "local edits"
+    assert (project.root / "notes.txt").read_text() == "untracked"
+    if failure == "busy":
+        assert lock.read_text() == "another worker"
+        assert "retry" in err
+    else:
+        assert not lock.exists()
+
+
+# @covers REQ-change-atomic-open
+def test_atomic_open_respects_sibling_worktree_number(project):
+    project._git("branch", "change/0001-another")
+    assert _open_atomic(project) == 0
+    assert project._git("branch", "--show-current").strip() == "change/0002-sample"
+    assert (project.root / "changes/0002-sample/.forge.yaml").is_file()
+
+
+# @covers REQ-change-atomic-open
+@pytest.mark.parametrize("advanced", [False, True])
+def test_atomic_recovery_checks_head_before_rollback(project, monkeypatch, capsys, advanced):
+    project._git("checkout", "--detach")
+    before = _snapshot(project)
+
+    def fail_write(item):
+        if advanced:
+            project._git("commit", "--allow-empty", "-m", "concurrent work")
+        raise OSError("disk full")
+
+    monkeypatch.setattr(change.Change, "write_meta", fail_write)
+    assert _open_atomic(project) != 0
+    assert not change.list_changes(project.root)
+    if advanced:
+        assert "git status" in capsys.readouterr().err
+        assert project._git("branch", "--show-current").strip() == "change/0001-sample"
+        assert project._git("log", "-1", "--format=%s").strip() == "concurrent work"
+    else:
+        assert _snapshot(project) == before

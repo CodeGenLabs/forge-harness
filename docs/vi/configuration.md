@@ -89,6 +89,8 @@ Các lệnh được chạy trong `forge verify` và kiểm tra bởi `forge doc
 * `ui`: Lệnh kiểm thử giao diện / e2e / trợ năng (a11y).
 * `timeout` *(integer)*: Thời gian chạy tối đa tính bằng giây cho mỗi lệnh (mặc định `900`).
 
+Với lệnh Python, dùng token `{python}` chính xác ở đầu chuỗi YAML có dấu nháy, ví dụ `test: '{python} -m pytest -q'`. Forge ưu tiên `.venv/Scripts/python.exe` trên Windows hoặc `.venv/bin/python` trên Linux, rồi dùng `sys.executable` nếu không có. Đối số theo cú pháp POSIX `shlex` (dùng dấu `/`); dạng này không mở rộng cú pháp shell. Chuỗi lệnh thông thường vẫn chạy qua shell; `none` vẫn có nghĩa là bỏ qua.
+
 ### `derive`
 Điều khiển quá trình sinh và lập chỉ mục tầng dữ liệu dẫn xuất (`docs/system/derived/`).
 * `exclude` *(danh sách chuỗi)*: Các mẫu glob đường dẫn bị bỏ qua khi quét dẫn xuất.

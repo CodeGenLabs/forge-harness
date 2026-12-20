@@ -24,7 +24,7 @@ Danh mục hướng dẫn đầy đủ cho toàn bộ các câu lệnh của For
 | `forge spec` | Gập đặc tả delta vào kho đặc tả hệ thống | `fold`, `--change <id>`, `--dry-run` |
 | `forge gate` | Đánh giá các cổng kiểm soát chuyển pha | `<point>`, `--change <id>` |
 | `forge impact` | Tính toán bán kính ảnh hưởng (blast radius) và tập claim bị chạm | `--change <id>`, `--base <rev>` |
-| `forge guard` | Chặn lệnh nguy hiểm trước khi chạy và kiểm tra phạm vi file (`scope`) theo task | `--cmd <cmd>`, `--paths <path>...`, `--change <id>` |
+| `forge guard` | Chặn lệnh nguy hiểm trước khi chạy và kiểm tra phạm vi file (`scope`) theo task | `--cmd <cmd>`, `--paths <path>...`, `--change <id>`, `--task <n>` |
 | `forge verify` | Chạy bộ test, UI probe và kiểm tra giải trình claim-touch | `--change <id>`, `--fast`, `--sync`, `--amend`, `--no-run`, `--timeout`, `--waive <cond>` |
 | `forge evidence` | Lập danh sách case, ghi nhận capture/skip, kiểm tra bằng chứng và xuất hướng dẫn | `plan`, `init [--mode <critical\|full\|skip>] [--cases <ids>] [--max <n>]`, `check`, `publish` |
 | `forge archive` | Gập spec delta, restamp claim và lưu trữ change hoàn tất | `--change <id>`, `--amend`, `--dry-run`, `--force`, `--date` |
@@ -35,6 +35,10 @@ Danh mục hướng dẫn đầy đủ cho toàn bộ các câu lệnh của For
 | `forge trace` | Truy vết hai chiều cho mã Claim hoặc Requirement | `<id>`, `--json` |
 | `forge skill` | Liệt kê, đọc và xuất bộ kỹ năng AI Agent | `list`, `show <name>`, `export [--global] [--host <h>]` |
 | `forge report` | Báo cáo lỗi hoặc đề xuất tính năng lên GitHub (ẩn danh dữ liệu) | `--feature`, `--no-browser` |
+
+`forge guard --change 1 --task 2 --paths src/app.py` chọn và kiểm tra task thứ hai, đếm từ 1 kể cả task đã xong. Forge lưu lựa chọn riêng cho từng change trong worktree. Nếu chưa chọn và chỉ còn một task chưa xong, Forge dùng task đó. Nếu task đã chọn thay đổi hoặc hoàn tất, hãy chọn lại.
+
+Dùng tên file chính xác, `src/*.py` cho một cấp hoặc `src/**` (hay `src/`) cho cả cây thư mục. File nằm trong thư mục change đã chọn sau khi phân giải đường dẫn được miễn kiểm tra scope. Guard chỉ kiểm tra khi được gọi.
 
 ---
 

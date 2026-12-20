@@ -94,12 +94,10 @@ GLOBAL_HOSTS = {
 
 def _section(found: list[skills.Skill], root: Path, repo: Path) -> str:
     """The manifest body: what each skill is, and where to read it."""
-    try:
-        where = root.relative_to(repo).as_posix()
-    except ValueError:
-        # The packaged set, because this project has no `.forge/skills/`. Say
-        # so rather than printing an absolute path from somebody's machine.
-        where = "the kernel's packaged skills (`forge skill read <name>`)"
+    if root == skills.PACKAGED_SKILLS:
+        instruction = "Read packaged skills with `forge skill show <name>`."
+    else:
+        instruction = f"Read them in `{root.relative_to(repo).as_posix()}`."
 
     lines = [
         MARKER_START,
@@ -107,7 +105,7 @@ def _section(found: list[skills.Skill], root: Path, repo: Path) -> str:
         "",
         "Procedures for working in this repository. Each is plain markdown with "
         "no host-specific",
-        f"syntax; the mechanism lives in the `forge` CLI. Read them in `{where}`.",
+        f"syntax; the mechanism lives in the `forge` CLI. {instruction}",
         "",
         "| Skill | Phase | What it is for |",
         "|---|---|---|",

@@ -40,19 +40,26 @@ Bugfixes follow a specialized DAG declaring `reproduce.md` as the root mandatory
 ---
 
 ## 4. Verification Conditions (`forge verify`)
-Before archiving or merging into `main`, `forge verify` evaluates thirteen recorded gate signals covering the definition-of-done conditions:
+Before archiving or merging into `main`, `forge verify` evaluates fourteen recorded gate signals covering the definition-of-done conditions:
 1. Toolchain commands (`build`, `typecheck`, `lint`, `tests`, `ui`) — fresh exit codes and `duration_ms` (`build` completes before parallel fan-out).
 2. `requirement_cover`: Every promised `REQ-*` is discharged by at least one `@covers` test.
 3. `claim_evidence`: Every `enforced` claim in the touch set still resolves its declared `evidence:`.
 4. `claim_touch`: Every claim in the computed touch set is accounted for in `impact.md` (or Track B `proposal.md`).
 5. `functional_evidence`: Either a verified `evidence/walkthrough.md` or a reasoned `skip_evidence` exists (`skipped` in `--fast` mode).
 6. `drift`: No open, unwaived drift entries touch the change's claims (waivable via `--waive drift`).
-7. `debt`: Recorded `pending` until the debt ledger arrives (waivable via `--waive debt`).
+7. `debt`: Pending because debt measurement is not implemented yet.
 8. `derived_fresh`: `docs/system/derived/` regenerates to a no-op (`forge sync derived`).
-9. `no_new_skips`: Recorded `pending` until baseline per-test tracking arrives.
+9. `no_new_skips`: Pending because skip-baseline measurement is not implemented yet.
+10. `input_freshness` compares the verified inputs before and after the run and again when reusing the report.
+
+```yaml
+verification:
+  required_pending: [no_new_skips]
+```
+Allowed names are `debt` and `no_new_skips`. The default is `[]`: pending conditions are advisory and a pass may include them. Required pending conditions make the result unproven (exit 1); invalid policy also makes it unproven. A `fail` always fails; `unavailable` is unproven; a declared command set to `none` is `skipped`. Only `debt` and `drift` may be waived; required pending conditions cannot. JSON reports `pending`, `advisory_pending`, `blocking_pending`, and `policy_error`. `--fast` and stale reports block archive; `--force` still records blockers.
 
 ### Fast Dev Loop vs. Merge Gate
-With `workflow.verify_on_merge_only: true` (the default), feature-branch iteration runs targeted tests and `forge check --fast` (or `forge verify --fast`, which skips `ui`, `functional_evidence`, and `derived_fresh`). Full `forge verify --sync` and `forge sync derived` run once at the Merge Gate before merging or archiving (`forge archive` rejects `--fast` reports).
+With `workflow.verify_on_merge_only: true` (the default), feature-branch iteration runs targeted tests and `forge check --fast` (or `forge verify --fast`, which skips `ui`, `functional_evidence`, `derived_fresh`, and `input_freshness`). Full `forge verify --sync` and `forge sync derived` run once at the Merge Gate before merging or archiving (`forge archive` rejects `--fast` reports).
 
 ---
 

@@ -89,6 +89,8 @@ Commands executed during `forge verify` and inspected by `forge doctor`. If a pr
 * `ui`: UI/e2e and accessibility test command.
 * `timeout` *(integer)*: Maximum execution time in seconds for each command (default `900`).
 
+For a Python command, use the exact leading `{python}` token in a quoted YAML string, for example `test: '{python} -m pytest -q'`. Forge prefers `.venv/Scripts/python.exe` on Windows or `.venv/bin/python` on Linux, then falls back to `sys.executable`. Arguments use POSIX `shlex` syntax (use forward slashes); this form does not expand shell syntax. Ordinary command strings still use the shell, and `none` keeps its skip behavior.
+
 ### `derive`
 Controls the generation and indexing of the derived tier (`docs/system/derived/`).
 * `exclude` *(list of strings)*: Path globs ignored by derivation scans, beyond default build/vendor exclusions.

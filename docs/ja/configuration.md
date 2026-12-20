@@ -89,6 +89,8 @@ rules:
 * `ui`: UI/e2e/アクセシビリティテストコマンド。
 * `timeout` *(integer)*: 各コマンドの実行タイムアウト秒数 (デフォルト `900`)。
 
+Python コマンドには、引用符付き YAML 文字列の先頭に正確な `{python}` トークンを指定します。例: `test: '{python} -m pytest -q'`。Forge は Windows では `.venv/Scripts/python.exe`、Linux では `.venv/bin/python` を優先し、なければ `sys.executable` を使います。引数は POSIX `shlex` 構文（スラッシュ `/` を使用）で、この形式ではシェル構文は展開されません。通常のコマンド文字列は引き続きシェルで実行され、`none` は従来どおりスキップを意味します。
+
 ### `derive`
 派生層 (`docs/system/derived/`) の生成とインデックス抽出を制御します。
 * `exclude` *(文字列リスト)*: 派生スキャンから除外するパス glob。

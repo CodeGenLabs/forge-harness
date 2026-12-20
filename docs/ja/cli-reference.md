@@ -20,7 +20,7 @@ Forge が提供する全サブコマンドのリファレンスです。
 | `forge spec` | 仕様デルタをシステム仕様へ統合 | `fold`, `--change <id>`, `--dry-run` |
 | `forge gate` | フェーズごとのチェックポイントゲート評価 | `<point>`, `--change <id>` |
 | `forge impact` | 影響範囲（ブラスト半径）と接触クレームの計算 | `--change <id>`, `--base <rev>` |
-| `forge guard` | 実行前コマンド安全性およびタスクスコープ検証ガード | `--cmd <cmd>`, `--paths <path>...`, `--change <id>` |
+| `forge guard` | 実行前コマンド安全性およびタスクスコープ検証ガード | `--cmd <cmd>`, `--paths <path>...`, `--change <id>`, `--task <n>` |
 | `forge verify` | テスト実行・UIプローブ・クレーム影響範囲の照合 | `--change <id>`, `--fast`, `--sync`, `--amend`, `--no-run`, `--timeout`, `--waive <cond>` |
 | `forge evidence` | 証跡ケース計画・記録/スキップ・検証・機能ガイド公開 | `plan`, `init [--mode <critical\|full\|skip>] [--cases <ids>] [--max <n>]`, `check`, `publish` |
 | `forge archive` | 仕様デルタ統合・クレーム再スタンプ・変更のアーカイブ | `--change <id>`, `--amend`, `--dry-run`, `--force`, `--date` |
@@ -31,6 +31,10 @@ Forge が提供する全サブコマンドのリファレンスです。
 | `forge trace` | クレームID・要件IDの双方向トレーサビリティ検索 | `<id>`, `--json` |
 | `forge skill` | 標準AIスキルの一覧・表示・エクスポート | `list`, `show <name>`, `export [--global] [--host <h>]` |
 | `forge report` | 不具合報告や機能提案（個人情報匿名化済み） | `--feature`, `--no-browser` |
+
+`forge guard --change 1 --task 2 --paths src/app.py` は、完了済みを含めて先頭から数えた2番目のタスクを選び、パスを検査します。選択は変更ごとに現在のワークツリーに保存されます。未選択で未完了のタスクが1件だけなら、そのタスクを使います。選択済みのタスクが変更または完了されたら、選び直してください。
+
+ファイル名は完全一致、`src/*.py` は直下のみ、`src/**` または `src/` は配下全体に一致します。パス解決後に対象変更フォルダー内にあるファイルは範囲検査の対象外です。検査はコマンド実行時のみ行われます。
 
 ---
 

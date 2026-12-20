@@ -31,7 +31,7 @@ def test_parse_test_target():
 
 def test_build_test_command():
     # Pytest runner
-    pytest_cmd = f"{sys.executable} -m pytest -q"
+    pytest_cmd = f'"{sys.executable}" -m pytest -q'
     target = "tests/test_spec.py::test_bullets"
     assert build_test_command(pytest_cmd, target) == f"{pytest_cmd} {target}"
 
@@ -95,7 +95,7 @@ def test_run_evidence_test_pass(repo):
         "test_sample.py",
         "def test_ok():\n    assert 1 + 1 == 2\n",
     )
-    cmd = f"{sys.executable} -m pytest -q"
+    cmd = f'"{sys.executable}" -m pytest -q'
     result = run_evidence_test(repo.root, "test_sample.py::test_ok", base_cmd=cmd)
     assert result.status == "pass"
     assert result.exit_code == 0
@@ -108,7 +108,7 @@ def test_run_evidence_test_fail(repo):
         "test_sample.py",
         "def test_broken():\n    assert 1 == 2, 'math broke'\n",
     )
-    cmd = f"{sys.executable} -m pytest -q"
+    cmd = f'"{sys.executable}" -m pytest -q'
     result = run_evidence_test(repo.root, "test_sample.py::test_broken", base_cmd=cmd)
     assert result.status == "fail"
     assert result.exit_code != 0
@@ -126,7 +126,7 @@ def test_evaluate_claim_evidence(repo):
         "test_sample.py",
         "def test_one():\n    pass\n",
     )
-    cmd = f"{sys.executable} -m pytest -q"
+    cmd = f'"{sys.executable}" -m pytest -q'
     claim = Claim(
         id="PIT-example",
         kind="pitfall",
@@ -143,14 +143,20 @@ def test_evaluate_claim_evidence(repo):
     assert results[0].status == "pass"
 
 
-def test_test_runner_explicit_target_does_not_expand_git_diff(tmp_path):
+@pytest.fixture
+def runner_module():
     import importlib.util
 
     runner_path = Path(__file__).resolve().parent.parent / "scripts" / "test_runner.py"
     spec = importlib.util.spec_from_file_location("test_runner_mod", runner_path)
-    mod = importlib.util.module_from_spec(spec)
     assert spec and spec.loader
+    mod = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(mod)
+    return mod
+
+
+def test_test_runner_explicit_target_does_not_expand_git_diff(runner_module):
+    mod = runner_module
 
     captured_cmd: list[str] = []
 
@@ -170,3 +176,104 @@ def test_test_runner_explicit_target_does_not_expand_git_diff(tmp_path):
 
     assert captured_cmd[-1] == "tests/test_spec.py::test_markdown_bullets_are_not_diff_markers"
     assert not any(arg.endswith("test_hooks.py") or arg.endswith("test_cli.py") for arg in captured_cmd)
+
+
+# @covers REQ-portable-test-runner
+@pytest.mark.parametrize("workers", [
+    ["-n", "auto"], ["--numprocesses", "2"], ["-n=4"], ["--numprocesses=4"],
+    ["-n"], ["-n4"], ["-n", "logical"], ["-nauto"],
+])
+def test_portable_runner_without_xdist_filters_worker_options(monkeypatch, workers, runner_module):
+    test_runner = runner_module
+
+    monkeypatch.setattr("importlib.util.find_spec", lambda name: None)
+    args = ["-q", "tests/test_guard.py"]
+    assert test_runner._filter_pytest_args(workers + args) == args
+    assert test_runner._filter_pytest_args(["-n", args[-1]]) == [args[-1]]
+
+
+# @covers REQ-portable-test-runner
+def test_portable_runner_with_xdist_keeps_worker_options(monkeypatch, runner_module):
+    test_runner = runner_module
+
+    monkeypatch.setattr("importlib.util.find_spec", lambda name: object())
+    args = ["-n", "auto", "--numprocesses=3", "tests/test_guard.py"]
+    assert test_runner._filter_pytest_args(args) == args
+
+
+# @covers REQ-portable-test-runner
+@pytest.mark.parametrize("args,full", [([], False), (["--all"], True)])
+def test_portable_runner_fast_targets_and_all_select_full_suite(monkeypatch, args, full, runner_module):
+    test_runner = runner_module
+
+    captured = []
+    monkeypatch.setattr(test_runner, "get_changed_files", lambda root: {"src/forge/guard.py"})
+    monkeypatch.setattr(test_runner, "resolve_test_targets", lambda root, changed: ["tests/test_guard.py"])
+    monkeypatch.setattr(test_runner.subprocess, "run", lambda cmd, cwd=None:
+                        captured.append(cmd) or type("Result", (), {"returncode": 0})())
+    monkeypatch.setattr(sys, "argv", ["test_runner.py", *args])
+    assert test_runner.main() == 0
+    command = captured[0]
+    assert ("tests/test_guard.py" not in command) is full
+    assert "--all" not in command
+
+
+# @covers REQ-portable-python-command
+def test_portable_python_project_venv_and_arguments(tmp_path):
+    import json
+    import venv
+
+    from forge import verify
+
+    repo = tmp_path / "project with spaces"
+    repo.mkdir()
+    venv.EnvBuilder(with_pip=False).create(repo / ".venv")
+    (repo / "print args.py").write_text(
+        "import json, sys, pathlib\n"
+        "pathlib.Path('result.json').write_text(json.dumps([sys.prefix, *sys.argv[1:]]))\n",
+        encoding="utf-8",
+    )
+    cmd = '{python} "print args.py" "a b" "x&y" "" "{python}"'
+    result = verify._run(repo, "tests", cmd, timeout=15)
+    assert result["status"] == "pass", result
+    assert result["cmd"] == cmd
+    prefix, *args = json.loads((repo / "result.json").read_text())
+    assert Path(prefix).samefile(repo / ".venv")
+    assert args == ["a b", "x&y", "", "{python}"]
+
+
+# @covers REQ-portable-python-command
+def test_portable_python_fallback_exit_and_timeout(tmp_path):
+    from forge import verify
+
+    result = verify._run(tmp_path, "tests", '{python} -c "raise SystemExit(9)"', timeout=10)
+    assert result["status"] == "fail" and result["exit"] == 9
+    timeout = verify._run(tmp_path, "tests", '{python} -c "import time; time.sleep(5)"', timeout=1)
+    assert timeout["status"] == "unavailable"
+    assert "timed out" in timeout["reason"]
+
+
+# @covers REQ-portable-python-command
+def test_portable_python_evidence_literal_target(repo):
+    import json
+
+    repo.write("check.py", "import sys,json,pathlib\n"
+               "pathlib.Path('target.json').write_text(json.dumps(sys.argv[1:]))\n")
+    target = "tests/a b.py::test_args[x & y]"
+    result = run_evidence_test(repo.root, target, base_cmd="{python} check.py")
+    assert result.status == "pass", result
+    assert json.loads((repo.root / "target.json").read_text()) == [target]
+
+
+# @covers REQ-portable-python-command
+def test_portable_python_invalid_and_legacy(tmp_path):
+    from forge import verify
+
+    broken = '{python} "unfinished'
+    assert verify.resolve_command(tmp_path, broken)
+    assert verify._run(tmp_path, "tests", broken, 10)["status"] == "unavailable"
+    assert run_evidence_test(tmp_path, "test.py", base_cmd=broken).status == "unavailable"
+    assert verify.resolve_command(tmp_path, "{python} -V") is None
+    legacy = f'"{sys.executable}" -c "import sys; print(sys.argv[1])" {{python}} > legacy.txt'
+    assert verify._run(tmp_path, "tests", legacy, 10)["status"] == "pass"
+    assert (tmp_path / "legacy.txt").read_text().strip() == "{python}"

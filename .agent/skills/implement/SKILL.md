@@ -4,7 +4,7 @@ phase: implement
 description: >
   Do exactly one task from tasks.md, test first, inside the declared file
   scope and budget.
-requires-kernel: ["forge change show", "forge impact", "forge check", "forge verify"]
+requires-kernel: ["forge change show", "forge guard", "forge impact", "forge check", "forge verify"]
 reads: from-dag
 writes: ["tasks.md", "the task's source and test files"]
 ---
@@ -32,6 +32,17 @@ forge change show <n>
 
 Take the first unchecked task. Read it verbatim into the announcement, so the
 transcript records which one this was.
+
+Before editing, select the agreed checkbox by its position in tasks.md
+(count all tasks from 1, including completed items). Check the actual files:
+
+```bash
+forge guard --change <n> --task <position> --paths <files...>
+```
+
+The selection belongs to this change and worktree. Check additional paths
+with `forge guard --change <n> --paths <files...>`. Stop on rejection.
+Re-select explicitly for the next task or after an approved scope edit.
 
 State before starting:
 

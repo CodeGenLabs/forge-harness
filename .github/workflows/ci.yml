@@ -32,6 +32,17 @@ jobs:
           python -m pip install --upgrade pip
           pip install -e ".[grammars,dev]"
 
+      - name: Run CLI lifecycle probe
+        run: python scripts/ci_lifecycle.py --log "${{ runner.temp }}/forge-lifecycle.log"
+
+      - name: Upload CLI lifecycle log
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: forge-lifecycle-${{ matrix.os }}-py${{ matrix.python-version }}
+          path: "${{ runner.temp }}/forge-lifecycle.log"
+          if-no-files-found: error
+
       - name: Run forge doctor
         run: forge doctor
 
