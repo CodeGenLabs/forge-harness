@@ -1,0 +1,137 @@
+CASE-01
+$ python -m forge task start --change 1 --task 1 --json
+{"evidence": "", "id": "a89db04ad0a92443", "last_error": "", "number": 1, "stage": "active", "state": "active"}
+exit 0
+$ python -m forge task start --change 1 --task 1 --json
+{"error": "[Errno 13] Permission denied"}
+exit 2
+
+CASE-02
+$ python -m forge task resume --change 1 --task 1 --json
+{"evidence": "", "id": "a89db04ad0a92443", "last_error": "", "number": 1, "stage": "active", "state": "active"}
+exit 0
+$ python -m forge task review --change 1 --task 1 --evidence "pytest passed" --json
+{"evidence": "pytest passed", "id": "a89db04ad0a92443", "last_error": "", "number": 1, "stage": "review", "state": "review"}
+exit 0
+$ python -m forge task done --change 1 --task 1 --json
+{"error": "done requires evidence"}
+exit 2
+$ python -m forge task done --change 1 --task 1 --evidence "review accepted" --json
+{"evidence": "review accepted", "id": "a89db04ad0a92443", "last_error": "", "number": 1, "stage": "done", "state": "done"}
+exit 0
+$ python -m forge task list --change 1 --json
+{"change": "0001-demo", "tasks": [{"budget": 3, "id": "a89db04ad0a92443", "number": 1, "requirements": ["REQ-pay"], "scope": ["src/pay.py", "tests/test_pay.py"], "stage": "done", "state": "done", "text": "Pay (REQ-pay) [scope: src/pay.py, tests/test_pay.py] [budget: 3]"}, {"budget": null, "id": "b5dad2e4a8b78385", "number": 2, "requirements": ["REQ-ui"], "scope": ["src/ui.py"], "stage": "ready", "state": "ready", "text": "UI (REQ-ui) [scope: src/ui.py]"}]}
+exit 0
+
+CASE-03
+$ python -m forge task review --change 1 --task 2 --evidence ok --json
+{"error": "task order changed; reselect task"}
+exit 2
+$ python -m forge resume --json
+{"action": "rerun tests", "last_error": "expected 2, got 1", "next": {"action": "rerun_tests", "blockers": ["rerun tests"], "change": "0001-demo", "phase": "implement", "policy": {"blockers": [], "evidence": [], "missing_artifacts": [], "profile": "standard", "profile_source": "default", "required_track": "B", "rules": [{"rule": "TDD remains required", "source": "kernel: implement skill"}, {"rule": "Gate G5 remains required before integration", "source": "kernel: merge gate"}, {"rule": "targeted tests", "source": "profile:standard"}, {"rule": "change review", "source": "profile:standard"}, {"rule": "critical evidence", "source": "profile:standard"}]}, "skill": "implement", "task": 2}, "task": 2, "valid": false}
+exit 0
+
+CASE-04
+$ python -m forge next --json
+{"action": "create_change", "blockers": [], "change": null, "phase": "understand", "skill": "forge", "task": null}
+exit 0
+$ python -m forge next --json
+{"action": "select_change", "blockers": ["0001-demo", "0002-extra"], "change": null, "phase": "understand", "skill": "forge", "task": null}
+exit 0
+
+CASE-05
+$ python -m forge next --json
+{"action": "write_spec", "blockers": [], "change": "0001-demo", "phase": "spec", "policy": {"blockers": [], "evidence": [], "missing_artifacts": [], "profile": "standard", "profile_source": "default", "required_track": "B", "rules": [{"rule": "TDD remains required", "source": "kernel: implement skill"}, {"rule": "Gate G5 remains required before integration", "source": "kernel: merge gate"}, {"rule": "targeted tests", "source": "profile:standard"}, {"rule": "change review", "source": "profile:standard"}, {"rule": "critical evidence", "source": "profile:standard"}]}, "skill": "specify", "task": null}
+exit 0
+$ python -m forge next --json
+{"action": "fix_test", "blockers": [], "change": "0001-demo", "phase": "implement", "policy": {"blockers": [], "evidence": [], "missing_artifacts": [], "profile": "standard", "profile_source": "default", "required_track": "B", "rules": [{"rule": "TDD remains required", "source": "kernel: implement skill"}, {"rule": "Gate G5 remains required before integration", "source": "kernel: merge gate"}, {"rule": "targeted tests", "source": "profile:standard"}, {"rule": "change review", "source": "profile:standard"}, {"rule": "critical evidence", "source": "profile:standard"}]}, "skill": "implement", "task": 1}
+exit 0
+$ python -m forge task block --change 1 --task 1 --error "waiting for approval" --json
+{"evidence": "", "id": "a89db04ad0a92443", "last_error": "waiting for approval", "number": 1, "stage": "blocked", "state": "blocked"}
+exit 0
+$ python -m forge next --json
+{"action": "wait", "blockers": ["blocked task"], "change": "0001-demo", "phase": "implement", "policy": {"blockers": [], "evidence": [], "missing_artifacts": [], "profile": "standard", "profile_source": "default", "required_track": "B", "rules": [{"rule": "TDD remains required", "source": "kernel: implement skill"}, {"rule": "Gate G5 remains required before integration", "source": "kernel: merge gate"}, {"rule": "targeted tests", "source": "profile:standard"}, {"rule": "change review", "source": "profile:standard"}, {"rule": "critical evidence", "source": "profile:standard"}]}, "skill": "implement", "task": 1}
+exit 0
+
+CASE-06
+$ python -m forge next --change 2 --json
+{"action": "await_approval", "blockers": ["G5 human approval"], "change": "0002-greeting", "phase": "sync", "policy": {"blockers": [], "evidence": [], "missing_artifacts": [], "profile": "standard", "profile_source": "default", "required_track": "B", "rules": [{"rule": "TDD remains required", "source": "kernel: implement skill"}, {"rule": "Gate G5 remains required before integration", "source": "kernel: merge gate"}, {"rule": "targeted tests", "source": "profile:standard"}, {"rule": "change review", "source": "profile:standard"}, {"rule": "critical evidence", "source": "profile:standard"}]}, "skill": "curate-knowledge", "task": null}
+exit 0
+$ python -m forge next --change 2 --json
+{"action": "verify", "blockers": ["stale verification report; changed inputs: head, index, workspace"], "change": "0002-greeting", "phase": "verify", "policy": {"blockers": [], "evidence": [], "missing_artifacts": [], "profile": "standard", "profile_source": "default", "required_track": "B", "rules": [{"rule": "TDD remains required", "source": "kernel: implement skill"}, {"rule": "Gate G5 remains required before integration", "source": "kernel: merge gate"}, {"rule": "targeted tests", "source": "profile:standard"}, {"rule": "change review", "source": "profile:standard"}, {"rule": "critical evidence", "source": "profile:standard"}]}, "skill": "forge", "task": null}
+exit 0
+
+CASE-07
+$ python -m forge task red --change 1 --task 1 --evidence "pytest failed" --error "expected 2, got 1" --json
+{"evidence": "pytest failed", "id": "a89db04ad0a92443", "last_error": "expected 2, got 1", "number": 1, "stage": "red", "state": "active"}
+exit 0
+$ python -m forge resume --json
+{"action": "resume", "last_error": "expected 2, got 1", "next": {"action": "fix_test", "blockers": [], "change": "0001-demo", "phase": "implement", "policy": {"blockers": [], "evidence": [], "missing_artifacts": [], "profile": "standard", "profile_source": "default", "required_track": "B", "rules": [{"rule": "TDD remains required", "source": "kernel: implement skill"}, {"rule": "Gate G5 remains required before integration", "source": "kernel: merge gate"}, {"rule": "targeted tests", "source": "profile:standard"}, {"rule": "change review", "source": "profile:standard"}, {"rule": "critical evidence", "source": "profile:standard"}]}, "skill": "implement", "task": 1}, "task": 1, "valid": true}
+exit 0
+
+CASE-08
+$ python -m forge resume --json
+{"action": "rerun tests", "last_error": "expected 2, got 1", "next": {"action": "rerun_tests", "blockers": ["rerun tests"], "change": "0001-demo", "phase": "implement", "policy": {"blockers": [], "evidence": [], "missing_artifacts": [], "profile": "standard", "profile_source": "default", "required_track": "B", "rules": [{"rule": "TDD remains required", "source": "kernel: implement skill"}, {"rule": "Gate G5 remains required before integration", "source": "kernel: merge gate"}, {"rule": "targeted tests", "source": "profile:standard"}, {"rule": "change review", "source": "profile:standard"}, {"rule": "critical evidence", "source": "profile:standard"}]}, "skill": "implement", "task": 1}, "task": 1, "valid": false}
+exit 0
+$ python -m forge resume --json
+{"action": "rerun tests", "last_error": "expected 2, got 1", "next": {"action": "rerun_tests", "blockers": ["rerun tests"], "change": "0001-demo", "phase": "implement", "policy": {"blockers": [], "evidence": [], "missing_artifacts": [], "profile": "standard", "profile_source": "default", "required_track": "B", "rules": [{"rule": "TDD remains required", "source": "kernel: implement skill"}, {"rule": "Gate G5 remains required before integration", "source": "kernel: merge gate"}, {"rule": "targeted tests", "source": "profile:standard"}, {"rule": "change review", "source": "profile:standard"}, {"rule": "critical evidence", "source": "profile:standard"}]}, "skill": "implement", "task": 1}, "task": 1, "valid": false}
+exit 0
+$ python -m forge resume --json
+{"action": "inspect checkpoint", "last_error": "Expecting property name enclosed in double quotes: line 1 column 2 (char 1)", "next": {"action": "inspect_checkpoint", "blockers": ["inspect checkpoint"], "change": "0001-demo", "phase": "implement", "policy": {"blockers": [], "evidence": [], "missing_artifacts": [], "profile": "standard", "profile_source": "default", "required_track": "B", "rules": [{"rule": "TDD remains required", "source": "kernel: implement skill"}, {"rule": "Gate G5 remains required before integration", "source": "kernel: merge gate"}, {"rule": "targeted tests", "source": "profile:standard"}, {"rule": "change review", "source": "profile:standard"}, {"rule": "critical evidence", "source": "profile:standard"}]}, "skill": "implement", "task": null}, "task": null, "valid": false}
+exit 0
+
+CASE-09
+$ python -m forge context --change 1 --task 1 --budget 400 --json
+{"budget": 400, "items": [{"kind": "task", "source": "changes/0001-demo/tasks.md#1", "text": "Pay (REQ-pay) [scope: src/pay.py, tests/test_pay.py] [budget: 3]", "tokens": 16}, {"drift": "unclassified", "kind": "invariant", "source": "docs/system/domain.md:1", "stale": null, "text": "INV-pay: Pay safely\nPayment must be authorized.", "tokens": 12}, {"kind": "symbol", "source": "src/pay.py#pay", "text": "pay", "tokens": 1}, {"kind": "symbol", "source": "tests/test_pay.py#test_pay", "text": "test_pay", "tokens": 2}, {"kind": "test", "source": "tests/test_pay.py", "text": "def test_pay(): pass\n", "tokens": 6}, {"kind": "scope", "source": "src/pay.py", "text": "def pay(): return 1\n", "tokens": 5}, {"kind": "scope", "source": "tests/test_pay.py", "text": "def test_pay(): pass\n", "tokens": 6}], "omitted": [], "overflow": false, "required_tokens": 28, "used_tokens": 48}
+exit 0
+
+CASE-10
+$ python -m forge context --change 1 --task 1 --budget 1 --json
+{"budget": 1, "items": [{"kind": "task", "source": "changes/0001-demo/tasks.md#1", "text": "Pay (REQ-pay) [scope: src/pay.py, tests/test_pay.py] [budget: 3]", "tokens": 16}], "omitted": [{"kind": "invariant", "reason": "exceeds remaining token budget", "source": "docs/system/domain.md:1", "tokens": 12}, {"kind": "symbol", "reason": "exceeds remaining token budget", "source": "src/pay.py#pay", "tokens": 1}, {"kind": "symbol", "reason": "exceeds remaining token budget", "source": "tests/test_pay.py#test_pay", "tokens": 2}, {"kind": "test", "reason": "exceeds remaining token budget", "source": "tests/test_pay.py", "tokens": 6}, {"kind": "scope", "reason": "exceeds remaining token budget", "source": "src/pay.py", "tokens": 5}, {"kind": "scope", "reason": "exceeds remaining token budget", "source": "tests/test_pay.py", "tokens": 6}], "overflow": true, "required_tokens": 28, "used_tokens": 16}
+exit 1
+
+CASE-11
+$ python -m forge policy --change 1 --json
+{"blockers": [], "evidence": [], "missing_artifacts": [], "profile": "standard", "profile_source": "default", "required_track": "B", "rules": [{"rule": "TDD remains required", "source": "kernel: implement skill"}, {"rule": "Gate G5 remains required before integration", "source": "kernel: merge gate"}, {"rule": "targeted tests", "source": "profile:standard"}, {"rule": "change review", "source": "profile:standard"}, {"rule": "critical evidence", "source": "profile:standard"}]}
+exit 0
+$ python -m forge policy --change 1 --profile quick --json
+{"blockers": [], "evidence": [], "missing_artifacts": [], "profile": "quick", "profile_source": "cli", "required_track": "B", "rules": [{"rule": "TDD remains required", "source": "kernel: implement skill"}, {"rule": "Gate G5 remains required before integration", "source": "kernel: merge gate"}, {"rule": "focused tests", "source": "profile:quick"}, {"rule": "targeted review", "source": "profile:quick"}, {"rule": "critical evidence", "source": "profile:quick"}]}
+exit 0
+$ python -m forge policy --change 1 --profile standard --json
+{"blockers": [], "evidence": [], "missing_artifacts": [], "profile": "standard", "profile_source": "cli", "required_track": "B", "rules": [{"rule": "TDD remains required", "source": "kernel: implement skill"}, {"rule": "Gate G5 remains required before integration", "source": "kernel: merge gate"}, {"rule": "targeted tests", "source": "profile:standard"}, {"rule": "change review", "source": "profile:standard"}, {"rule": "critical evidence", "source": "profile:standard"}]}
+exit 0
+$ python -m forge policy --change 1 --profile critical --json
+{"blockers": [], "evidence": [], "missing_artifacts": [], "profile": "critical", "profile_source": "cli", "required_track": "B", "rules": [{"rule": "TDD remains required", "source": "kernel: implement skill"}, {"rule": "Gate G5 remains required before integration", "source": "kernel: merge gate"}, {"rule": "targeted and regression tests", "source": "profile:critical"}, {"rule": "independent review", "source": "profile:critical"}, {"rule": "full evidence", "source": "profile:critical"}]}
+exit 0
+
+CASE-12
+$ python -m forge policy --change 1 --profile invalid --json
+{"error": "invalid execution profile 'invalid'; choose quick, standard or critical"}
+exit 2
+
+CASE-13
+$ python -m forge policy --change 1 --json
+{"blockers": ["track C required by risk evidence"], "evidence": [{"path": "migrations/001.sql", "reason": "migration path"}], "missing_artifacts": ["spec/**/*.md", "impact.md", "design.md", "verification.json"], "profile": "standard", "profile_source": "default", "required_track": "C", "rules": [{"rule": "TDD remains required", "source": "kernel: implement skill"}, {"rule": "Gate G5 remains required before integration", "source": "kernel: merge gate"}, {"rule": "targeted tests", "source": "profile:standard"}, {"rule": "change review", "source": "profile:standard"}, {"rule": "critical evidence", "source": "profile:standard"}]}
+exit 1
+$ python -m forge gate analyze:post --change 1
+pass     trace.requirement_task_coverage
+         WARNING changes/0001-demo/tasks.md: task(s) name REQ-pay, which this change's spec delta does not promise
+         fix: harmless if REQ-pay is an existing requirement; otherwise the id is a typo and nothing will discharge it
+         WARNING changes/0001-demo/tasks.md: task(s) name REQ-ui, which this change's spec delta does not promise
+         fix: harmless if REQ-ui is an existing requirement; otherwise the id is a typo and nothing will discharge it
+BLOCK    policy.risk_escalation
+         ERROR changes/0001-demo: track C required by risk evidence; missing: spec/**/*.md, impact.md, design.md, verification.json
+         fix: raise the change track to C and complete its required artifacts
+
+analyze:post is blocked.
+exit 1
+
+CASE-14
+$ python -m forge policy --change 1 --json
+{"blockers": [], "evidence": [], "missing_artifacts": [], "profile": "standard", "profile_source": "default", "required_track": "B", "rules": [{"rule": "TDD remains required", "source": "kernel: implement skill"}, {"rule": "Gate G5 remains required before integration", "source": "kernel: merge gate"}, {"rule": "targeted tests", "source": "profile:standard"}, {"rule": "change review", "source": "profile:standard"}, {"rule": "critical evidence", "source": "profile:standard"}]}
+exit 0
+
+CASE-15
+$ python -m forge policy --change 1 --json
+{"blockers": ["track C required by risk evidence"], "evidence": [{"path": "migrations/001.sql", "reason": "migration path"}, {"path": "private/schema.py", "reason": "configured trigger private/**"}], "missing_artifacts": ["spec/**/*.md", "impact.md", "design.md", "verification.json"], "profile": "standard", "profile_source": "default", "required_track": "C", "rules": [{"rule": "TDD remains required", "source": "kernel: implement skill"}, {"rule": "Gate G5 remains required before integration", "source": "kernel: merge gate"}, {"rule": "targeted tests", "source": "profile:standard"}, {"rule": "change review", "source": "profile:standard"}, {"rule": "critical evidence", "source": "profile:standard"}]}
+exit 1

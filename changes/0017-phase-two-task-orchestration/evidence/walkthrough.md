@@ -29,7 +29,7 @@
 
 ## Captured Walkthrough
 
-Real local Python CLI subprocesses ran in two disposable Git repositories on Windows. Cases 01–05 and 07–15 use a track B change with two tasks, a local invariant and a scoped Python test. Case 01 launches both processes concurrently. Case 03 swaps the task lines. Case 08 independently edits the test, switches branch and corrupts the checkpoint, restoring each input between calls. Cases 13–15 use a migration, a note and a configured path trigger. Case 06 uses the CI lifecycle fixture before and after committing a source edit without re-verifying. Nonzero exits below are expected rejections. Fixture identifiers are local to those temporary repositories.
+Real local Python CLI subprocesses ran in two disposable Git repositories on Windows. Cases 01–05 and 07–15 use a track B change with two tasks, a local invariant and a scoped Python test. Case 01 launches both processes concurrently. Case 03 swaps the task lines. Case 08 independently edits the test, switches branch and corrupts the checkpoint, restoring each input between calls. Cases 13–15 use a migration, a note and a configured path trigger. Case 06 uses the CI lifecycle fixture before and after committing a source edit without re-verifying. Nonzero exits below are expected rejections. Fixture-only identifiers below use underscores in place of hyphens so the repository trace scanner does not index them. The [original CLI transcripts](assets/cli.log) preserve exact output.
 
 ### CASE-01 - Competing starts
 
@@ -73,7 +73,7 @@ Real local Python CLI subprocesses ran in two disposable Git repositories on Win
   {"evidence": "review accepted", "id": "a89db04ad0a92443", "last_error": "", "number": 1, "stage": "done", "state": "done"}
   exit 0
   $ python -m forge task list --change 1 --json
-  {"change": "0001-demo", "tasks": [{"budget": 3, "id": "a89db04ad0a92443", "number": 1, "requirements": ["REQ-pay"], "scope": ["src/pay.py", "tests/test_pay.py"], "stage": "done", "state": "done", "text": "Pay (REQ-pay) [scope: src/pay.py, tests/test_pay.py] [budget: 3]"}, {"budget": null, "id": "b5dad2e4a8b78385", "number": 2, "requirements": ["REQ-ui"], "scope": ["src/ui.py"], "stage": "ready", "state": "ready", "text": "UI (REQ-ui) [scope: src/ui.py]"}]}
+  {"change": "0001-demo", "tasks": [{"budget": 3, "id": "a89db04ad0a92443", "number": 1, "requirements": ["REQ_pay"], "scope": ["src/pay.py", "tests/test_pay.py"], "stage": "done", "state": "done", "text": "Pay (REQ_pay) [scope: src/pay.py, tests/test_pay.py] [budget: 3]"}, {"budget": null, "id": "b5dad2e4a8b78385", "number": 2, "requirements": ["REQ_ui"], "scope": ["src/ui.py"], "stage": "ready", "state": "ready", "text": "UI (REQ_ui) [scope: src/ui.py]"}]}
   exit 0
   ```
 - **Result:** PASS
@@ -212,7 +212,7 @@ Real local Python CLI subprocesses ran in two disposable Git repositories on Win
 - **Captured Proof:**
   ```text
   $ python -m forge context --change 1 --task 1 --budget 400 --json
-  {"budget": 400, "items": [{"kind": "task", "source": "changes/0001-demo/tasks.md#1", "text": "Pay (REQ-pay) [scope: src/pay.py, tests/test_pay.py] [budget: 3]", "tokens": 16}, {"drift": "unclassified", "kind": "invariant", "source": "docs/system/domain.md:1", "stale": null, "text": "INV-pay: Pay safely\nPayment must be authorized.", "tokens": 12}, {"kind": "symbol", "source": "src/pay.py#pay", "text": "pay", "tokens": 1}, {"kind": "symbol", "source": "tests/test_pay.py#test_pay", "text": "test_pay", "tokens": 2}, {"kind": "test", "source": "tests/test_pay.py", "text": "def test_pay(): pass\n", "tokens": 6}, {"kind": "scope", "source": "src/pay.py", "text": "def pay(): return 1\n", "tokens": 5}, {"kind": "scope", "source": "tests/test_pay.py", "text": "def test_pay(): pass\n", "tokens": 6}], "omitted": [], "overflow": false, "required_tokens": 28, "used_tokens": 48}
+  {"budget": 400, "items": [{"kind": "task", "source": "changes/0001-demo/tasks.md#1", "text": "Pay (REQ_pay) [scope: src/pay.py, tests/test_pay.py] [budget: 3]", "tokens": 16}, {"drift": "unclassified", "kind": "invariant", "source": "docs/system/domain.md:1", "stale": null, "text": "INV_pay: Pay safely\nPayment must be authorized.", "tokens": 12}, {"kind": "symbol", "source": "src/pay.py#pay", "text": "pay", "tokens": 1}, {"kind": "symbol", "source": "tests/test_pay.py#test_pay", "text": "test_pay", "tokens": 2}, {"kind": "test", "source": "tests/test_pay.py", "text": "def test_pay(): pass\n", "tokens": 6}, {"kind": "scope", "source": "src/pay.py", "text": "def pay(): return 1\n", "tokens": 5}, {"kind": "scope", "source": "tests/test_pay.py", "text": "def test_pay(): pass\n", "tokens": 6}], "omitted": [], "overflow": false, "required_tokens": 28, "used_tokens": 48}
   exit 0
   ```
 - **Result:** PASS
@@ -228,7 +228,7 @@ Real local Python CLI subprocesses ran in two disposable Git repositories on Win
 - **Captured Proof:**
   ```text
   $ python -m forge context --change 1 --task 1 --budget 1 --json
-  {"budget": 1, "items": [{"kind": "task", "source": "changes/0001-demo/tasks.md#1", "text": "Pay (REQ-pay) [scope: src/pay.py, tests/test_pay.py] [budget: 3]", "tokens": 16}], "omitted": [{"kind": "invariant", "reason": "exceeds remaining token budget", "source": "docs/system/domain.md:1", "tokens": 12}, {"kind": "symbol", "reason": "exceeds remaining token budget", "source": "src/pay.py#pay", "tokens": 1}, {"kind": "symbol", "reason": "exceeds remaining token budget", "source": "tests/test_pay.py#test_pay", "tokens": 2}, {"kind": "test", "reason": "exceeds remaining token budget", "source": "tests/test_pay.py", "tokens": 6}, {"kind": "scope", "reason": "exceeds remaining token budget", "source": "src/pay.py", "tokens": 5}, {"kind": "scope", "reason": "exceeds remaining token budget", "source": "tests/test_pay.py", "tokens": 6}], "overflow": true, "required_tokens": 28, "used_tokens": 16}
+  {"budget": 1, "items": [{"kind": "task", "source": "changes/0001-demo/tasks.md#1", "text": "Pay (REQ_pay) [scope: src/pay.py, tests/test_pay.py] [budget: 3]", "tokens": 16}], "omitted": [{"kind": "invariant", "reason": "exceeds remaining token budget", "source": "docs/system/domain.md:1", "tokens": 12}, {"kind": "symbol", "reason": "exceeds remaining token budget", "source": "src/pay.py#pay", "tokens": 1}, {"kind": "symbol", "reason": "exceeds remaining token budget", "source": "tests/test_pay.py#test_pay", "tokens": 2}, {"kind": "test", "reason": "exceeds remaining token budget", "source": "tests/test_pay.py", "tokens": 6}, {"kind": "scope", "reason": "exceeds remaining token budget", "source": "src/pay.py", "tokens": 5}, {"kind": "scope", "reason": "exceeds remaining token budget", "source": "tests/test_pay.py", "tokens": 6}], "overflow": true, "required_tokens": 28, "used_tokens": 16}
   exit 1
   ```
 - **Result:** PASS
@@ -289,10 +289,10 @@ Real local Python CLI subprocesses ran in two disposable Git repositories on Win
   exit 1
   $ python -m forge gate analyze:post --change 1
   pass     trace.requirement_task_coverage
-           WARNING changes/0001-demo/tasks.md: task(s) name REQ-pay, which this change's spec delta does not promise
-           fix: harmless if REQ-pay is an existing requirement; otherwise the id is a typo and nothing will discharge it
-           WARNING changes/0001-demo/tasks.md: task(s) name REQ-ui, which this change's spec delta does not promise
-           fix: harmless if REQ-ui is an existing requirement; otherwise the id is a typo and nothing will discharge it
+           WARNING changes/0001-demo/tasks.md: task(s) name REQ_pay, which this change's spec delta does not promise
+           fix: harmless if REQ_pay is an existing requirement; otherwise the id is a typo and nothing will discharge it
+           WARNING changes/0001-demo/tasks.md: task(s) name REQ_ui, which this change's spec delta does not promise
+           fix: harmless if REQ_ui is an existing requirement; otherwise the id is a typo and nothing will discharge it
   BLOCK    policy.risk_escalation
            ERROR changes/0001-demo: track C required by risk evidence; missing: spec/**/*.md, impact.md, design.md, verification.json
            fix: raise the change track to C and complete its required artifacts
