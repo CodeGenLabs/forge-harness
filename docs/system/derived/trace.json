@@ -188,9 +188,7 @@
           "src/forge/verify.py:470"
         ],
         "candidate": false,
-        "changes": [
-          "0017-phase-two-task-orchestration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/pitfalls.md:99",
         "evidence": [
           "test:tests/test_lifecycle.py::test_verify_finishes_build_before_starting_tests"
@@ -372,9 +370,7 @@
           "src/forge/validate.py:253"
         ],
         "candidate": false,
-        "changes": [
-          "0017-phase-two-task-orchestration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/pitfalls.md:81",
         "evidence": [
           "test:tests/test_lifecycle.py::test_archive_refuses_bare_placeholder_even_with_force"
@@ -546,9 +542,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0017-phase-two-task-orchestration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:379",
         "evidence": [],
         "governed_by": [],
@@ -734,9 +728,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0017-phase-two-task-orchestration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:335",
         "evidence": [],
         "governed_by": [],
@@ -840,9 +832,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0017-phase-two-task-orchestration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:392",
         "evidence": [],
         "governed_by": [],
@@ -993,9 +983,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0017-phase-two-task-orchestration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:366",
         "evidence": [],
         "governed_by": [],
@@ -1023,9 +1011,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0017-phase-two-task-orchestration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:353",
         "evidence": [],
         "governed_by": [],
@@ -1051,9 +1037,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0017-phase-two-task-orchestration"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:317",
         "evidence": [],
         "governed_by": [],
@@ -1296,7 +1280,7 @@
       "tests_total": 894
     }
   },
-  "generated_from_commit": "abad13e471cfd071dbf9eb3ad249293b9ac96aa7",
+  "generated_from_commit": "2e3c91ba28b31f56c065647259a6402b090aaa35",
   "generator": "forge sync derived",
   "tool": "forge"
 }
