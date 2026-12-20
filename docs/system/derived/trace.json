@@ -549,14 +549,14 @@
         "changes": [
           "0017-phase-two-task-orchestration"
         ],
-        "defined_in": "changes/0017-phase-two-task-orchestration/spec/workflow/spec.md:65",
+        "defined_in": "docs/system/specs/workflow/spec.md:379",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-execution-profile",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -737,14 +737,14 @@
         "changes": [
           "0017-phase-two-task-orchestration"
         ],
-        "defined_in": "changes/0017-phase-two-task-orchestration/spec/workflow/spec.md:21",
+        "defined_in": "docs/system/specs/workflow/spec.md:335",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-next-action",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -843,14 +843,14 @@
         "changes": [
           "0017-phase-two-task-orchestration"
         ],
-        "defined_in": "changes/0017-phase-two-task-orchestration/spec/workflow/spec.md:78",
+        "defined_in": "docs/system/specs/workflow/spec.md:392",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-risk-escalation",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -996,14 +996,14 @@
         "changes": [
           "0017-phase-two-task-orchestration"
         ],
-        "defined_in": "changes/0017-phase-two-task-orchestration/spec/workflow/spec.md:52",
+        "defined_in": "docs/system/specs/workflow/spec.md:366",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-task-context",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -1026,14 +1026,14 @@
         "changes": [
           "0017-phase-two-task-orchestration"
         ],
-        "defined_in": "changes/0017-phase-two-task-orchestration/spec/workflow/spec.md:39",
+        "defined_in": "docs/system/specs/workflow/spec.md:353",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-task-resume",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -1054,14 +1054,14 @@
         "changes": [
           "0017-phase-two-task-orchestration"
         ],
-        "defined_in": "changes/0017-phase-two-task-orchestration/spec/workflow/spec.md:3",
+        "defined_in": "docs/system/specs/workflow/spec.md:317",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-task-state",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -1296,7 +1296,7 @@
       "tests_total": 894
     }
   },
-  "generated_from_commit": "640a275d8eae5340b4760e0f8852ab552466bbdb",
+  "generated_from_commit": "abad13e471cfd071dbf9eb3ad249293b9ac96aa7",
   "generator": "forge sync derived",
   "tool": "forge"
 }
