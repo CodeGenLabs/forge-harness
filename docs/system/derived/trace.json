@@ -182,7 +182,7 @@
           "src/forge/verify.py"
         ],
         "anchors": [
-          "src/forge/verify.py#verify@8fa54a0ea1"
+          "src/forge/verify.py#verify@becd193ed8"
         ],
         "back_references": [
           "src/forge/verify.py:470"
@@ -709,14 +709,14 @@
         "changes": [
           "0018-phase-three-quality"
         ],
-        "defined_in": "changes/0018-phase-three-quality/spec/workflow/spec.md:70",
+        "defined_in": "docs/system/specs/workflow/spec.md:477",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-incremental-tests",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -866,14 +866,14 @@
         "changes": [
           "0018-phase-three-quality"
         ],
-        "defined_in": "changes/0018-phase-three-quality/spec/workflow/spec.md:52",
+        "defined_in": "docs/system/specs/workflow/spec.md:459",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-quality-matrix",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -1045,14 +1045,14 @@
         "changes": [
           "0018-phase-three-quality"
         ],
-        "defined_in": "changes/0018-phase-three-quality/spec/workflow/spec.md:21",
+        "defined_in": "docs/system/specs/workflow/spec.md:428",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-spec-review",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -1073,14 +1073,14 @@
         "changes": [
           "0018-phase-three-quality"
         ],
-        "defined_in": "changes/0018-phase-three-quality/spec/workflow/spec.md:88",
+        "defined_in": "docs/system/specs/workflow/spec.md:495",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-store-health",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -1180,14 +1180,14 @@
         "changes": [
           "0018-phase-three-quality"
         ],
-        "defined_in": "changes/0018-phase-three-quality/spec/workflow/spec.md:3",
+        "defined_in": "docs/system/specs/workflow/spec.md:410",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-tdd-proof",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -1210,14 +1210,14 @@
         "changes": [
           "0018-phase-three-quality"
         ],
-        "defined_in": "changes/0018-phase-three-quality/spec/workflow/spec.md:34",
+        "defined_in": "docs/system/specs/workflow/spec.md:441",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-technical-review",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -1452,7 +1452,7 @@
       "tests_total": 914
     }
   },
-  "generated_from_commit": "a3f344c2bfcaa9e7a18d6739df904233b947ed49",
+  "generated_from_commit": "becd193ed8cba10a780bdc164f402abef43d106a",
   "generator": "forge sync derived",
   "tool": "forge"
 }
