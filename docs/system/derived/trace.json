@@ -188,9 +188,7 @@
           "src/forge/verify.py:470"
         ],
         "candidate": false,
-        "changes": [
-          "0018-phase-three-quality"
-        ],
+        "changes": [],
         "defined_in": "docs/system/pitfalls.md:99",
         "evidence": [
           "test:tests/test_lifecycle.py::test_verify_finishes_build_before_starting_tests"
@@ -706,9 +704,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0018-phase-three-quality"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:477",
         "evidence": [],
         "governed_by": [],
@@ -863,9 +859,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0018-phase-three-quality"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:459",
         "evidence": [],
         "governed_by": [],
@@ -1042,9 +1036,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0018-phase-three-quality"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:428",
         "evidence": [],
         "governed_by": [],
@@ -1070,9 +1062,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0018-phase-three-quality"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:495",
         "evidence": [],
         "governed_by": [],
@@ -1177,9 +1167,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0018-phase-three-quality"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:410",
         "evidence": [],
         "governed_by": [],
@@ -1207,9 +1195,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0018-phase-three-quality"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:441",
         "evidence": [],
         "governed_by": [],
@@ -1452,7 +1438,7 @@
       "tests_total": 914
     }
   },
-  "generated_from_commit": "becd193ed8cba10a780bdc164f402abef43d106a",
+  "generated_from_commit": "f9dab77921a3b0520f07500e06d3d22ace27207f",
   "generator": "forge sync derived",
   "tool": "forge"
 }
