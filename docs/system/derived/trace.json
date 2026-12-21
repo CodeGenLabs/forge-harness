@@ -182,13 +182,15 @@
           "src/forge/verify.py"
         ],
         "anchors": [
-          "src/forge/verify.py#verify@d9eceac911"
+          "src/forge/verify.py#verify@0e7eed20ff"
         ],
         "back_references": [
-          "src/forge/verify.py:470"
+          "src/forge/verify.py:484"
         ],
         "candidate": false,
-        "changes": [],
+        "changes": [
+          "0020-measure-verification-debt-skips-and-rule-conformance"
+        ],
         "defined_in": "docs/system/pitfalls.md:99",
         "evidence": [
           "test:tests/test_lifecycle.py::test_verify_finishes_build_before_starting_tests"
@@ -467,6 +469,33 @@
         ],
         "title": "Exercise the real CLI from change creation through archive preview"
       },
+      "REQ-claim-rules": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0020-measure-verification-debt-skips-and-rule-conformance"
+        ],
+        "defined_in": "changes/0020-measure-verification-debt-skips-and-rule-conformance/spec/workflow/spec.md:29",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-claim-rules",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_measure.py::test_conformance_uses_comments_and_real_calls",
+          "tests/test_measure.py::test_staged_rule_removal_and_nested_calls_cannot_pass"
+        ],
+        "title": "Enforce declarative claim rules"
+      },
       "REQ-controlled-workers": {
         "anchor_paths": [],
         "anchors": [],
@@ -493,6 +522,32 @@
           "tests/test_workers.py::test_worker_may_not_commit_on_an_attached_branch"
         ],
         "title": "Require explicit host and user opt-in, isolate workers and stop on failure, scope violations, conflicts or base drift"
+      },
+      "REQ-debt-delta": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0020-measure-verification-debt-skips-and-rule-conformance"
+        ],
+        "defined_in": "changes/0020-measure-verification-debt-skips-and-rule-conformance/spec/workflow/spec.md:3",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-debt-delta",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_measure.py::test_change_debt_is_relative_and_tracks_uncommitted_comments"
+        ],
+        "title": "Measure new debt"
       },
       "REQ-drift-changed-only": {
         "anchor_paths": [],
@@ -1157,6 +1212,34 @@
         ],
         "title": "Forge router supports batch preparation and single decision gate"
       },
+      "REQ-skip-delta": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0020-measure-verification-debt-skips-and-rule-conformance"
+        ],
+        "defined_in": "changes/0020-measure-verification-debt-skips-and-rule-conformance/spec/workflow/spec.md:14",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-skip-delta",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_measure.py::test_deleting_or_expanding_baseline_cannot_hide_regression",
+          "tests/test_measure.py::test_only_new_command_result_counts",
+          "tests/test_measure.py::test_skip_identity_not_count"
+        ],
+        "title": "Detect newly skipped tests"
+      },
       "REQ-spec-review": {
         "anchor_paths": [],
         "anchors": [],
@@ -1585,13 +1668,13 @@
       "claims": 10,
       "dangling_references": [],
       "decisions": 1,
-      "ids_indexed": 59,
+      "ids_indexed": 62,
       "invariants_without_tests": [],
-      "tests_tagged": 132,
-      "tests_total": 929
+      "tests_tagged": 138,
+      "tests_total": 935
     }
   },
-  "generated_from_commit": "6ad10ce97ea8b3b19ea0b2c7bf5a21135668fa92",
+  "generated_from_commit": "75bf29ace2c0b39e3d73bbbeff42ba57e4ada3aa",
   "generator": "forge sync derived",
   "tool": "forge"
 }

@@ -17,11 +17,18 @@
         "tests/test_ci_lifecycle.py::test_lifecycle_rejects_the_wrong_blocker_and_logs_it",
         "tests/test_ci_lifecycle.py::test_lifecycle_runs_and_saves_a_log_in_each_matrix_cell"
       ],
+      "REQ-claim-rules": [
+        "tests/test_measure.py::test_conformance_uses_comments_and_real_calls",
+        "tests/test_measure.py::test_staged_rule_removal_and_nested_calls_cannot_pass"
+      ],
       "REQ-controlled-workers": [
         "tests/test_workers.py::test_changed_base_refuses_integration",
         "tests/test_workers.py::test_failure_preserves_worker",
         "tests/test_workers.py::test_opt_in_and_isolated_integration",
         "tests/test_workers.py::test_worker_may_not_commit_on_an_attached_branch"
+      ],
+      "REQ-debt-delta": [
+        "tests/test_measure.py::test_change_debt_is_relative_and_tracks_uncommitted_comments"
       ],
       "REQ-drift-changed-only": [
         "tests/test_anchor_store.py::test_the_filter_keeps_claims_anchoring_a_changed_file"
@@ -139,6 +146,11 @@
       ],
       "REQ-skill-router-batch": [
         "tests/test_skills.py::test_forge_router_batch_preparation_section"
+      ],
+      "REQ-skip-delta": [
+        "tests/test_measure.py::test_deleting_or_expanding_baseline_cannot_hide_regression",
+        "tests/test_measure.py::test_only_new_command_result_counts",
+        "tests/test_measure.py::test_skip_identity_not_count"
       ],
       "REQ-spec-review": [
         "tests/test_reviews.py::test_missing_scenario_cannot_be_approved",
@@ -3657,6 +3669,54 @@
         ],
         "untagged": 36
       },
+      "tests/test_measure.py": {
+        "language": "python",
+        "tests": [
+          {
+            "covers": [
+              "REQ-debt-delta"
+            ],
+            "line": 8,
+            "name": "test_change_debt_is_relative_and_tracks_uncommitted_comments"
+          },
+          {
+            "covers": [
+              "REQ-skip-delta"
+            ],
+            "line": 24,
+            "name": "test_skip_identity_not_count"
+          },
+          {
+            "covers": [
+              "REQ-skip-delta"
+            ],
+            "line": 38,
+            "name": "test_only_new_command_result_counts"
+          },
+          {
+            "covers": [
+              "REQ-claim-rules"
+            ],
+            "line": 52,
+            "name": "test_conformance_uses_comments_and_real_calls"
+          },
+          {
+            "covers": [
+              "REQ-skip-delta"
+            ],
+            "line": 75,
+            "name": "test_deleting_or_expanding_baseline_cannot_hide_regression"
+          },
+          {
+            "covers": [
+              "REQ-claim-rules"
+            ],
+            "line": 86,
+            "name": "test_staged_rule_removal_and_nested_calls_cannot_pass"
+          }
+        ],
+        "untagged": 0
+      },
       "tests/test_next_action.py": {
         "language": "python",
         "tests": [
@@ -5432,10 +5492,10 @@
         "untagged": 0
       }
     },
-    "tagged_tests": 132,
-    "total_tests": 929
+    "tagged_tests": 138,
+    "total_tests": 935
   },
-  "generated_from_commit": "7114b9ec751acd46bfb1a6b43aadc35c64f28432",
+  "generated_from_commit": "75bf29ace2c0b39e3d73bbbeff42ba57e4ada3aa",
   "generator": "forge sync derived",
   "tool": "forge"
 }

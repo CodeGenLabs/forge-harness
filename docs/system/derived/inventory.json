@@ -6,21 +6,25 @@
         "files": 4,
         "lines": 896
       },
+      "json": {
+        "files": 1,
+        "lines": 13
+      },
       "markdown": {
-        "files": 194,
-        "lines": 19536
+        "files": 202,
+        "lines": 19817
       },
       "other": {
-        "files": 11,
-        "lines": 3519
+        "files": 12,
+        "lines": 4314
       },
       "powershell": {
         "files": 1,
         "lines": 118
       },
       "python": {
-        "files": 94,
-        "lines": 31657
+        "files": 96,
+        "lines": 31937
       },
       "script": {
         "files": 1,
@@ -39,15 +43,15 @@
         "lines": 9546
       },
       "yaml": {
-        "files": 19,
-        "lines": 420
+        "files": 21,
+        "lines": 428
       }
     },
     "entry_points": [
       "src/forge/cli.py"
     ],
-    "files_considered": 328,
-    "files_tracked": 328,
+    "files_considered": 342,
+    "files_tracked": 342,
     "stack": {
       "python": {
         "lockfile": null,
@@ -128,6 +132,7 @@
       "tests/test_ledger.py",
       "tests/test_lifecycle.py",
       "tests/test_lifecycle_repairs.py",
+      "tests/test_measure.py",
       "tests/test_next_action.py",
       "tests/test_perturbations.py",
       "tests/test_phase_one.py",
@@ -152,7 +157,7 @@
       "tools/pressure_test.py"
     ]
   },
-  "generated_from_commit": "6ad10ce97ea8b3b19ea0b2c7bf5a21135668fa92",
+  "generated_from_commit": "75bf29ace2c0b39e3d73bbbeff42ba57e4ada3aa",
   "generator": "forge sync derived",
   "tool": "forge"
 }

@@ -1,0 +1,110 @@
+{
+  "advisory_pending": [],
+  "base": "3e5c6e084241097b8c08544abcbfcab5625a5e23",
+  "blocking_pending": [],
+  "change": "0020-measure-verification-debt-skips-and-rule-conformance",
+  "commit": "75bf29ace2c0b39e3d73bbbeff42ba57e4ada3aa",
+  "failing": [],
+  "format_version": 1,
+  "gates": {
+    "build": {
+      "reason": "`commands.build: none` - this project has no build step",
+      "status": "skipped"
+    },
+    "claim_evidence": {
+      "enforced_claims": 0,
+      "failing": [],
+      "status": "pass"
+    },
+    "claim_touch": {
+      "status": "pass",
+      "unaccounted": []
+    },
+    "debt": {
+      "base": "3e5c6e084241097b8c08544abcbfcab5625a5e23",
+      "introduced": [],
+      "ledger": "docs/system/DEBT.md",
+      "python_files_checked": 5,
+      "status": "pass"
+    },
+    "derived_fresh": {
+      "commits_behind": 0,
+      "dirty": [],
+      "status": "pass"
+    },
+    "drift": {
+      "claims": [],
+      "open": [],
+      "reason": "every claim this change touches is either fresh or has a recorded verdict",
+      "status": "pass"
+    },
+    "functional_evidence": {
+      "mode": "captured",
+      "status": "pass"
+    },
+    "input_freshness": {
+      "status": "pass"
+    },
+    "lint": {
+      "reason": "`commands.lint: none` - this project has no lint step",
+      "status": "skipped"
+    },
+    "no_new_skips": {
+      "baseline": ".forge/skip-baseline.json",
+      "baseline_skips": 7,
+      "new_skips": [],
+      "skipped_count": 7,
+      "status": "pass",
+      "total": 1099
+    },
+    "requirement_cover": {
+      "discharged": 3,
+      "requirements": 3,
+      "status": "pass",
+      "undischarged": []
+    },
+    "tests": {
+      "cmd": "{python} scripts/test_runner.py --all -n auto",
+      "duration_ms": 449331,
+      "exit": 0,
+      "junit": {
+        "skipped": [
+          "tests.test_perturbations::test_neutral_perturbations_are_actually_neutral[go-double_indent]",
+          "tests.test_perturbations::test_neutral_perturbations_are_actually_neutral[go-swap_quotes]",
+          "tests.test_perturbations::test_neutral_perturbations_are_actually_neutral[python-double_indent]",
+          "tests.test_perturbations::test_neutral_perturbations_are_actually_neutral[python-rewrite_comments]",
+          "tests.test_perturbations::test_neutral_perturbations_are_actually_neutral[python-swap_quotes]",
+          "tests.test_perturbations::test_neutral_perturbations_are_actually_neutral[typescript-double_indent]",
+          "tests.test_perturbations::test_neutral_perturbations_are_actually_neutral[typescript-swap_quotes]"
+        ],
+        "total": 1099
+      },
+      "status": "pass"
+    },
+    "typecheck": {
+      "reason": "`commands.typecheck: none` - this project has no typecheck step",
+      "status": "skipped"
+    },
+    "ui": {
+      "reason": "`commands.ui: none` - this project has no ui step",
+      "status": "skipped"
+    }
+  },
+  "inputs": {
+    "head": "e47e2b74f9399e612691a77eacce9c8d5bd42d71caf8cac7bef405aa64b90bc1",
+    "index": "a1d57ec84cac5e8761198ace9f234406f2595b66feab49e284c41791147422fe",
+    "workspace": "6218207330fbfc2ea8f65ae4dbf3023a3039041abb1f255ce6b7ff0375e21314"
+  },
+  "mode": "full",
+  "pending": [],
+  "policy_error": null,
+  "skipped": [
+    "build",
+    "lint",
+    "typecheck",
+    "ui"
+  ],
+  "unproven": [],
+  "verdict": "pass",
+  "waived": []
+}
