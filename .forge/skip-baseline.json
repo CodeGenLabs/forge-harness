@@ -1,13 +1,5 @@
 {
-  "total": 1093,
-  "skipped": [
-    "tests.test_perturbations::test_neutral_perturbations_are_actually_neutral[go-double_indent]",
-    "tests.test_perturbations::test_neutral_perturbations_are_actually_neutral[go-swap_quotes]",
-    "tests.test_perturbations::test_neutral_perturbations_are_actually_neutral[python-double_indent]",
-    "tests.test_perturbations::test_neutral_perturbations_are_actually_neutral[python-rewrite_comments]",
-    "tests.test_perturbations::test_neutral_perturbations_are_actually_neutral[python-swap_quotes]",
-    "tests.test_perturbations::test_neutral_perturbations_are_actually_neutral[typescript-double_indent]",
-    "tests.test_perturbations::test_neutral_perturbations_are_actually_neutral[typescript-swap_quotes]"
-  ],
-  "revision": "3e5c6e084241097b8c08544abcbfcab5625a5e23"
+  "total": 1107,
+  "skipped": [],
+  "revision": "50b62c5c40e8d51c396b52bfe88d1935c76a2cef"
 }
