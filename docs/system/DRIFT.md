@@ -168,5 +168,44 @@ proposed_reasoning: The body changed and the signature did not. Often harmless; 
 status: resolved
 verdict: confirmed
 resolved: '2026-12-21'
-evidence: Delegated review at 0e7eed20ff. The new source rule and test_verify_finishes_build_before_starting_tests both confirm the original order.
+evidence: Delegated review at 0e7eed20ff. The new source rule and test_verify_finishes_build_before_starting_tests
+  both confirm the original order.
+```
+
+## D-010 - PIT-regex-across-newlines stale
+
+```drift
+claim: PIT-regex-across-newlines
+detected: '2026-12-21'
+detected_by: forge drift
+signal: stale
+anchors_changed:
+- src/forge/impact.py@1611053ed7 (stale)
+proposed_verdict: V1
+proposed_reasoning: The signature changed, so the code this claim describes is not in the
+  shape a human confirmed. Proposed V1 because that is the only reading the fingerprint supports
+  on its own; the other three are judgements.
+status: resolved
+verdict: confirmed
+resolved: '2026-12-21'
+evidence: re-confirmed at bcdf16c934; anchors restamped, prose unchanged
+```
+
+## D-011 - PIT-markdown-bullet-is-not-a-diff stale
+
+```drift
+claim: PIT-markdown-bullet-is-not-a-diff
+detected: '2026-12-21'
+detected_by: forge drift
+signal: stale
+anchors_changed:
+- src/forge/spec.py@60d0693e5b (stale)
+proposed_verdict: V1
+proposed_reasoning: The signature changed, so the code this claim describes is not in the
+  shape a human confirmed. Proposed V1 because that is the only reading the fingerprint supports
+  on its own; the other three are judgements.
+status: resolved
+verdict: confirmed
+resolved: '2026-12-21'
+evidence: re-confirmed at bcdf16c934; anchors restamped, prose unchanged
 ```

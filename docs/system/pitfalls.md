@@ -24,10 +24,10 @@ evidence-from: two corrections recorded in SYSTEM_KNOWLEDGE.md section 2.3.
 kind:     pitfall
 status:   asserted
 truth-source: decision
-anchors:  ["src/forge/impact.py@1611053ed7"]
+anchors:  ["src/forge/impact.py@bcdf16c934"]
 evidence:
   - test: tests/test_impact.py::test_the_reason_never_swallows_the_next_line
-reviewed: 2026-10-14
+reviewed: 2026-12-21
 ```
 
 Using `\s*` between a captured id and its trailing text swallows the
@@ -41,10 +41,10 @@ evidence-from: the bug found by the claim-touch reason test.
 kind:     pitfall
 status:   asserted
 truth-source: decision
-anchors:  ["src/forge/spec.py@60d0693e5b"]
+anchors:  ["src/forge/spec.py@bcdf16c934"]
 evidence:
   - test: tests/test_spec.py::test_markdown_bullets_are_not_diff_markers
-reviewed: 2026-11-24
+reviewed: 2026-12-21
 ```
 
 Every scenario line in the spec delta grammar is a `- ` bullet, so keying a
