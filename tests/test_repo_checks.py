@@ -42,3 +42,12 @@ def test_diagnostics_reject_invalid_source(tmp_path, gate, diagnostic):
                             stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
     assert result.returncode == 1
     assert diagnostic.encode() in result.stdout, result.stdout
+
+# @covers REQ-release-consistency
+def test_release_versions_agree():
+    import tomllib
+    from forge import __version__
+
+    project = tomllib.loads((ROOT / "pyproject.toml").read_text(encoding="utf8"))["project"]
+    config = yaml.safe_load((ROOT / ".forge/config.yaml").read_text(encoding="utf8"))
+    assert project["version"] == __version__ == config["kernel_version"]
