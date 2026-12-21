@@ -68,6 +68,31 @@ func Render(name string) string {
 """
 
 
+# Single-line strings and real comments make all three edits applicable,
+# except that single quotes in Go denote a rune rather than a string.
+EDITABLE = {
+    "a.ts": b'// greeting\nfunction greet() {\n  return "hello";\n}\n',
+    "a.py": b'# greeting\ndef greet():\n    return "hello"\n',
+    "m.go": b'package m\n// greeting\nfunc Greet() string {\n\treturn "hello"\n}\n',
+}
+
+
+# @covers REQ-neutral-matrix
+@pytest.mark.parametrize(("path", "source"), [
+    ("a.ts", TS_WITH_TEMPLATE),
+    ("a.py", PY_WITH_DOCSTRING),
+    ("m.go", GO_WITH_RAW_STRING),
+], ids=["typescript", "python", "go"])
+def test_protected_samples_decline_unsafe_edits(path, source):
+    original = source.encode("utf-8")
+    assert NEUTRAL_PERTURBATIONS["double_indent"](original, path) is None
+    assert NEUTRAL_PERTURBATIONS["swap_quotes"](original, path) is None
+    if path == "a.py":
+        # A docstring is not a comment.
+        assert NEUTRAL_PERTURBATIONS["rewrite_comments"](original, path) is None
+
+
+# @covers REQ-neutral-matrix
 @pytest.mark.parametrize("label", sorted(NEUTRAL_PERTURBATIONS))
 @pytest.mark.parametrize(
     ("path", "source"),
@@ -80,9 +105,16 @@ func Render(name string) string {
 )
 def test_neutral_perturbations_are_actually_neutral(label, path, source):
     original = source.encode("utf-8")
-    perturbed = NEUTRAL_PERTURBATIONS[label](original, path)
-    if perturbed is None or perturbed == original:
-        pytest.skip(f"{label} does not apply to {path}")
+    transform = NEUTRAL_PERTURBATIONS[label]
+    if label in {"double_indent", "swap_quotes"} or (
+        label == "rewrite_comments" and path == "a.py"
+    ):
+        original = EDITABLE[path]
+    perturbed = transform(original, path)
+    if label == "swap_quotes" and path == "m.go":
+        assert perturbed is None
+        return
+    assert perturbed is not None and perturbed != original
 
     before, coarse_before = fingerprint_source(original, path)
     after, coarse_after = fingerprint_source(perturbed, path)
