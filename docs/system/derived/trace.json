@@ -1088,14 +1088,14 @@
         "changes": [
           "0023-release-forge-harness-0-5-0"
         ],
-        "defined_in": "changes/0023-release-forge-harness-0-5-0/spec/workflow/spec.md:3",
+        "defined_in": "docs/system/specs/workflow/spec.md:674",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-release-consistency",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -1789,7 +1789,7 @@
       "tests_total": 941
     }
   },
-  "generated_from_commit": "9b6c240004523d8b565721bfa4a9202102b21209",
+  "generated_from_commit": "a5d756a80d2355b1bb4c75b98dcbc21391cf207f",
   "generator": "forge sync derived",
   "tool": "forge"
 }
