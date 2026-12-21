@@ -11,20 +11,20 @@
         "lines": 13
       },
       "markdown": {
-        "files": 202,
-        "lines": 19858
+        "files": 209,
+        "lines": 20006
       },
       "other": {
-        "files": 12,
-        "lines": 4314
+        "files": 14,
+        "lines": 4921
       },
       "powershell": {
         "files": 1,
         "lines": 118
       },
       "python": {
-        "files": 96,
-        "lines": 31937
+        "files": 98,
+        "lines": 32088
       },
       "script": {
         "files": 1,
@@ -34,24 +34,28 @@
         "files": 1,
         "lines": 112
       },
+      "text": {
+        "files": 3,
+        "lines": 17
+      },
       "toml": {
         "files": 1,
-        "lines": 58
+        "lines": 62
       },
       "typescript": {
         "files": 2,
         "lines": 9546
       },
       "yaml": {
-        "files": 21,
-        "lines": 428
+        "files": 22,
+        "lines": 434
       }
     },
     "entry_points": [
       "src/forge/cli.py"
     ],
-    "files_considered": 342,
-    "files_tracked": 342,
+    "files_considered": 357,
+    "files_tracked": 357,
     "stack": {
       "python": {
         "lockfile": null,
@@ -140,6 +144,7 @@
       "tests/test_pressure.py",
       "tests/test_quality.py",
       "tests/test_reconcile.py",
+      "tests/test_repo_checks.py",
       "tests/test_report.py",
       "tests/test_reviews.py",
       "tests/test_scaffold.py",
@@ -157,7 +162,7 @@
       "tools/pressure_test.py"
     ]
   },
-  "generated_from_commit": "b4198eb5f77702b32a315bc28299fe2594fa8de0",
+  "generated_from_commit": "9215755d286c562f62c49a10e92737c44aceb6d8",
   "generator": "forge sync derived",
   "tool": "forge"
 }

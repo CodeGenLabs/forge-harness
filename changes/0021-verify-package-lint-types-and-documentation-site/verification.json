@@ -1,0 +1,113 @@
+{
+  "advisory_pending": [],
+  "base": "4a3c703d331cefaaa5c05c7314dd92954c787562",
+  "blocking_pending": [],
+  "change": "0021-verify-package-lint-types-and-documentation-site",
+  "commit": "9215755d286c562f62c49a10e92737c44aceb6d8",
+  "failing": [],
+  "format_version": 1,
+  "gates": {
+    "build": {
+      "cmd": "{python} scripts/repo_checks.py wheel",
+      "duration_ms": 3546,
+      "exit": 0,
+      "status": "pass"
+    },
+    "claim_evidence": {
+      "enforced_claims": 0,
+      "failing": [],
+      "status": "pass"
+    },
+    "claim_touch": {
+      "status": "pass",
+      "unaccounted": []
+    },
+    "debt": {
+      "base": "4a3c703d331cefaaa5c05c7314dd92954c787562",
+      "introduced": [],
+      "ledger": "docs/system/DEBT.md",
+      "python_files_checked": 33,
+      "status": "pass"
+    },
+    "derived_fresh": {
+      "commits_behind": 6,
+      "dirty": [],
+      "status": "pass"
+    },
+    "drift": {
+      "claims": [],
+      "open": [],
+      "reason": "every claim this change touches is either fresh or has a recorded verdict",
+      "status": "pass"
+    },
+    "functional_evidence": {
+      "mode": "captured",
+      "status": "pass"
+    },
+    "input_freshness": {
+      "status": "pass"
+    },
+    "lint": {
+      "cmd": "{python} -m ruff check --select E4,E7,E9,F src scripts tools tests",
+      "duration_ms": 153,
+      "exit": 0,
+      "status": "pass"
+    },
+    "no_new_skips": {
+      "baseline": ".forge/skip-baseline.json",
+      "baseline_skips": 7,
+      "new_skips": [],
+      "skipped_count": 7,
+      "status": "pass",
+      "total": 1104
+    },
+    "requirement_cover": {
+      "discharged": 3,
+      "requirements": 3,
+      "status": "pass",
+      "undischarged": []
+    },
+    "tests": {
+      "cmd": "{python} scripts/test_runner.py --all -n auto",
+      "duration_ms": 433645,
+      "exit": 0,
+      "junit": {
+        "skipped": [
+          "tests.test_perturbations::test_neutral_perturbations_are_actually_neutral[go-double_indent]",
+          "tests.test_perturbations::test_neutral_perturbations_are_actually_neutral[go-swap_quotes]",
+          "tests.test_perturbations::test_neutral_perturbations_are_actually_neutral[python-double_indent]",
+          "tests.test_perturbations::test_neutral_perturbations_are_actually_neutral[python-rewrite_comments]",
+          "tests.test_perturbations::test_neutral_perturbations_are_actually_neutral[python-swap_quotes]",
+          "tests.test_perturbations::test_neutral_perturbations_are_actually_neutral[typescript-double_indent]",
+          "tests.test_perturbations::test_neutral_perturbations_are_actually_neutral[typescript-swap_quotes]"
+        ],
+        "total": 1104
+      },
+      "status": "pass"
+    },
+    "typecheck": {
+      "cmd": "{python} -m ty check src scripts tools",
+      "duration_ms": 233,
+      "exit": 0,
+      "status": "pass"
+    },
+    "ui": {
+      "cmd": "{python} scripts/repo_checks.py site",
+      "duration_ms": 2115,
+      "exit": 0,
+      "status": "pass"
+    }
+  },
+  "inputs": {
+    "head": "4d9759c84e49116b014eeeebb8cb2712f8fd77449c803d49cde7345df2a8f445",
+    "index": "d7ded556218b0ac1fd28f46cb93a38b91391f6baf97f2ad2ed4d51d22bf5178b",
+    "workspace": "71b1d2d403f1ba678e28f0fb3f861ef3df1c8c5ca4fac5f563654f18c0d45188"
+  },
+  "mode": "full",
+  "pending": [],
+  "policy_error": null,
+  "skipped": [],
+  "unproven": [],
+  "verdict": "pass",
+  "waived": []
+}

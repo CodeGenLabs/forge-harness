@@ -122,6 +122,15 @@
         "tests/test_quality.py::test_links_do_not_prove_execution_or_impose_new_default",
         "tests/test_quality.py::test_quality_commands"
       ],
+      "REQ-repo-site": [
+        "tests/test_repo_checks.py::test_missing_navigation_fails"
+      ],
+      "REQ-repo-static": [
+        "tests/test_repo_checks.py::test_diagnostics_reject_invalid_source"
+      ],
+      "REQ-repo-wheel": [
+        "tests/test_repo_checks.py::test_missing_skills_fail"
+      ],
       "REQ-risk-escalation": [
         "tests/test_policy.py::test_policy_escalates_for_custom_trigger",
         "tests/test_policy.py::test_real_change_escalates_and_gate_blocks"
@@ -1335,35 +1344,35 @@
             "covers": [
               "REQ-task-context"
             ],
-            "line": 9,
+            "line": 8,
             "name": "test_context_includes_selected_task_and_reports_budget_overflow"
           },
           {
             "covers": [
               "REQ-task-context"
             ],
-            "line": 33,
+            "line": 32,
             "name": "test_context_rejects_invalid_task_number_or_budget"
           },
           {
             "covers": [
               "REQ-task-context"
             ],
-            "line": 40,
+            "line": 39,
             "name": "test_context_includes_ratified_invariant_and_separates_candidate"
           },
           {
             "covers": [
               "REQ-task-context"
             ],
-            "line": 105,
+            "line": 104,
             "name": "test_context_does_not_read_scope_outside_repository"
           },
           {
             "covers": [
               "REQ-task-context"
             ],
-            "line": 120,
+            "line": 119,
             "name": "test_omissions_are_metadata_only_and_scope_finds_invariants"
           }
         ],
@@ -1374,157 +1383,157 @@
         "tests": [
           {
             "covers": [],
-            "line": 17,
+            "line": 16,
             "name": "test_a_relative_import_is_an_edge"
           },
           {
             "covers": [],
-            "line": 24,
+            "line": 23,
             "name": "test_from_package_import_submodules_resolves_each_one"
           },
           {
             "covers": [],
-            "line": 38,
+            "line": 37,
             "name": "test_an_attribute_in_an_import_list_is_not_invented_as_a_module"
           },
           {
             "covers": [],
-            "line": 48,
+            "line": 47,
             "name": "test_a_src_layout_resolves_an_absolute_import"
           },
           {
             "covers": [],
-            "line": 56,
+            "line": 55,
             "name": "test_a_test_file_importing_from_a_src_layout_is_an_edge"
           },
           {
             "covers": [],
-            "line": 68,
+            "line": 67,
             "name": "test_an_import_that_leaves_the_repository_is_not_an_edge"
           },
           {
             "covers": [],
-            "line": 77,
+            "line": 76,
             "name": "test_a_package_init_import_resolves"
           },
           {
             "covers": [],
-            "line": 90,
+            "line": 89,
             "name": "test_a_relative_typescript_import_resolves_through_extensions"
           },
           {
             "covers": [],
-            "line": 96,
+            "line": 95,
             "name": "test_an_index_file_resolves"
           },
           {
             "covers": [],
-            "line": 103,
+            "line": 102,
             "name": "test_require_and_dynamic_import_count"
           },
           {
             "covers": [],
-            "line": 112,
+            "line": 111,
             "name": "test_a_package_import_is_skipped_and_not_counted_unresolved"
           },
           {
             "covers": [],
-            "line": 120,
+            "line": 119,
             "name": "test_a_dangling_relative_import_is_counted"
           },
           {
             "covers": [],
-            "line": 134,
+            "line": 133,
             "name": "test_a_go_import_resolves_through_the_module_path"
           },
           {
             "covers": [],
-            "line": 142,
+            "line": 141,
             "name": "test_a_go_import_edges_to_every_file_in_the_package"
           },
           {
             "covers": [],
-            "line": 153,
+            "line": 152,
             "name": "test_a_standard_library_import_is_not_an_edge"
           },
           {
             "covers": [],
-            "line": 165,
+            "line": 164,
             "name": "test_a_cycle_is_found"
           },
           {
             "covers": [],
-            "line": 174,
+            "line": 173,
             "name": "test_a_cycle_is_rotated_to_a_stable_start"
           },
           {
             "covers": [],
-            "line": 186,
+            "line": 185,
             "name": "test_the_reverse_index_is_the_inverse_of_the_edges"
           },
           {
             "covers": [],
-            "line": 196,
+            "line": 195,
             "name": "test_regeneration_is_a_no_op"
           },
           {
             "covers": [],
-            "line": 205,
+            "line": 204,
             "name": "test_the_derived_tier_does_not_describe_itself"
           },
           {
             "covers": [],
-            "line": 219,
+            "line": 218,
             "name": "test_a_workspace_package_import_is_an_edge"
           },
           {
             "covers": [],
-            "line": 236,
+            "line": 235,
             "name": "test_a_deep_workspace_import_resolves"
           },
           {
             "covers": [],
-            "line": 246,
+            "line": 245,
             "name": "test_a_third_party_import_is_still_skipped"
           },
           {
             "covers": [],
-            "line": 258,
+            "line": 257,
             "name": "test_the_root_manifest_is_not_a_workspace_package"
           },
           {
             "covers": [],
-            "line": 268,
+            "line": 267,
             "name": "test_a_workspace_import_that_resolves_to_nothing_is_counted_unresolved"
           },
           {
             "covers": [],
-            "line": 278,
+            "line": 277,
             "name": "test_a_malformed_manifest_does_not_stop_the_scan"
           },
           {
             "covers": [],
-            "line": 295,
+            "line": 294,
             "name": "test_a_parameterised_test_is_counted"
           },
           {
             "covers": [],
-            "line": 307,
+            "line": 306,
             "name": "test_a_covers_tag_binds_to_the_parameterised_test_below_it"
           },
           {
             "covers": [],
-            "line": 320,
+            "line": 319,
             "name": "test_the_plain_and_modified_forms_still_count"
           },
           {
             "covers": [],
-            "line": 331,
+            "line": 330,
             "name": "test_a_call_that_is_not_a_test_is_not_counted"
           },
           {
             "covers": [],
-            "line": 343,
+            "line": 342,
             "name": "test_runner_resolves_prefix_and_derived_targets"
           }
         ],
@@ -1797,111 +1806,111 @@
         "tests": [
           {
             "covers": [],
-            "line": 19,
+            "line": 18,
             "name": "test_parse_test_target"
           },
           {
             "covers": [],
-            "line": 30,
+            "line": 29,
             "name": "test_build_test_command"
           },
           {
             "covers": [],
-            "line": 46,
+            "line": 45,
             "name": "test_build_test_command_dotnet_mtp_runs_the_project_and_filters_the_method"
           },
           {
             "covers": [],
-            "line": 59,
+            "line": 58,
             "name": "test_build_test_command_dotnet_mtp_from_global_json"
           },
           {
             "covers": [],
-            "line": 66,
+            "line": 65,
             "name": "test_build_test_command_dotnet_vstest_uses_filter"
           },
           {
             "covers": [],
-            "line": 72,
+            "line": 71,
             "name": "test_build_test_command_dotnet_without_a_method_runs_the_whole_project"
           },
           {
             "covers": [],
-            "line": 78,
+            "line": 77,
             "name": "test_get_test_command"
           },
           {
             "covers": [],
-            "line": 91,
+            "line": 90,
             "name": "test_run_evidence_test_pass"
           },
           {
             "covers": [],
-            "line": 104,
+            "line": 103,
             "name": "test_run_evidence_test_fail"
           },
           {
             "covers": [],
-            "line": 116,
+            "line": 115,
             "name": "test_run_evidence_unavailable_when_no_runner"
           },
           {
             "covers": [],
-            "line": 122,
+            "line": 121,
             "name": "test_evaluate_claim_evidence"
           },
           {
             "covers": [],
-            "line": 156,
+            "line": 155,
             "name": "test_test_runner_explicit_target_does_not_expand_git_diff"
           },
           {
             "covers": [
               "REQ-portable-test-runner"
             ],
-            "line": 186,
+            "line": 185,
             "name": "test_portable_runner_without_xdist_filters_worker_options"
           },
           {
             "covers": [
               "REQ-portable-test-runner"
             ],
-            "line": 196,
+            "line": 195,
             "name": "test_portable_runner_with_xdist_keeps_worker_options"
           },
           {
             "covers": [
               "REQ-portable-test-runner"
             ],
-            "line": 206,
+            "line": 205,
             "name": "test_portable_runner_fast_targets_and_all_select_full_suite"
           },
           {
             "covers": [
               "REQ-portable-python-command"
             ],
-            "line": 223,
+            "line": 222,
             "name": "test_portable_python_project_venv_and_arguments"
           },
           {
             "covers": [
               "REQ-portable-python-command"
             ],
-            "line": 247,
+            "line": 246,
             "name": "test_portable_python_fallback_exit_and_timeout"
           },
           {
             "covers": [
               "REQ-portable-python-command"
             ],
-            "line": 258,
+            "line": 257,
             "name": "test_portable_python_evidence_literal_target"
           },
           {
             "covers": [
               "REQ-portable-python-command"
             ],
-            "line": 270,
+            "line": 269,
             "name": "test_portable_python_invalid_and_legacy"
           }
         ],
@@ -3855,14 +3864,14 @@
             "covers": [
               "REQ-isolated-pressure"
             ],
-            "line": 8,
+            "line": 7,
             "name": "test_pair_runs_in_clean_fixture_without_host_instructions"
           },
           {
             "covers": [
               "REQ-pressure-results"
             ],
-            "line": 32,
+            "line": 31,
             "name": "test_report_keeps_unknowns_and_separates_revision"
           }
         ],
@@ -3971,52 +3980,84 @@
         ],
         "untagged": 14
       },
+      "tests/test_repo_checks.py": {
+        "language": "python",
+        "tests": [
+          {
+            "covers": [],
+            "line": 9,
+            "name": "test_repository_commands"
+          },
+          {
+            "covers": [
+              "REQ-repo-site"
+            ],
+            "line": 18,
+            "name": "test_missing_navigation_fails"
+          },
+          {
+            "covers": [
+              "REQ-repo-wheel"
+            ],
+            "line": 27,
+            "name": "test_missing_skills_fail"
+          },
+          {
+            "covers": [
+              "REQ-repo-static"
+            ],
+            "line": 35,
+            "name": "test_diagnostics_reject_invalid_source"
+          }
+        ],
+        "untagged": 1
+      },
       "tests/test_report.py": {
         "language": "python",
         "tests": [
           {
             "covers": [],
-            "line": 11,
+            "line": 10,
             "name": "test_sanitize_text_home_directory"
           },
           {
             "covers": [],
-            "line": 19,
+            "line": 18,
             "name": "test_sanitize_text_tokens_and_credentials"
           },
           {
             "covers": [],
-            "line": 26,
+            "line": 25,
             "name": "test_get_environment_info"
           },
           {
             "covers": [],
-            "line": 33,
+            "line": 32,
             "name": "test_build_issue_url"
           },
           {
             "covers": [],
-            "line": 44,
+            "line": 43,
             "name": "test_build_issue_url_truncation"
           },
           {
             "covers": [],
-            "line": 52,
+            "line": 51,
             "name": "test_handle_crash_debug_mode"
           },
           {
             "covers": [],
-            "line": 58,
+            "line": 57,
             "name": "test_handle_crash_no_report_mode"
           },
           {
             "covers": [],
-            "line": 67,
+            "line": 66,
             "name": "test_handle_crash_non_interactive"
           },
           {
             "covers": [],
-            "line": 80,
+            "line": 79,
             "name": "test_cmd_report_no_browser"
           }
         ],
@@ -4029,49 +4070,49 @@
             "covers": [
               "REQ-spec-review"
             ],
-            "line": 28,
+            "line": 27,
             "name": "test_packet_exposes_scenarios_diff_and_evidence"
           },
           {
             "covers": [
               "REQ-spec-review"
             ],
-            "line": 37,
+            "line": 36,
             "name": "test_missing_scenario_cannot_be_approved"
           },
           {
             "covers": [
               "REQ-technical-review"
             ],
-            "line": 45,
+            "line": 44,
             "name": "test_reviews_are_separate_and_stale_after_source_changes"
           },
           {
             "covers": [
               "REQ-technical-review"
             ],
-            "line": 60,
+            "line": 59,
             "name": "test_technical_findings_are_structured_and_rounds_escalate"
           },
           {
             "covers": [
               "REQ-technical-review"
             ],
-            "line": 77,
+            "line": 76,
             "name": "test_branch_review_requires_empty_requirement"
           },
           {
             "covers": [
               "REQ-spec-review"
             ],
-            "line": 89,
+            "line": 88,
             "name": "test_review_needs_evidence_and_exposes_real_diff"
           },
           {
             "covers": [
               "REQ-technical-review"
             ],
-            "line": 98,
+            "line": 97,
             "name": "test_branch_round_cap_requires_human_and_resolution_is_explicit"
           }
         ],
@@ -4646,217 +4687,217 @@
         "tests": [
           {
             "covers": [],
-            "line": 77,
+            "line": 76,
             "name": "test_the_four_verbs_are_parsed"
           },
           {
             "covers": [],
-            "line": 89,
+            "line": 88,
             "name": "test_the_capability_comes_from_the_path"
           },
           {
             "covers": [],
-            "line": 95,
+            "line": 94,
             "name": "test_an_empty_delta_is_recognised"
           },
           {
             "covers": [],
-            "line": 105,
+            "line": 104,
             "name": "test_a_well_formed_delta_passes"
           },
           {
             "covers": [],
-            "line": 108,
+            "line": 107,
             "name": "test_a_requirement_with_no_scenario_is_rejected"
           },
           {
             "covers": [],
-            "line": 113,
+            "line": 112,
             "name": "test_a_scenario_with_the_wrong_hash_count_is_rejected"
           },
           {
             "covers": [],
-            "line": 120,
+            "line": 119,
             "name": "test_a_requirement_with_no_normative_verb_is_rejected"
           },
           {
             "covers": [],
-            "line": 125,
+            "line": 124,
             "name": "test_a_requirement_with_no_title_is_rejected"
           },
           {
             "covers": [],
-            "line": 132,
+            "line": 131,
             "name": "test_a_duplicated_requirement_id_is_rejected"
           },
           {
             "covers": [],
-            "line": 138,
+            "line": 137,
             "name": "test_a_removed_requirement_needs_a_reason_and_a_migration"
           },
           {
             "covers": [],
-            "line": 144,
+            "line": 143,
             "name": "test_a_removed_requirement_with_both_passes"
           },
           {
             "covers": [],
-            "line": 151,
+            "line": 150,
             "name": "test_a_rename_needs_a_new_id"
           },
           {
             "covers": [],
-            "line": 156,
+            "line": 155,
             "name": "test_a_rename_to_itself_is_rejected"
           },
           {
             "covers": [],
-            "line": 161,
+            "line": 160,
             "name": "test_an_unresolved_clarification_is_rejected"
           },
           {
             "covers": [],
-            "line": 171,
+            "line": 170,
             "name": "test_delta_placeholders_outside_code_are_rejected"
           },
           {
             "covers": [],
-            "line": 178,
+            "line": 177,
             "name": "test_delta_template_tokens_inside_inline_code_are_allowed"
           },
           {
             "covers": [],
-            "line": 186,
+            "line": 185,
             "name": "test_an_invented_section_is_rejected_not_ignored"
           },
           {
             "covers": [],
-            "line": 193,
+            "line": 192,
             "name": "test_a_new_capability_needs_a_purpose"
           },
           {
             "covers": [],
-            "line": 200,
+            "line": 199,
             "name": "test_an_existing_capability_needs_no_purpose"
           },
           {
             "covers": [],
-            "line": 212,
+            "line": 211,
             "name": "test_a_modified_block_that_is_a_diff_fragment_is_rejected"
           },
           {
             "covers": [],
-            "line": 219,
+            "line": 218,
             "name": "test_markdown_bullets_are_not_diff_markers"
           },
           {
             "covers": [],
-            "line": 225,
+            "line": 224,
             "name": "test_a_stub_modified_block_is_rejected"
           },
           {
             "covers": [],
-            "line": 236,
+            "line": 235,
             "name": "test_zero_deltas_is_rejected"
           },
           {
             "covers": [],
-            "line": 242,
+            "line": 241,
             "name": "test_skip_spec_with_a_reason_is_accepted"
           },
           {
             "covers": [],
-            "line": 248,
+            "line": 247,
             "name": "test_skip_spec_without_a_reason_is_rejected"
           },
           {
             "covers": [],
-            "line": 255,
+            "line": 254,
             "name": "test_a_non_empty_delta_needs_no_skip"
           },
           {
             "covers": [],
-            "line": 269,
+            "line": 268,
             "name": "test_added_creates_the_permanent_spec"
           },
           {
             "covers": [],
-            "line": 276,
+            "line": 275,
             "name": "test_the_fold_is_deterministic"
           },
           {
             "covers": [],
-            "line": 282,
+            "line": 281,
             "name": "test_modified_replaces_the_whole_requirement"
           },
           {
             "covers": [],
-            "line": 292,
+            "line": 291,
             "name": "test_removed_deletes_it"
           },
           {
             "covers": [],
-            "line": 301,
+            "line": 300,
             "name": "test_renamed_keeps_the_body_and_the_position"
           },
           {
             "covers": [],
-            "line": 310,
+            "line": 309,
             "name": "test_adding_an_existing_id_refuses_rather_than_guessing"
           },
           {
             "covers": [],
-            "line": 316,
+            "line": 315,
             "name": "test_modifying_an_absent_id_refuses"
           },
           {
             "covers": [],
-            "line": 321,
+            "line": 320,
             "name": "test_removing_an_absent_id_refuses"
           },
           {
             "covers": [],
-            "line": 328,
+            "line": 327,
             "name": "test_renaming_onto_an_existing_id_refuses"
           },
           {
             "covers": [],
-            "line": 336,
+            "line": 335,
             "name": "test_folding_twice_is_a_no_op_for_the_second_run"
           },
           {
             "covers": [],
-            "line": 346,
+            "line": 345,
             "name": "test_spec_fold_writes_the_permanent_spec"
           },
           {
             "covers": [],
-            "line": 353,
+            "line": 352,
             "name": "test_spec_fold_dry_run_writes_nothing"
           },
           {
             "covers": [],
-            "line": 361,
+            "line": 360,
             "name": "test_spec_fold_refuses_on_a_grammar_error_and_writes_nothing"
           },
           {
             "covers": [],
-            "line": 368,
+            "line": 367,
             "name": "test_spec_fold_refuses_a_conflict_and_writes_nothing"
           },
           {
             "covers": [],
-            "line": 380,
+            "line": 379,
             "name": "test_spec_fold_refuses_rebuilt_spec_with_placeholder"
           },
           {
             "covers": [],
-            "line": 388,
+            "line": 387,
             "name": "test_check_scope_change_runs_the_grammar"
           },
           {
             "covers": [],
-            "line": 394,
+            "line": 393,
             "name": "test_check_scope_change_does_not_demand_a_spec_that_does_not_exist_yet"
           }
         ],
@@ -5492,10 +5533,10 @@
         "untagged": 0
       }
     },
-    "tagged_tests": 138,
-    "total_tests": 935
+    "tagged_tests": 141,
+    "total_tests": 939
   },
-  "generated_from_commit": "75bf29ace2c0b39e3d73bbbeff42ba57e4ada3aa",
+  "generated_from_commit": "9215755d286c562f62c49a10e92737c44aceb6d8",
   "generator": "forge sync derived",
   "tool": "forge"
 }

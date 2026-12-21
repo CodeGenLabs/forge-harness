@@ -332,7 +332,6 @@
       ],
       "tests/test_context.py": [
         "src/forge/__init__.py",
-        "src/forge/anchor.py",
         "src/forge/change.py",
         "src/forge/context.py",
         "src/forge/derive.py",
@@ -353,7 +352,6 @@
         "src/forge/gates.py",
         "src/forge/hosts.py",
         "src/forge/schema.py",
-        "src/forge/skills.py",
         "src/forge/verify.py"
       ],
       "tests/test_evidence.py": [
@@ -384,7 +382,6 @@
       "tests/test_hooks.py": [
         "src/forge/__init__.py",
         "src/forge/anchor.py",
-        "src/forge/change.py",
         "src/forge/cli.py",
         "src/forge/gitio.py",
         "src/forge/hooks.py",
@@ -686,7 +683,6 @@
         "tests/test_anchor_classify.py",
         "tests/test_anchor_parse.py",
         "tests/test_anchor_store.py",
-        "tests/test_context.py",
         "tests/test_fingerprint.py",
         "tests/test_hooks.py",
         "tests/test_ledger.py",
@@ -717,7 +713,6 @@
         "tests/test_claim_granularity.py",
         "tests/test_context.py",
         "tests/test_guard.py",
-        "tests/test_hooks.py",
         "tests/test_impact.py",
         "tests/test_impact_scope.py",
         "tests/test_instructions.py",
@@ -970,7 +965,6 @@
       "src/forge/skills.py": [
         "src/forge/hosts.py",
         "src/forge/scaffold.py",
-        "tests/test_docs_conformance.py",
         "tests/test_hosts.py",
         "tests/test_skill_companions.py",
         "tests/test_skills.py",
@@ -1082,7 +1076,7 @@
     "tool": "forge",
     "unresolved_imports": 0
   },
-  "generated_from_commit": "75bf29ace2c0b39e3d73bbbeff42ba57e4ada3aa",
+  "generated_from_commit": "bcdf16c934eabcb28f4febc8ecddadfc2c7db304",
   "generator": "forge sync derived",
   "tool": "forge"
 }
