@@ -276,7 +276,7 @@
           "src/forge/spec.py"
         ],
         "anchors": [
-          "src/forge/spec.py@bcdf16c934"
+          "src/forge/spec.py@c937c29e61"
         ],
         "back_references": [],
         "candidate": false,
@@ -340,7 +340,7 @@
           "src/forge/impact.py"
         ],
         "anchors": [
-          "src/forge/impact.py@bcdf16c934"
+          "src/forge/impact.py@c937c29e61"
         ],
         "back_references": [],
         "candidate": false,
@@ -1071,14 +1071,14 @@
         "changes": [
           "0021-verify-package-lint-types-and-documentation-site"
         ],
-        "defined_in": "changes/0021-verify-package-lint-types-and-documentation-site/spec/workflow/spec.md:17",
+        "defined_in": "docs/system/specs/workflow/spec.md:656",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-repo-site",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -1097,14 +1097,14 @@
         "changes": [
           "0021-verify-package-lint-types-and-documentation-site"
         ],
-        "defined_in": "changes/0021-verify-package-lint-types-and-documentation-site/spec/workflow/spec.md:10",
+        "defined_in": "docs/system/specs/workflow/spec.md:649",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-repo-static",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -1123,14 +1123,14 @@
         "changes": [
           "0021-verify-package-lint-types-and-documentation-site"
         ],
-        "defined_in": "changes/0021-verify-package-lint-types-and-documentation-site/spec/workflow/spec.md:3",
+        "defined_in": "docs/system/specs/workflow/spec.md:642",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-repo-wheel",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -1752,7 +1752,7 @@
       "tests_total": 939
     }
   },
-  "generated_from_commit": "9215755d286c562f62c49a10e92737c44aceb6d8",
+  "generated_from_commit": "c937c29e6171f0918ce7054ba753f36fd4fbed02",
   "generator": "forge sync derived",
   "tool": "forge"
 }

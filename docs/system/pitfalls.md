@@ -24,7 +24,7 @@ evidence-from: two corrections recorded in SYSTEM_KNOWLEDGE.md section 2.3.
 kind:     pitfall
 status:   asserted
 truth-source: decision
-anchors:  ["src/forge/impact.py@bcdf16c934"]
+anchors:  ["src/forge/impact.py@c937c29e61"]
 evidence:
   - test: tests/test_impact.py::test_the_reason_never_swallows_the_next_line
 reviewed: 2026-12-21
@@ -41,7 +41,7 @@ evidence-from: the bug found by the claim-touch reason test.
 kind:     pitfall
 status:   asserted
 truth-source: decision
-anchors:  ["src/forge/spec.py@bcdf16c934"]
+anchors:  ["src/forge/spec.py@c937c29e61"]
 evidence:
   - test: tests/test_spec.py::test_markdown_bullets_are_not_diff_markers
 reviewed: 2026-12-21
