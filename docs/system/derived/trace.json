@@ -188,9 +188,7 @@
           "src/forge/verify.py:484"
         ],
         "candidate": false,
-        "changes": [
-          "0020-measure-verification-debt-skips-and-rule-conformance"
-        ],
+        "changes": [],
         "defined_in": "docs/system/pitfalls.md:99",
         "evidence": [
           "test:tests/test_lifecycle.py::test_verify_finishes_build_before_starting_tests"
@@ -474,9 +472,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0020-measure-verification-debt-skips-and-rule-conformance"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:627",
         "evidence": [],
         "governed_by": [],
@@ -528,9 +524,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0020-measure-verification-debt-skips-and-rule-conformance"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:601",
         "evidence": [],
         "governed_by": [],
@@ -1217,9 +1211,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0020-measure-verification-debt-skips-and-rule-conformance"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:612",
         "evidence": [],
         "governed_by": [],
@@ -1674,7 +1666,7 @@
       "tests_total": 935
     }
   },
-  "generated_from_commit": "003adead3940391b2a489c65be116799d4e2b6a3",
+  "generated_from_commit": "b4198eb5f77702b32a315bc28299fe2594fa8de0",
   "generator": "forge sync derived",
   "tool": "forge"
 }
