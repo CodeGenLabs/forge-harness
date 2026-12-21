@@ -1,0 +1,6 @@
+created: '2026-12-21'
+title: Verify package lint types and documentation site
+track: C
+upgraded_from:
+- 'B: Whole-package static checks span more than fifteen files'
+workflow: feature
