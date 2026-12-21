@@ -1080,6 +1080,32 @@
         ],
         "title": "Join scenarios, tasks, test links, actual runs, evidence and reviews for explicitly selected requirements"
       },
+      "REQ-release-consistency": {
+        "anchor_paths": [],
+        "anchors": [],
+        "back_references": [],
+        "candidate": false,
+        "changes": [
+          "0023-release-forge-harness-0-5-0"
+        ],
+        "defined_in": "changes/0023-release-forge-harness-0-5-0/spec/workflow/spec.md:3",
+        "evidence": [],
+        "governed_by": [],
+        "governs": [],
+        "id": "REQ-release-consistency",
+        "justifies": [],
+        "kind": "requirement",
+        "provisional": true,
+        "referenced_by_adr": [],
+        "references": [],
+        "since": null,
+        "status": null,
+        "supersedes": null,
+        "tests": [
+          "tests/test_repo_checks.py::test_release_versions_agree"
+        ],
+        "title": "Release version consistency"
+      },
       "REQ-repo-site": {
         "anchor_paths": [],
         "anchors": [],
@@ -1757,13 +1783,13 @@
       "claims": 10,
       "dangling_references": [],
       "decisions": 1,
-      "ids_indexed": 66,
+      "ids_indexed": 67,
       "invariants_without_tests": [],
-      "tests_tagged": 143,
-      "tests_total": 940
+      "tests_tagged": 144,
+      "tests_total": 941
     }
   },
-  "generated_from_commit": "1f39885a1157181843b35f21b4cae2cd017ac93b",
+  "generated_from_commit": "9b6c240004523d8b565721bfa4a9202102b21209",
   "generator": "forge sync derived",
   "tool": "forge"
 }

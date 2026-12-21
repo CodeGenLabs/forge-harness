@@ -126,6 +126,9 @@
         "tests/test_quality.py::test_links_do_not_prove_execution_or_impose_new_default",
         "tests/test_quality.py::test_quality_commands"
       ],
+      "REQ-release-consistency": [
+        "tests/test_repo_checks.py::test_release_versions_agree"
+      ],
       "REQ-repo-site": [
         "tests/test_repo_checks.py::test_missing_navigation_fails"
       ],
@@ -4021,6 +4024,13 @@
             ],
             "line": 35,
             "name": "test_diagnostics_reject_invalid_source"
+          },
+          {
+            "covers": [
+              "REQ-release-consistency"
+            ],
+            "line": 47,
+            "name": "test_release_versions_agree"
           }
         ],
         "untagged": 1
@@ -5546,10 +5556,10 @@
         "untagged": 0
       }
     },
-    "tagged_tests": 143,
-    "total_tests": 940
+    "tagged_tests": 144,
+    "total_tests": 941
   },
-  "generated_from_commit": "a91ba3404dcd000030724d3a2c7726a7076e71d6",
+  "generated_from_commit": "9b6c240004523d8b565721bfa4a9202102b21209",
   "generator": "forge sync derived",
   "tool": "forge"
 }
