@@ -182,7 +182,7 @@
           "src/forge/verify.py"
         ],
         "anchors": [
-          "src/forge/verify.py#verify@0e7eed20ff"
+          "src/forge/verify.py#verify@003adead39"
         ],
         "back_references": [
           "src/forge/verify.py:484"
@@ -477,14 +477,14 @@
         "changes": [
           "0020-measure-verification-debt-skips-and-rule-conformance"
         ],
-        "defined_in": "changes/0020-measure-verification-debt-skips-and-rule-conformance/spec/workflow/spec.md:29",
+        "defined_in": "docs/system/specs/workflow/spec.md:627",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-claim-rules",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -531,14 +531,14 @@
         "changes": [
           "0020-measure-verification-debt-skips-and-rule-conformance"
         ],
-        "defined_in": "changes/0020-measure-verification-debt-skips-and-rule-conformance/spec/workflow/spec.md:3",
+        "defined_in": "docs/system/specs/workflow/spec.md:601",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-debt-delta",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -1220,14 +1220,14 @@
         "changes": [
           "0020-measure-verification-debt-skips-and-rule-conformance"
         ],
-        "defined_in": "changes/0020-measure-verification-debt-skips-and-rule-conformance/spec/workflow/spec.md:14",
+        "defined_in": "docs/system/specs/workflow/spec.md:612",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-skip-delta",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -1674,7 +1674,7 @@
       "tests_total": 935
     }
   },
-  "generated_from_commit": "75bf29ace2c0b39e3d73bbbeff42ba57e4ada3aa",
+  "generated_from_commit": "003adead3940391b2a489c65be116799d4e2b6a3",
   "generator": "forge sync derived",
   "tool": "forge"
 }
