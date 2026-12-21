@@ -906,9 +906,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0022-exercise-all-neutral-anchor-perturbations"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:663",
         "evidence": [],
         "governed_by": [],
@@ -1765,7 +1763,7 @@
       "tests_total": 940
     }
   },
-  "generated_from_commit": "cba73bfa9c80803d6b7971cbf54cef44190df895",
+  "generated_from_commit": "1f39885a1157181843b35f21b4cae2cd017ac93b",
   "generator": "forge sync derived",
   "tool": "forge"
 }
