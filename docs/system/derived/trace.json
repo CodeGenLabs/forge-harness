@@ -247,9 +247,7 @@
         ],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0021-verify-package-lint-types-and-documentation-site"
-        ],
+        "changes": [],
         "defined_in": "docs/system/pitfalls.md:3",
         "evidence": [
           "test:tests/test_derive.py::test_the_derived_tier_does_not_describe_itself",
@@ -280,9 +278,7 @@
         ],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0021-verify-package-lint-types-and-documentation-site"
-        ],
+        "changes": [],
         "defined_in": "docs/system/pitfalls.md:38",
         "evidence": [
           "test:tests/test_spec.py::test_markdown_bullets_are_not_diff_markers"
@@ -314,9 +310,7 @@
           "src/forge/hooks.py:138"
         ],
         "candidate": false,
-        "changes": [
-          "0021-verify-package-lint-types-and-documentation-site"
-        ],
+        "changes": [],
         "defined_in": "docs/system/pitfalls.md:116",
         "evidence": [
           "test:tests/test_hooks.py::test_precommit_hook_never_runs_tests_or_prompts"
@@ -344,9 +338,7 @@
         ],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0021-verify-package-lint-types-and-documentation-site"
-        ],
+        "changes": [],
         "defined_in": "docs/system/pitfalls.md:21",
         "evidence": [
           "test:tests/test_impact.py::test_the_reason_never_swallows_the_next_line"
@@ -1068,9 +1060,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0021-verify-package-lint-types-and-documentation-site"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:656",
         "evidence": [],
         "governed_by": [],
@@ -1094,9 +1084,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0021-verify-package-lint-types-and-documentation-site"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:649",
         "evidence": [],
         "governed_by": [],
@@ -1120,9 +1108,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0021-verify-package-lint-types-and-documentation-site"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:642",
         "evidence": [],
         "governed_by": [],
@@ -1752,7 +1738,7 @@
       "tests_total": 939
     }
   },
-  "generated_from_commit": "c937c29e6171f0918ce7054ba753f36fd4fbed02",
+  "generated_from_commit": "c84a41a779b26dcbcbcf875e855899d1a3a4fed2",
   "generator": "forge sync derived",
   "tool": "forge"
 }
