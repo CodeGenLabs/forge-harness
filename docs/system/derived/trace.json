@@ -1085,9 +1085,7 @@
         "anchors": [],
         "back_references": [],
         "candidate": false,
-        "changes": [
-          "0023-release-forge-harness-0-5-0"
-        ],
+        "changes": [],
         "defined_in": "docs/system/specs/workflow/spec.md:674",
         "evidence": [],
         "governed_by": [],
@@ -1789,7 +1787,7 @@
       "tests_total": 941
     }
   },
-  "generated_from_commit": "a5d756a80d2355b1bb4c75b98dcbc21391cf207f",
+  "generated_from_commit": "a1d6b216eac85e830542b26967db0b2ccc11436f",
   "generator": "forge sync derived",
   "tool": "forge"
 }
