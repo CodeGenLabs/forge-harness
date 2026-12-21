@@ -20,4 +20,3 @@ Full repository verification SHALL validate the rendered multilingual documentat
 - Given the documentation extras
 - When the site renders
 - Then each language has content, navigation and local styles
-
