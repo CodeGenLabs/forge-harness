@@ -490,8 +490,8 @@ def check_claim_touch(repo: Path, item: Change, impact: Impact,
                 "ERROR", "trace.claim_touch_complete", relative,
                 f"{identifier}'s own definition was edited by this change but it is "
                 f"filed as {headings[0]}",
-                f"file it under Updated, or under Superseded with the ADR that "
-                f"replaced it",
+                "file it under Updated, or under Superseded with the ADR that "
+                "replaced it",
                 line=account.line_of.get(identifier), claim=identifier,
             ))
 

@@ -307,14 +307,18 @@ first claims exist - run `forge bootstrap`, or write them as you learn them.
 def init_files(today: _dt.date | None = None, *, include_skills: bool = True) -> dict[str, str]:
     """Relative path -> content for a fresh scaffold. Pure; writes nothing."""
     today = today or _dt.date.today()
+    feature = schema.builtin_schema_text("feature")
+    bugfix = schema.builtin_schema_text("bugfix")
+    if feature is None or bugfix is None:
+        raise ValueError("missing built-in workflow schema")
     files = {
         CONFIG_PATH: _CONFIG,
         # Written out rather than left implicit: the kernel would happily use
         # its built-in copy forever, but a workflow you cannot see is a
         # workflow you cannot edit, and editing it is the whole point of
         # workflows being data.
-        f"{schema.SCHEMA_DIR}/feature.yaml": schema.builtin_schema_text("feature"),
-        f"{schema.SCHEMA_DIR}/bugfix.yaml": schema.builtin_schema_text("bugfix"),
+        f"{schema.SCHEMA_DIR}/feature.yaml": feature,
+        f"{schema.SCHEMA_DIR}/bugfix.yaml": bugfix,
         f"{store.STORE_DIR}/OVERVIEW.md": _OVERVIEW,
         f"{store.STORE_DIR}/product.md": _PRODUCT,
         f"{store.DECISIONS_DIR}/ADR-0001-adopt-forge.md":

@@ -27,7 +27,7 @@ def _read(item: Change) -> list[dict]:
     for done, line in item.tasks():
         reqs = list(dict.fromkeys(_REQ.findall(line)))
         scopes = _scopes(line)
-        budget = int(_BUDGET.search(line).group(1)) if _BUDGET.search(line) else None
+        budget = int(match.group(1)) if (match := _BUDGET.search(line)) else None
         normalized = " ".join(line.split())
         digest = hashlib.sha256(normalized.encode("utf-8")).hexdigest()
         result.append({"number": len(result) + 1, "id": digest[:16],

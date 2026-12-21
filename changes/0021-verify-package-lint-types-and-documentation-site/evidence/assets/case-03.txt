@@ -1,0 +1,6 @@
+$ {python} scripts/repo_checks.py site
+exit 0
+INFO    -  Documentation built in 0.92 seconds
+Validated article, navigation and styles: en
+Validated article, navigation and styles: vi
+Validated article, navigation and styles: ja

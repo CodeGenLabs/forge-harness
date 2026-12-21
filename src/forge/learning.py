@@ -1,7 +1,6 @@
 """Local lesson proposals and advisory archive search. Never writes the claim store."""
 import hashlib
 import json
-from pathlib import Path
 import re
 
 from . import anchor, change, gitio, store, taskstate
@@ -75,7 +74,7 @@ def search(item):
     root = item.repo / change.ARCHIVE_DIR
     if not root.is_dir():
         return []
-    rows = []
+    rows: list[dict] = []
     weights = dict(symbols=8, requirements=5, files=2, claims=3)
     for folder in sorted(root.iterdir()):
         if not folder.is_dir() or folder.is_symlink():

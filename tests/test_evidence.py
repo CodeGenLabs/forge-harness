@@ -8,7 +8,6 @@ from pathlib import Path
 import pytest
 
 from forge.evidence import (
-    EvidenceResult,
     build_test_command,
     evaluate_claim_evidence,
     get_test_command,

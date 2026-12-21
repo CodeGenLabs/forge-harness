@@ -486,7 +486,7 @@ def _check_block(
 
 
 def _check_reviewed(claim: store.Claim, today: _dt.date) -> list[Issue]:
-    if not _DATE_RE.match(claim.reviewed or ""):
+    if not claim.reviewed or not _DATE_RE.match(claim.reviewed):
         return [_error(
             "store.required_fields", claim,
             f"reviewed {claim.reviewed!r} is not a YYYY-MM-DD date",
@@ -628,8 +628,8 @@ def _check_governs(claims: list[store.Claim]) -> list[Issue]:
         issues.append(_error(
             "store.governs_dag", head,
             "governs is cyclic: " + " -> ".join([*cycle, cycle[0]]),
-            f"break the cycle - governs is a hierarchy, so one of these edges is "
-            f"the wrong direction",
+            "break the cycle - governs is a hierarchy, so one of these edges is "
+            "the wrong direction",
         ))
 
     # supersedes: SYSTEM_KNOWLEDGE.md 7.1 check 8.

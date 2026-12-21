@@ -1,4 +1,3 @@
-import json
 import sys
 
 from tools import pressure_test as pressure

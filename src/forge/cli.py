@@ -177,7 +177,7 @@ def _drift_ledger(repo: Path, args: argparse.Namespace) -> int:
                                    evidence=args.evidence, adr=args.adr,
                                    accept_asserted=args.accept_asserted)
             print(f"resolved {entry.id}  {entry.claim}  {entry.verdict} - "
-                  f"{ledger.VERDICTS[entry.verdict]}")
+                  f"{ledger.VERDICTS[entry.verdict or '']}")
             # Said every time, because the one thing this design refuses is the
             # command that would make it unnecessary.
             print("\nThe claim itself is yours to edit. No command here rewrites a "
@@ -547,7 +547,7 @@ def _check_change(repo: Path, reference: str | None) -> list[Issue]:
         except schema.SchemaError as exc:
             issues.append(Issue(
                 "ERROR", "change.workflow", f"{item.relative}/.forge.yaml", str(exc),
-                f"name a workflow the kernel can load; `workflow: feature` is the default",
+                "name a workflow the kernel can load; `workflow: feature` is the default",
             ))
             continue
         computed = impact.compute_impact(repo, item)
@@ -1008,8 +1008,8 @@ def _change_summary(repo: Path, item: change.Change) -> dict:
         "name": item.name,
         "track": item.track,
         "workflow": item.workflow,
-        "state": "complete" if not pending else f"next: {item.next_artifact(loaded).id}"
-                 if item.next_artifact(loaded) else "blocked",
+        "state": "complete" if not pending else f"next: {upcoming.id}"
+                 if (upcoming := item.next_artifact(loaded)) else "blocked",
         "artifacts": [s.to_dict() for s in states],
         "tasks": {"total": len(tasks), "done": sum(1 for done, _ in tasks if done)},
         "upgraded_from": item.upgraded_from,
@@ -2834,7 +2834,9 @@ def _survive_the_console() -> None:
     """
     for stream in (sys.stdout, sys.stderr):
         try:
-            stream.reconfigure(errors="replace")
+            reconfigure = getattr(stream, "reconfigure", None)
+            if callable(reconfigure):
+                reconfigure(errors="replace")
         except (AttributeError, ValueError, OSError):
             # Not a real stream - captured in a test, piped, redirected to a
             # file object without reconfigure. Printing is best-effort here and

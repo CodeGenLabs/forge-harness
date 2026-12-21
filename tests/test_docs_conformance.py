@@ -12,7 +12,7 @@ from pathlib import Path
 
 import yaml
 
-from forge import cli, gates, hosts, schema, skills, verify
+from forge import cli, gates, hosts, schema, verify
 
 REPO = Path(__file__).resolve().parent.parent
 

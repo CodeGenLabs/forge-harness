@@ -313,8 +313,16 @@ cd forge-harness
 python -m venv .venv
 .venv\Scripts\activate      # Windows
 # source .venv/bin/activate # Linux / macOS
-pip install -e ".[grammars,dev]"
+pip install -e ".[grammars,dev,docs]"
 ```
+
+For this repository, full verification builds a temporary wheel, checks the
+CLI entry point and bundled skills, runs Ruff on Python sources and tests,
+runs ty on the package, scripts and tools, and executes pytest. The UI gate
+builds MkDocs in strict mode and checks the rendered English, Vietnamese and
+Japanese home pages for article content, navigation and local styles.
+Run `python scripts/repo_checks.py wheel` or `python scripts/repo_checks.py site`
+to reproduce either artifact check without publishing anything.
 
 ---
 

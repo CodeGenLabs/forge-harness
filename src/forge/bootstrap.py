@@ -601,7 +601,7 @@ def plan_seal(repo: Path, *, cap: int = DEFAULT_CAP,
     for claim in _ordered_candidates(repo):
         verdict = verdicts.get(claim.id)
         decision = verdict.verdict if verdict else "reject"
-        if decision not in VERDICTS:
+        if verdict is not None and decision not in VERDICTS:
             plan.unknown_verdicts.append(verdict)
             decision = "reject"
         if decision == "defer":

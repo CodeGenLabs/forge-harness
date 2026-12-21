@@ -33,7 +33,7 @@ from . import change, derive, gitio, impact, measure, spec, validate
 from .config import load_config
 from .validate import Issue
 
-__all__ = ["Gate", "GateResult", "DEFAULT_GATES", "POINTS", "load_gates", "run_gate"]
+__all__ = ["Gate", "GateResult", "POINTS", "load_gates", "run_gate"]
 
 # The gate table from ARCHITECTURE.md section 3.3. Written as text for the
 # same reason the workflow schema is: a project overrides it by editing YAML,

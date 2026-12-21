@@ -14,7 +14,7 @@ from datetime import date
 
 import pytest
 
-from forge import anchor, change, gitio, hooks, ledger
+from forge import anchor, gitio, hooks, ledger
 from forge.cli import main
 
 TODAY = date(2026, 9, 12)

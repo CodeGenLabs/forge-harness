@@ -27,7 +27,7 @@ from tempfile import TemporaryDirectory
 
 import yaml
 
-from .schema import ABSENT, CONDITIONAL, REQUIRED, Artifact, Schema, TRACKS
+from .schema import ABSENT, CONDITIONAL, REQUIRED as REQUIRED, Artifact, Schema, TRACKS
 
 __all__ = [
     "Change",

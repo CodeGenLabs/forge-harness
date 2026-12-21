@@ -21,6 +21,11 @@ Two deliberate properties:
 
 from __future__ import annotations
 
+from typing import TYPE_CHECKING
+
+if TYPE_CHECKING:
+    from tree_sitter import Language
+
 import hashlib
 import re
 from collections import deque
@@ -74,7 +79,7 @@ _EXT_LANG = {
 @dataclass(frozen=True)
 class Grammar:
     key: str
-    language: object  # tree_sitter.Language
+    language: Language
 
 
 @lru_cache(maxsize=None)

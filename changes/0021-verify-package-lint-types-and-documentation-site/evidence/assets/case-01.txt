@@ -1,0 +1,5 @@
+$ {python} scripts/repo_checks.py wheel
+exit 0
+Successfully built forge_harness-0.4.0-py3-none-any.whl
+Validated 10 packaged skills
+Validated forge_harness-0.4.0-py3-none-any.whl

@@ -5,6 +5,10 @@ repo_name: CodeGenLabs/forge-harness
 repo_url: https://github.com/CodeGenLabs/forge-harness
 edit_uri: edit/main/docs/
 
+exclude_docs: |
+  ja/README.md
+  vi/README.md
+
 theme:
   name: material
   language: en

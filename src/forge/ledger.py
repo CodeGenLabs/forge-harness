@@ -407,7 +407,7 @@ def resolve(repo: Path, entry_id: str, verdict: str, *,
                 "V3 says a decision changed, so it needs --adr naming the decision "
                 "that records it")
         known = store.load_decisions(repo)
-        identifier = _adr_id(adr)
+        identifier = _adr_id(adr or "")
         if identifier not in known:
             raise LedgerError(
                 f"{identifier} is not in {store.DECISIONS_DIR}. Write the ADR first: "

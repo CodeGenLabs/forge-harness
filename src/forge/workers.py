@@ -42,7 +42,7 @@ def run(item, command, check, *, parallel=False, host_allowed=False, timeout=900
     token = uuid.uuid4().hex[:12]
     folder = Path(tempfile.mkdtemp(prefix="forge-wave-"))
     manifest = taskstate._git_dir(repo) / "forge" / "waves" / (token+".json")
-    report = dict(status="preparing", base=base, manifest=str(manifest), workers=[])
+    report: dict = dict(status="preparing", base=base, manifest=str(manifest), workers=[])
     def save(status, reason=""):
         report.update(status=status, reason=reason)
         taskstate._save(manifest, report)

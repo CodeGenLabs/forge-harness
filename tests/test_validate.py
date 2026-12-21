@@ -387,7 +387,7 @@ def test_s3_a_missing_fence_is_reported(repo):
 @pytest.mark.parametrize("field", ["kind", "status", "truth-source", "anchors", "reviewed"])
 def test_s4_each_required_field_is_required(store_repo, field):
     text = (store_repo.root / "docs/system/pitfalls.md").read_text(encoding="utf-8")
-    line = next(l for l in text.split("\n") if l.startswith(f"{field}:"))
+    line = next(row for row in text.split("\n") if row.startswith(f"{field}:"))
     edit(store_repo, "docs/system/pitfalls.md", line + "\n", "")
     issues = [i for i in check(store_repo) if i.code == "store.required_fields"]
     assert any(field in i.message for i in issues)

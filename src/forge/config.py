@@ -175,7 +175,9 @@ def _positive_int(value: object, default: int) -> int:
     store. A typo in an optional setting must not change what is enforced.
     """
     try:
-        number = int(value)  # type: ignore[arg-type]
+        if not isinstance(value, (str, bytes, bytearray, int, float)):
+            return default
+        number = int(value)
     except (TypeError, ValueError):
         return default
     return number if number > 0 else default

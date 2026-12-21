@@ -1,0 +1,6 @@
+$ {python} -m ruff check --select E4,E7,E9,F src scripts tools tests
+exit 0
+All checks passed!
+$ {python} -m ty check src scripts tools
+exit 0
+All checks passed!

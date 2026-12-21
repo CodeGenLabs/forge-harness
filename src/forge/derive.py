@@ -20,6 +20,7 @@ environment (no paths outside the repo, no locale, no clock).
 
 from __future__ import annotations
 
+from collections.abc import Callable
 import io
 import json
 import re
@@ -488,7 +489,7 @@ def _comments_by_line(blob: bytes, language: str | None) -> dict[int, list[str]]
             node = stack.pop()
             if "comment" in node.type:
                 row = node.start_point[0]
-                text = node.text.decode("utf-8", "replace")
+                text = (node.text or b"").decode("utf-8", "replace")
                 for offset, line_text in enumerate(text.split("\n")):
                     comments.setdefault(row + offset, []).append(line_text)
                 continue
@@ -960,7 +961,7 @@ class DerivedArtifact:
     name: str
     generator: str
     tool: str
-    build: object  # Callable[[Path], object]
+    build: Callable[[Path], object]
 
 
 def _build_trace(repo: Path) -> object:

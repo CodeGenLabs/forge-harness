@@ -462,8 +462,8 @@ def check_requirement_discharged(covers_index: dict, item, deltas: list[Delta],
         issues.append(issue(
             "ERROR", "trace.requirement_discharged", path,
             f"{identifier} has no test tagged `@covers {identifier}`",
-            f"tag the test that proves it and run `forge sync derived`; a "
-            f"requirement no test claims is a requirement nobody can show you kept",
+            "tag the test that proves it and run `forge sync derived`; a "
+            "requirement no test claims is a requirement nobody can show you kept",
         ))
     return issues
 
@@ -492,6 +492,7 @@ def fold(existing: str | None, delta: Delta) -> str:
             raise FoldError(f"{requirement.id} is renamed to {requirement.renamed_to}, "
                             f"which already exists")
         moved = by_id.pop(requirement.id)
+        assert requirement.renamed_to is not None
         moved.id = requirement.renamed_to
         if requirement.title:
             moved.title = requirement.title
@@ -535,4 +536,5 @@ def _split_permanent(existing: str | None, delta: Delta) -> tuple[str, list[Requ
         header = existing if existing.endswith("\n\n") else existing.rstrip("\n") + "\n\n"
         return header, []
     first = _REQ_RE.search(existing)
+    assert first is not None
     return existing[:first.start()], requirements

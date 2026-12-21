@@ -83,7 +83,7 @@ def get_test_command(repo: Path) -> str | None:
         raw = yaml.safe_load(target.read_text(encoding="utf-8")) or {}
     except (OSError, yaml.YAMLError):
         return None
-    section = raw.get("commands") if isinstance(raw.get("commands"), dict) else {}
+    section = raw["commands"] if isinstance(raw, dict) and isinstance(raw.get("commands"), dict) else {}
     cmd = section.get("test")
     if not cmd or str(cmd).strip().lower() in ("none", "n/a", "not applicable", "-"):
         return None

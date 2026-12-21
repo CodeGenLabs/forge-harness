@@ -91,7 +91,7 @@ def _commands(repo: Path) -> dict[str, str]:
         raw = yaml.safe_load(target.read_text(encoding="utf-8")) or {}
     except (OSError, yaml.YAMLError):
         return {}
-    section = raw.get("commands") if isinstance(raw.get("commands"), dict) else {}
+    section = raw["commands"] if isinstance(raw, dict) and isinstance(raw.get("commands"), dict) else {}
     return {str(k): str(v) for k, v in section.items() if v}
 
 

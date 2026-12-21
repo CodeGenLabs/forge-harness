@@ -31,18 +31,14 @@ derive:
 # verification condition is better than one proven by a command
 # nobody chose.
 commands:
-  # `none` says this project has no such step, which is a different answer
-  # from saying nothing - that would mean nobody has declared one yet.
-  # A pure-Python library builds by being installed and has no compile
-  # step; there is no typechecker configured here either.
-  build: none
-  typecheck: none
-  lint: none
+  build: '{python} scripts/repo_checks.py wheel'
+  lint: '{python} -m ruff check --select E4,E7,E9,F src scripts tools tests'
+  typecheck: '{python} -m ty check src scripts tools'
   # This suite takes longer than the kernel's 900s default, so `tests`
   # reported `unavailable` on every run - correctly, but uselessly.
   timeout: 2400
   # Use the project virtual environment on either OS, or Forge's interpreter.
   test_fast: '{python} scripts/test_runner.py -n auto'
   test: '{python} scripts/test_runner.py --all -n auto'
-  # The kernel is a CLI; there is no browser UI to check.
-  ui: none
+  # Smoke-test the published MkDocs interface for this CLI.
+  ui: '{python} scripts/repo_checks.py site'

@@ -280,7 +280,7 @@ def check_skills(repo: Path, issue, known_commands: set[str] | None = None) -> l
         for command in skill.requires_kernel:
             if known_commands is not None and _subcommand(command) not in known_commands:
                 error(f"requires-kernel names {command!r}, which is not a forge command",
-                      f"use one the kernel has; `forge --help` lists them",
+                      "use one the kernel has; `forge --help` lists them",
                       code="skill.unknown_command")
             if command not in skill.body:
                 error(f"requires-kernel names {command!r} and the body never uses it",
@@ -555,8 +555,8 @@ def check_scenarios(repo: Path, issue) -> list:
 
         if not scenario.caught_by:
             error("no `caught-by`",
-                  f"name the signal that catches this failure, or `none` if nothing "
-                  f"does - `none` is a legitimate answer and the honest one")
+                  "name the signal that catches this failure, or `none` if nothing "
+                  "does - `none` is a legitimate answer and the honest one")
         elif scenario.caught_by not in KERNEL_SIGNALS:
             error(f"caught-by {scenario.caught_by!r} is not a signal the kernel emits",
                   "use an issue code, a human gate (G1-G6), or `none`")

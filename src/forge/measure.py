@@ -59,7 +59,7 @@ def junit(path: Path):
     if not cases or any(not c.get("name") or not c.get("classname") for c in cases):
         raise ValueError("missing or unnamed JUnit cases")
     return {"total": len(cases), "skipped": sorted(
-        c.get("classname") + "::" + c.get("name") for c in cases if c.find("skipped") is not None)}
+        c.attrib["classname"] + "::" + c.attrib["name"] for c in cases if c.find("skipped") is not None)}
 
 
 def skips(repo, observed, base=None):
@@ -114,7 +114,7 @@ def _check_rule(repo, rule, claims):
                for tok in _comments(blob)):
         raise ValueError(f"missing forge:{claim} comment in {path}#{symbol}")
     positions = {}
-    pending = list(fn.body)
+    pending: list[ast.AST] = list(fn.body)
     while pending:
         node = pending.pop()
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef, ast.Lambda, ast.ClassDef)):

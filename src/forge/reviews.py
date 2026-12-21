@@ -132,7 +132,7 @@ def record(item: Change, kind: str, req: str, verdict: str, evidence,
 def summary(item: Change) -> dict:
     records = _read(item)["records"]
     current = _inputs(item)
-    out = {"spec": {}, "technical": {}, "branch": {}, "escalated": False}
+    out: dict = {"spec": {}, "technical": {}, "branch": {}, "escalated": False}
     counts = {}
     for entry in records:
         kind, req = entry["kind"], entry["req"]
