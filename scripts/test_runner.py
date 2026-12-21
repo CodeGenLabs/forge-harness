@@ -7,6 +7,7 @@ are specifically identified or --all is passed.
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -279,6 +280,10 @@ def main() -> int:
         targets = plan["tests"] if not plan["full"] else []
 
     pytest_cmd = [sys.executable, "-m", "pytest", "-q"] + filtered_args
+
+    junit = os.environ.pop("FORGE_JUNIT_XML", None)
+    if junit and force_all and not explicit_targets:
+        pytest_cmd.append("--junitxml=" + junit)
 
     if targets:
         print(f"Targeted tests ({len(targets)} files): {', '.join(targets)}")

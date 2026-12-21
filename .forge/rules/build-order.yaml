@@ -1,0 +1,4 @@
+claim: PIT-build-before-parallel-verify
+path: src/forge/verify.py
+symbol: verify
+order: [_run, ThreadPoolExecutor]

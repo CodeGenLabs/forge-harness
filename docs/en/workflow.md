@@ -47,9 +47,9 @@ Before archiving or merging into `main`, `forge verify` evaluates fourteen recor
 4. `claim_touch`: Every claim in the computed touch set is accounted for in `impact.md` (or Track B `proposal.md`).
 5. `functional_evidence`: Either a verified `evidence/walkthrough.md` or a reasoned `skip_evidence` exists (`skipped` in `--fast` mode).
 6. `drift`: No open, unwaived drift entries touch the change's claims (waivable via `--waive drift`).
-7. `debt`: Pending because debt measurement is not implemented yet.
+7. `debt`: Checks new debt against the change base.
 8. `derived_fresh`: `docs/system/derived/` regenerates to a no-op (`forge sync derived`).
-9. `no_new_skips`: Pending because skip-baseline measurement is not implemented yet.
+9. `no_new_skips`: Compares skipped test identities with an approved baseline.
 10. `input_freshness` compares the verified inputs before and after the run and again when reusing the report.
 
 ```yaml
@@ -66,3 +66,11 @@ With `workflow.verify_on_merge_only: true` (the default), feature-branch iterati
 ## 5. Adaptive Clarify Gate & Functional Evidence Guides
 - **Adaptive Clarify Gate (`forge` skill):** Before drafting specs or tasks, inspect repository context (`forge status`) and run a 5-axis Ambiguity Scan. When requirements or boundaries remain open, pause and ask 3-5 targeted multiple-choice questions with defaults and lock **In-Scope / Out-of-Scope**.
 - **Post-Implementation Evidence (`forge evidence`):** After tasks pass, run `forge evidence plan --change <N>` to detect surface (`web`, `hybrid`, `api`, `cli`, `library`) and prioritize cases (`P0`/`P1`/`P2`). The agent decides autonomously to capture 3-5 representative cases (`--cases`/`--max`, running primary `web`/`hybrid` flows from the entry point across Desktop `1440x900` and Mobile `375x812`) OR skip via `--mode skip --reason "<category>: <why>"` (`non-visual`, `repetitive-pattern`, `trivial-tweak`, `env-blocked`), fixes in-scope defects with regression tests, logs out-of-scope defects under `## Incidental Findings` for Gate G5, verifies with `forge evidence check --change <N>`, and publishes `docs/guides/` via `forge evidence publish --change <N>` for new user-facing capabilities.
+
+### Evidence for debt, skips and claim rules
+
+Full verification compares unchecked Markdown tasks in `docs/system/DEBT.md` and Python comment markers (TODO, FIXME, HACK, XXX) with the change base. Moving an item in the same file does not introduce debt. Projects without a ledger keep debt pending.
+
+With `.forge/skip-baseline.json`, the test command must write fresh JUnit XML to `FORGE_JUNIT_XML`. The full runner does this automatically. Populate the baseline's `skipped` array with approved `classname::name` identities, including parameters, from a trusted full run. A new identity fails even if the count stays equal. Expanding the baseline in the same change cannot hide a new skip. Missing results are unproven. Fast runs and projects without a baseline keep this check pending.
+
+Each YAML file in `.forge/rules/` binds a ratified `claim` to a Python `path` and function `symbol`. The function needs a matching `forge:<ID>` comment. The first occurrences of the calls listed in `order` must follow source order. This static check complements runtime tests. Rule errors block verification and archive, including when ledger drift is waived.

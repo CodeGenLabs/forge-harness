@@ -117,9 +117,9 @@ flowchart TD
   4. `claim_touch`: Đã giải trình đủ tập claim bị chạm trong `impact.md` (hoặc `proposal.md` ở Track B).
   5. `functional_evidence`: Đã có `evidence/walkthrough.md` hợp lệ hoặc `skip_evidence` kèm lý do rõ ràng (`skipped` ở chế độ `--fast`).
   6. `drift`: Không còn mục drift mở chưa waive chạm vào các claim của change (`--waive drift`).
-  7. `debt`: `pending` vì hiện chưa triển khai đo debt.
+  7. `debt`: Kiểm tra nợ mới so với mốc đầu change.
   8. `derived_fresh`: Tầng `docs/system/derived/` khớp hoàn toàn với `HEAD` (`forge sync derived`).
-  9. `no_new_skips`: `pending` vì hiện chưa có dữ liệu đối chiếu từng test bị bỏ qua.
+  9. `no_new_skips`: Đối chiếu từng test bị bỏ qua với baseline đã duyệt.
   10. `input_freshness` so sánh đầu vào trước và sau khi chạy, rồi kiểm tra lại khi sử dụng báo cáo.
 - **Đầu ra:** File `changes/NNNN/verification.json` mang kết quả xác thực cơ học (`forge archive` yêu cầu bản chạy đầy đủ, không chấp nhận `--fast`).
 
@@ -139,7 +139,7 @@ verification:
 | `waived` | Chỉ cho phép với `drift` hoặc `debt` không bắt buộc |
 | Báo cáo cũ hoặc `--fast` | Chặn archive thông thường. `--force` vẫn ghi lại lý do chặn |
 
-JSON giữ `pending` và bổ sung `advisory_pending`, `blocking_pending`, `policy_error`. Cả hai phép đo đều chưa được triển khai. Nếu bắt buộc một trong hai, chỉ chạy lại lệnh sẽ không đủ để đạt.
+JSON giữ `pending` và bổ sung `advisory_pending`, `blocking_pending`, `policy_error`.
 
 ### 3.10 `sync` (Đồng bộ Tri thức Hệ thống)
 - **Mục đích:** Gập (fold) các đặc tả delta trong change vào tài liệu năng lực vĩnh viễn của hệ thống tại `docs/system/`, cập nhật commit hash cho các anchor, và xử lý các mục trong sổ cái độ lệch.
@@ -186,3 +186,11 @@ commands:
 - **Adaptive Clarify Gate (`forge`):** Đọc hiện trạng mã nguồn trước (`forge status`) và quét 5 trục mơ hồ (Phạm vi/Non-Goals, Luồng & Biên, Trạng thái & Dữ liệu, Phân quyền, Đánh đổi thiết kế). Nếu còn điểm chưa rõ, dừng hỏi tối đa 3–5 câu trắc nghiệm kèm đề xuất và chốt **In-Scope / Out-of-Scope** trước khi viết `spec/` và `tasks.md`.
 - **Tạo bằng chứng & Tài liệu hướng dẫn (`capture-evidence`):** Sau khi hoàn thành task, chạy `forge evidence plan --change <N>` để nhận diện loại dự án (`web`, `hybrid`, `api`, `cli`, `library`) và gom danh sách case (`P0`/`P1`/`P2`). Agent tự quyết định chụp tối đa 3–5 case tiêu biểu (`--cases`/`--max`, với `web`/`hybrid` đi từ trang chính qua cặp Desktop `1440x900` và Mobile `375x812`) HOẶC bỏ qua bằng `--mode skip --reason "<mã>: <lý do>"` (`non-visual`, `repetitive-pattern`, `trivial-tweak`, `env-blocked`), sửa ngay lỗi trong scope kèm regression test, ghi lỗi ngoài scope vào `## Incidental Findings` để báo ở Gate G5, kiểm chứng bằng `forge evidence check --change <N>`, và chạy `forge evidence publish --change <N>` cho tính năng mới.
 *Khi code lặp trên nhánh feature, chỉ chạy targeted test hoặc `forge check --fast` / `forge verify --fast`. Khi chốt merge vào `main`, chạy một lần `forge verify --change <N> --sync` + `forge check` + `forge drift --store` (hoặc cài `forge hooks install --stage pre-push`).*
+
+### Đo nợ kỹ thuật, test bị bỏ qua và quy tắc của claim
+
+Forge so sánh các checkbox chưa hoàn tất trong `docs/system/DEBT.md` và các dấu TODO, FIXME, HACK, XXX trong chú thích Python với mốc đầu change. Chuyển dòng trong cùng file không tạo nợ mới. Dự án chưa có sổ nợ giữ trạng thái pending.
+
+Khi có `.forge/skip-baseline.json`, lệnh test phải ghi JUnit XML mới vào đường dẫn `FORGE_JUNIT_XML`. Runner toàn bộ suite đã hỗ trợ. Danh sách `skipped` lấy từ kết quả đã duyệt theo định danh `classname::name`, gồm cả tham số. Đổi test bị bỏ qua vẫn bị phát hiện dù tổng số không đổi. Việc thêm ngoại lệ cùng change không che được lỗi mới. Thiếu kết quả là unproven. Chạy nhanh hoặc chưa có baseline thì phép đo này vẫn pending.
+
+Mỗi file YAML trong `.forge/rules/` liên kết `claim` đã duyệt với file Python `path` và hàm `symbol`. Hàm cần chú thích `forge:<ID>` tương ứng. Lần xuất hiện đầu tiên của các lời gọi trong `order` phải theo đúng thứ tự trong mã nguồn. Đây là kiểm tra tĩnh bổ sung cho test thực thi. Vi phạm chặn verify và archive kể cả khi miễn kiểm tra drift trong sổ.

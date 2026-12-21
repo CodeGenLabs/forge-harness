@@ -1,0 +1,2 @@
+# Design
+Use a Markdown checklist and Python comment tokens for debt. Compare counters so moving lines does not create debt. Use the prior successful main JUnit run for the initial skip baseline. Only the full test subprocess receives the result path. Read declarative rules as data, never execute them. Validate Python functions with AST and comment tokens. Keep the fourteen verification conditions and existing policy behavior.

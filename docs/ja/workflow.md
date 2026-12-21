@@ -35,7 +35,7 @@ verification:
   required_pending: [no_new_skips]
 ```
 
-`.forge/config.yaml` の設定には `debt` と `no_new_skips` を指定できます。どちらも未実装のため、必須にすると再実行だけでは合格できません。
+`.forge/config.yaml` の設定には `debt` と `no_new_skips` を指定できます。
 
 | 状態 | 判定 |
 |---|---|
@@ -53,3 +53,11 @@ JSON には `pending`, `advisory_pending`, `blocking_pending`, `policy_error` �
 ## 5. Adaptive Clarify Gate と機能証跡ガイド (`forge evidence`)
 - **Adaptive Clarify Gate:** 仕様やタスクを書く前に `forge status` と5軸の曖昧性スキャンを行い、不明点があれば最大3〜5問の選択肢で確認してスコープ内外を確定します。
 - **証跡取得と生きた機能ガイド:** 実装完了後に `forge evidence plan --change <N>` で対象面と重要度（`P0`/`P1`/`P2`）を抽出し、エージェントが自律判断で代表的な3〜5件（`--cases`/`--max`、Web/HybridではエントリポイントからのフローをDesktop `1440x900` と Mobile `375x812` で確認）を撮影するか、4基準（`non-visual`, `repetitive-pattern`, `trivial-tweak`, `env-blocked`）で `--mode skip --reason` を記録します。スコープ外の不具合は `## Incidental Findings` に記録して Gate G5 で報告し、`forge evidence check --change <N>` で検証後、新機能では `forge evidence publish --change <N>` で `docs/guides/<capability>.md` に公開します。
+
+### 技術的負債、スキップと規則の検証
+
+`docs/system/DEBT.md` の未完了項目と Python コメントの TODO、FIXME、HACK、XXX を変更前と比較します。台帳がない場合は pending です。
+
+`.forge/skip-baseline.json` の `skipped` に承認済みの `classname::name` を記録します。全件実行時は `FORGE_JUNIT_XML` に新しい JUnit XML を出力します。同数でも新しいスキップは失敗します。結果がなければ unproven、ベースラインなしまたは高速実行では pending です。
+
+`.forge/rules/` の各 YAML は承認済みの `claim`、Python の `path`、関数 `symbol`、呼び出し順序 `order` を指定します。関数内の `forge:<ID>` コメントと最初の呼び出しの記述順を静的に検査します。違反は verify と archive を阻止します。

@@ -18,8 +18,8 @@ pass":
 7. `derived/` regenerates to a no-op
 8. no test skipped that was passing before this change
 
-Drift is checked against the ledger. Debt and new skips remain pending
-until their measurements exist. Projects can require either as a blocker.
+Debt and skips use an optional ledger and approved skip baseline.
+Unconfigured projects retain their pending-check policy.
 """
 
 from __future__ import annotations
@@ -33,10 +33,12 @@ import re
 import shutil as _shutil
 import subprocess
 import time
+import tempfile
+import xml.etree.ElementTree as ET
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import derive, gitio, impact, spec, validate
+from . import derive, gitio, impact, measure, spec, validate
 from .change import Change
 from .config import PENDING_CHECKS, Config, load_config, python_argv
 
@@ -178,10 +180,22 @@ def _run(repo: Path, name: str, line: str, timeout: int) -> dict:
             "environment the command needs",
         ), "cmd": line}
     t0 = time.perf_counter()
+    observed = {}
     try:
-        completed = subprocess.run(
-            command, cwd=repo, shell=isinstance(command, str), capture_output=True, timeout=timeout,
-        )
+        if name == "tests" and (repo / measure.BASELINE).is_file():
+            with tempfile.TemporaryDirectory(prefix="forge-junit-") as temp:
+                target = Path(temp) / "tests.xml"
+                completed = subprocess.run(
+                    command, cwd=repo, shell=isinstance(command, str), capture_output=True,
+                    timeout=timeout, env={**os.environ, "FORGE_JUNIT_XML": str(target)})
+                try:
+                    observed["junit"] = measure.junit(target)
+                except (OSError, ValueError, ET.ParseError) as exc:
+                    observed["junit_error"] = type(exc).__name__
+        else:
+            completed = subprocess.run(
+                command, cwd=repo, shell=isinstance(command, str), capture_output=True, timeout=timeout,
+            )
     except subprocess.TimeoutExpired:
         # Also `unavailable`: a command that ran out of time did not fail, and
         # recording "we do not know" as "it failed" throws away the one
@@ -199,6 +213,7 @@ def _run(repo: Path, name: str, line: str, timeout: int) -> dict:
         "cmd": line,
         "exit": completed.returncode,
         "duration_ms": duration_ms,
+        **observed,
     }
     if completed.returncode != 0:
         out.update(_failure_lines(completed))
@@ -255,15 +270,7 @@ def _unavailable(reason: str, fix: str) -> dict:
 
 
 def _pending(reason: str, fix: str) -> dict:
-    """A condition this *kernel* cannot check yet. Recorded, does not block.
-
-    The line between this and `unavailable` is who owes the work. A project
-    that never declared a test command has an unverified change and should be
-    told so. A project waiting on a ledger the harness has not shipped cannot
-    act on the finding at all, and a verdict nobody can ever reach is a
-    verdict people route around - which costs the seven conditions that *do*
-    work. Both are listed in the report either way; only the verdict differs.
-    """
+    """A check deferred to a full, configured run."""
     return {"status": "pending", "reason": reason, "fix": fix}
 
 
@@ -283,7 +290,9 @@ def _input_snapshot(repo: Path, item: Change) -> dict[str, str]:
     """
     report = f"{item.relative}/{VERIFICATION_FILE}"
     # Forge reads these even when a project keeps its local policy out of Git.
-    paths = {".forge/config.yaml", f".forge/schema/{item.workflow}.yaml"}
+    paths = {".forge/config.yaml", f".forge/schema/{item.workflow}.yaml", measure.BASELINE, measure.LEDGER}
+    paths.update(p.relative_to(repo).as_posix() for p in (repo / measure.RULES).rglob("*")
+                 if p.suffix in (".yaml", ".yml"))
     snapshot = {}
     for layer, args in (
         ("head", ("ls-tree", "-rz", "HEAD")),
@@ -374,8 +383,13 @@ def report_problem(repo: Path, item: Change, report: dict) -> str:
     for key, gate in gates.items():
         status = gate.get("status") if isinstance(gate, dict) else None
         if status == "pass":
-            if key in PENDING_CHECKS:
-                return f"unsupported pass for unmeasured condition: {key}"
+            if key == "debt" and gate != measure.debt(repo, impact.resolve_base(repo, item)):
+                return "unsupported pass for unmeasured condition: debt"
+            if key == "no_new_skips":
+                tests = gates.get("tests")
+                if (not isinstance(tests, dict) or tests.get("status") != "pass"
+                        or gate != measure.skips(repo, tests.get("junit"), impact.resolve_base(repo, item))):
+                    return "unsupported pass for unmeasured condition: no_new_skips"
             continue
         if ((status == "waived" and key in WAIVABLE)
                 or (status == "pending" and key in PENDING_CHECKS)
@@ -577,13 +591,15 @@ def verify(repo: Path, item: Change, *, waived: tuple[str, ...] = (),
                    "a claim this change touches has drift nobody has ruled on"),
     }
 
-    gates["debt"] = _pending(
-        "DEBT.md is not built yet",
-        "until the ledger exists, look for stubs and TODOs added by this change")
-    gates["no_new_skips"] = _pending(
-        "no baseline test run to compare against",
-        "until the runner records per-test results, check the suite output for "
-        "newly skipped tests")
+    rule_errors = measure.conformance(repo, item)
+    if rule_errors:
+        gates["drift"].update(status="fail", reason="claim rule violations",
+                              violations=[err.to_dict() for err in rule_errors])
+    gates["debt"] = measure.debt(repo, computed.base)
+    if fast:
+        gates["no_new_skips"] = _pending("partial test selection", "run full verification")
+    else:
+        gates["no_new_skips"] = measure.skips(repo, gates["tests"].get("junit"), computed.base)
 
     # 7. derived tier
     if fast:
@@ -616,7 +632,8 @@ def verify(repo: Path, item: Change, *, waived: tuple[str, ...] = (),
             gates["input_freshness"] = {"status": "pass"}
 
     for name in waived:
-        if name in gates and name in WAIVABLE and name not in cfg.required_pending:
+        if (name in gates and name in WAIVABLE and name not in cfg.required_pending
+                and not (name == "drift" and rule_errors)):
             gates[name] = {**gates[name], "status": "waived"}
 
     policy = pending_policy(cfg, gates, waived)

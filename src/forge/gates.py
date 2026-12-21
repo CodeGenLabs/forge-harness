@@ -29,7 +29,7 @@ from pathlib import Path
 
 import yaml
 
-from . import change, derive, gitio, impact, spec, validate
+from . import change, derive, gitio, impact, measure, spec, validate
 from .config import load_config
 from .validate import Issue
 
@@ -320,6 +320,9 @@ def execution_policy_issues(repo: Path, item: change.Change | None) -> list[Issu
 def verification_issues(repo: Path, item: change.Change) -> list[Issue]:
     from .verify import pending_policy, read_verification, report_problem
     from . import quality
+    violations = measure.conformance(repo, item)
+    if violations:
+        return violations
     missing = quality.blockers(item)
     if missing:
         return [Issue("ERROR", "quality.incomplete", item.relative,
@@ -393,6 +396,7 @@ def _unavailable(check: str, waiting_on: str) -> list[Issue]:
 
 
 CHECKS = {
+    "drift.rules_conformance": measure.conformance,
     "derived.freshness": _check_derived_freshness,
     "store.spec_grammar": _check_spec_grammar,
     "trace.claim_touch_complete": _check_claim_touch,
@@ -418,9 +422,7 @@ PENDING = {
         "unscheduled. It needs two things the format does not carry: a declared "
         "file scope per task, and a diff attributable to one task rather than to "
         "the whole change"),
-    "drift.rules_conformance": (
-        "unscheduled. It needs the rule tier - `.forge/rules/` and the "
-        "`forge:<ID>` back-references that bind a rule to a claim"),
+
 }
 
 

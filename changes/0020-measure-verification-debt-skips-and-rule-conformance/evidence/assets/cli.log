@@ -1,0 +1,795 @@
+CASE-01
+$ python -m forge verify --change 1 --sync --json
+{
+  "advisory_pending": [],
+  "base": "6d775264687f99ae1f208c4db7b36bec2bef0634",
+  "blocking_pending": [],
+  "change": "0001-refund-support",
+  "commit": "8180eaeb8b507992627dedfe21e44acdc55674e5",
+  "failing": [],
+  "format_version": 1,
+  "gates": {
+    "build": {
+      "cmd": "python -c \"pass\"",
+      "duration_ms": 85,
+      "exit": 0,
+      "status": "pass"
+    },
+    "claim_evidence": {
+      "enforced_claims": 1,
+      "failing": [],
+      "status": "pass"
+    },
+    "claim_touch": {
+      "status": "pass",
+      "unaccounted": []
+    },
+    "debt": {
+      "base": "6d775264687f99ae1f208c4db7b36bec2bef0634",
+      "introduced": [],
+      "ledger": "docs/system/DEBT.md",
+      "python_files_checked": 3,
+      "status": "pass"
+    },
+    "derived_fresh": {
+      "commits_behind": 2,
+      "dirty": [],
+      "status": "pass"
+    },
+    "drift": {
+      "claims": [],
+      "open": [],
+      "reason": "every claim this change touches is either fresh or has a recorded verdict",
+      "status": "pass"
+    },
+    "functional_evidence": {
+      "mode": "skip",
+      "reason": "skipped with reason: non-visual: lifecycle fixture",
+      "status": "pass"
+    },
+    "input_freshness": {
+      "status": "pass"
+    },
+    "lint": {
+      "cmd": "python -c \"pass\"",
+      "duration_ms": 76,
+      "exit": 0,
+      "status": "pass"
+    },
+    "no_new_skips": {
+      "baseline": ".forge/skip-baseline.json",
+      "baseline_skips": 1,
+      "new_skips": [],
+      "skipped_count": 1,
+      "status": "pass",
+      "total": 4
+    },
+    "requirement_cover": {
+      "discharged": 1,
+      "requirements": 1,
+      "status": "pass",
+      "undischarged": []
+    },
+    "tests": {
+      "cmd": "{python} runner.py",
+      "duration_ms": 754,
+      "exit": 0,
+      "junit": {
+        "skipped": [
+          "tests.test_pay::test_old"
+        ],
+        "total": 4
+      },
+      "status": "pass"
+    },
+    "typecheck": {
+      "cmd": "python -c \"pass\"",
+      "duration_ms": 77,
+      "exit": 0,
+      "status": "pass"
+    },
+    "ui": {
+      "reason": "`commands.ui: none` - this project has no ui step",
+      "status": "skipped"
+    }
+  },
+  "inputs": {
+    "head": "71a6a5da29e4a250491f84b915bd8da42ab4931854c7f44fa90a7117b28602cd",
+    "index": "7493cf19503ae736295a4654f5fc182eb10adec2edd7af1f64f1d3a6ab150543",
+    "workspace": "235463be69f6b06d73b7e10321f77e03c6bed2a1e971cafdca9536a0e66a8ea6"
+  },
+  "mode": "full",
+  "pending": [],
+  "policy_error": null,
+  "skipped": [
+    "ui"
+  ],
+  "unproven": [],
+  "verdict": "pass",
+  "waived": []
+}
+exit 0
+
+CASE-02
+$ python -m forge verify --change 1 --sync --json
+{
+  "advisory_pending": [],
+  "base": "6d775264687f99ae1f208c4db7b36bec2bef0634",
+  "blocking_pending": [],
+  "change": "0001-refund-support",
+  "commit": "8180eaeb8b507992627dedfe21e44acdc55674e5",
+  "failing": [
+    "debt"
+  ],
+  "format_version": 1,
+  "gates": {
+    "build": {
+      "cmd": "python -c \"pass\"",
+      "duration_ms": 94,
+      "exit": 0,
+      "status": "pass"
+    },
+    "claim_evidence": {
+      "enforced_claims": 1,
+      "failing": [],
+      "status": "pass"
+    },
+    "claim_touch": {
+      "status": "pass",
+      "unaccounted": []
+    },
+    "debt": {
+      "base": "6d775264687f99ae1f208c4db7b36bec2bef0634",
+      "introduced": [
+        {
+          "item": "new item",
+          "path": "docs/system/DEBT.md"
+        },
+        {
+          "item": "TODO: new work",
+          "path": "runner.py"
+        }
+      ],
+      "ledger": "docs/system/DEBT.md",
+      "python_files_checked": 3,
+      "status": "fail"
+    },
+    "derived_fresh": {
+      "commits_behind": 2,
+      "dirty": [],
+      "status": "pass"
+    },
+    "drift": {
+      "claims": [],
+      "open": [],
+      "reason": "every claim this change touches is either fresh or has a recorded verdict",
+      "status": "pass"
+    },
+    "functional_evidence": {
+      "mode": "skip",
+      "reason": "skipped with reason: non-visual: lifecycle fixture",
+      "status": "pass"
+    },
+    "input_freshness": {
+      "status": "pass"
+    },
+    "lint": {
+      "cmd": "python -c \"pass\"",
+      "duration_ms": 94,
+      "exit": 0,
+      "status": "pass"
+    },
+    "no_new_skips": {
+      "baseline": ".forge/skip-baseline.json",
+      "baseline_skips": 1,
+      "new_skips": [],
+      "skipped_count": 1,
+      "status": "pass",
+      "total": 4
+    },
+    "requirement_cover": {
+      "discharged": 1,
+      "requirements": 1,
+      "status": "pass",
+      "undischarged": []
+    },
+    "tests": {
+      "cmd": "{python} runner.py",
+      "duration_ms": 759,
+      "exit": 0,
+      "junit": {
+        "skipped": [
+          "tests.test_pay::test_old"
+        ],
+        "total": 4
+      },
+      "status": "pass"
+    },
+    "typecheck": {
+      "cmd": "python -c \"pass\"",
+      "duration_ms": 94,
+      "exit": 0,
+      "status": "pass"
+    },
+    "ui": {
+      "reason": "`commands.ui: none` - this project has no ui step",
+      "status": "skipped"
+    }
+  },
+  "inputs": {
+    "head": "71a6a5da29e4a250491f84b915bd8da42ab4931854c7f44fa90a7117b28602cd",
+    "index": "7493cf19503ae736295a4654f5fc182eb10adec2edd7af1f64f1d3a6ab150543",
+    "workspace": "d44a2de952597ab911bea4be03f3e995d854656ebe0233ff71104b2b12b8f475"
+  },
+  "mode": "full",
+  "pending": [],
+  "policy_error": null,
+  "skipped": [
+    "ui"
+  ],
+  "unproven": [],
+  "verdict": "fail",
+  "waived": []
+}
+exit 1
+
+CASE-03
+$ python -m forge verify --change 1 --sync --json
+{
+  "advisory_pending": [],
+  "base": "6d775264687f99ae1f208c4db7b36bec2bef0634",
+  "blocking_pending": [],
+  "change": "0001-refund-support",
+  "commit": "8180eaeb8b507992627dedfe21e44acdc55674e5",
+  "failing": [],
+  "format_version": 1,
+  "gates": {
+    "build": {
+      "cmd": "python -c \"pass\"",
+      "duration_ms": 85,
+      "exit": 0,
+      "status": "pass"
+    },
+    "claim_evidence": {
+      "enforced_claims": 1,
+      "failing": [],
+      "status": "pass"
+    },
+    "claim_touch": {
+      "status": "pass",
+      "unaccounted": []
+    },
+    "debt": {
+      "base": "6d775264687f99ae1f208c4db7b36bec2bef0634",
+      "introduced": [],
+      "ledger": "docs/system/DEBT.md",
+      "python_files_checked": 3,
+      "status": "pass"
+    },
+    "derived_fresh": {
+      "commits_behind": 2,
+      "dirty": [],
+      "status": "pass"
+    },
+    "drift": {
+      "claims": [],
+      "open": [],
+      "reason": "every claim this change touches is either fresh or has a recorded verdict",
+      "status": "pass"
+    },
+    "functional_evidence": {
+      "mode": "skip",
+      "reason": "skipped with reason: non-visual: lifecycle fixture",
+      "status": "pass"
+    },
+    "input_freshness": {
+      "status": "pass"
+    },
+    "lint": {
+      "cmd": "python -c \"pass\"",
+      "duration_ms": 76,
+      "exit": 0,
+      "status": "pass"
+    },
+    "no_new_skips": {
+      "baseline": ".forge/skip-baseline.json",
+      "baseline_skips": 1,
+      "new_skips": [],
+      "skipped_count": 1,
+      "status": "pass",
+      "total": 4
+    },
+    "requirement_cover": {
+      "discharged": 1,
+      "requirements": 1,
+      "status": "pass",
+      "undischarged": []
+    },
+    "tests": {
+      "cmd": "{python} runner.py",
+      "duration_ms": 754,
+      "exit": 0,
+      "junit": {
+        "skipped": [
+          "tests.test_pay::test_old"
+        ],
+        "total": 4
+      },
+      "status": "pass"
+    },
+    "typecheck": {
+      "cmd": "python -c \"pass\"",
+      "duration_ms": 77,
+      "exit": 0,
+      "status": "pass"
+    },
+    "ui": {
+      "reason": "`commands.ui: none` - this project has no ui step",
+      "status": "skipped"
+    }
+  },
+  "inputs": {
+    "head": "71a6a5da29e4a250491f84b915bd8da42ab4931854c7f44fa90a7117b28602cd",
+    "index": "7493cf19503ae736295a4654f5fc182eb10adec2edd7af1f64f1d3a6ab150543",
+    "workspace": "235463be69f6b06d73b7e10321f77e03c6bed2a1e971cafdca9536a0e66a8ea6"
+  },
+  "mode": "full",
+  "pending": [],
+  "policy_error": null,
+  "skipped": [
+    "ui"
+  ],
+  "unproven": [],
+  "verdict": "pass",
+  "waived": []
+}
+exit 0
+
+CASE-04
+$ python -m forge verify --change 1 --sync --json
+{
+  "advisory_pending": [],
+  "base": "6d775264687f99ae1f208c4db7b36bec2bef0634",
+  "blocking_pending": [],
+  "change": "0001-refund-support",
+  "commit": "8180eaeb8b507992627dedfe21e44acdc55674e5",
+  "failing": [
+    "no_new_skips"
+  ],
+  "format_version": 1,
+  "gates": {
+    "build": {
+      "cmd": "python -c \"pass\"",
+      "duration_ms": 80,
+      "exit": 0,
+      "status": "pass"
+    },
+    "claim_evidence": {
+      "enforced_claims": 1,
+      "failing": [],
+      "status": "pass"
+    },
+    "claim_touch": {
+      "status": "pass",
+      "unaccounted": []
+    },
+    "debt": {
+      "base": "6d775264687f99ae1f208c4db7b36bec2bef0634",
+      "introduced": [],
+      "ledger": "docs/system/DEBT.md",
+      "python_files_checked": 3,
+      "status": "pass"
+    },
+    "derived_fresh": {
+      "commits_behind": 2,
+      "dirty": [],
+      "status": "pass"
+    },
+    "drift": {
+      "claims": [],
+      "open": [],
+      "reason": "every claim this change touches is either fresh or has a recorded verdict",
+      "status": "pass"
+    },
+    "functional_evidence": {
+      "mode": "skip",
+      "reason": "skipped with reason: non-visual: lifecycle fixture",
+      "status": "pass"
+    },
+    "input_freshness": {
+      "status": "pass"
+    },
+    "lint": {
+      "cmd": "python -c \"pass\"",
+      "duration_ms": 79,
+      "exit": 0,
+      "status": "pass"
+    },
+    "no_new_skips": {
+      "baseline": ".forge/skip-baseline.json",
+      "baseline_skips": 1,
+      "new_skips": [
+        "tests.test_pay::test_new"
+      ],
+      "skipped_count": 1,
+      "status": "fail",
+      "total": 4
+    },
+    "requirement_cover": {
+      "discharged": 1,
+      "requirements": 1,
+      "status": "pass",
+      "undischarged": []
+    },
+    "tests": {
+      "cmd": "{python} runner.py",
+      "duration_ms": 687,
+      "exit": 0,
+      "junit": {
+        "skipped": [
+          "tests.test_pay::test_new"
+        ],
+        "total": 4
+      },
+      "status": "pass"
+    },
+    "typecheck": {
+      "cmd": "python -c \"pass\"",
+      "duration_ms": 79,
+      "exit": 0,
+      "status": "pass"
+    },
+    "ui": {
+      "reason": "`commands.ui: none` - this project has no ui step",
+      "status": "skipped"
+    }
+  },
+  "inputs": {
+    "head": "71a6a5da29e4a250491f84b915bd8da42ab4931854c7f44fa90a7117b28602cd",
+    "index": "7493cf19503ae736295a4654f5fc182eb10adec2edd7af1f64f1d3a6ab150543",
+    "workspace": "bab96d96203f0e86bb9a6bfbe7c4a1f4b76e73dae28f987227f62bfb1a0ff53c"
+  },
+  "mode": "full",
+  "pending": [],
+  "policy_error": null,
+  "skipped": [
+    "ui"
+  ],
+  "unproven": [],
+  "verdict": "fail",
+  "waived": []
+}
+exit 1
+
+CASE-05
+$ python -m forge verify --change 1 --sync --json
+{
+  "advisory_pending": [],
+  "base": "6d775264687f99ae1f208c4db7b36bec2bef0634",
+  "blocking_pending": [],
+  "change": "0001-refund-support",
+  "commit": "8180eaeb8b507992627dedfe21e44acdc55674e5",
+  "failing": [],
+  "format_version": 1,
+  "gates": {
+    "build": {
+      "cmd": "python -c \"pass\"",
+      "duration_ms": 95,
+      "exit": 0,
+      "status": "pass"
+    },
+    "claim_evidence": {
+      "enforced_claims": 1,
+      "failing": [],
+      "status": "pass"
+    },
+    "claim_touch": {
+      "status": "pass",
+      "unaccounted": []
+    },
+    "debt": {
+      "base": "6d775264687f99ae1f208c4db7b36bec2bef0634",
+      "introduced": [],
+      "ledger": "docs/system/DEBT.md",
+      "python_files_checked": 3,
+      "status": "pass"
+    },
+    "derived_fresh": {
+      "commits_behind": 2,
+      "dirty": [],
+      "status": "pass"
+    },
+    "drift": {
+      "claims": [],
+      "open": [],
+      "reason": "every claim this change touches is either fresh or has a recorded verdict",
+      "status": "pass"
+    },
+    "functional_evidence": {
+      "mode": "skip",
+      "reason": "skipped with reason: non-visual: lifecycle fixture",
+      "status": "pass"
+    },
+    "input_freshness": {
+      "status": "pass"
+    },
+    "lint": {
+      "cmd": "python -c \"pass\"",
+      "duration_ms": 78,
+      "exit": 0,
+      "status": "pass"
+    },
+    "no_new_skips": {
+      "reason": "no valid fresh JUnit results from the test command",
+      "status": "unavailable"
+    },
+    "requirement_cover": {
+      "discharged": 1,
+      "requirements": 1,
+      "status": "pass",
+      "undischarged": []
+    },
+    "tests": {
+      "cmd": "{python} runner.py",
+      "duration_ms": 62,
+      "exit": 0,
+      "junit_error": "FileNotFoundError",
+      "status": "pass"
+    },
+    "typecheck": {
+      "cmd": "python -c \"pass\"",
+      "duration_ms": 78,
+      "exit": 0,
+      "status": "pass"
+    },
+    "ui": {
+      "reason": "`commands.ui: none` - this project has no ui step",
+      "status": "skipped"
+    }
+  },
+  "inputs": {
+    "head": "71a6a5da29e4a250491f84b915bd8da42ab4931854c7f44fa90a7117b28602cd",
+    "index": "7493cf19503ae736295a4654f5fc182eb10adec2edd7af1f64f1d3a6ab150543",
+    "workspace": "f8efb6d96576a2b7cbe9b84a152908c8873a7a81f35703b361f81dfeca861c2f"
+  },
+  "mode": "full",
+  "pending": [],
+  "policy_error": null,
+  "skipped": [
+    "ui"
+  ],
+  "unproven": [
+    "no_new_skips"
+  ],
+  "verdict": "unproven",
+  "waived": []
+}
+exit 1
+
+CASE-06
+$ python -m forge gate verify:post --change 1 --json
+{
+  "point": "verify:post",
+  "change": "0001-refund-support",
+  "blocked": false,
+  "gates": [
+    {
+      "point": "verify:post",
+      "check": "verify.definition_of_done",
+      "blocking": true,
+      "onError": "fail",
+      "available": true,
+      "passed": true,
+      "blocks": false,
+      "issues": []
+    },
+    {
+      "point": "verify:post",
+      "check": "policy.risk_escalation",
+      "blocking": true,
+      "onError": "fail",
+      "available": true,
+      "passed": true,
+      "blocks": false,
+      "issues": []
+    },
+    {
+      "point": "verify:post",
+      "check": "drift.rules_conformance",
+      "blocking": true,
+      "onError": "fail",
+      "available": true,
+      "passed": true,
+      "blocks": false,
+      "issues": []
+    }
+  ]
+}
+exit 0
+
+CASE-07
+$ python -m forge verify --change 1 --sync --json
+{
+  "advisory_pending": [],
+  "base": "6d775264687f99ae1f208c4db7b36bec2bef0634",
+  "blocking_pending": [],
+  "change": "0001-refund-support",
+  "commit": "8180eaeb8b507992627dedfe21e44acdc55674e5",
+  "failing": [
+    "drift"
+  ],
+  "format_version": 1,
+  "gates": {
+    "build": {
+      "cmd": "python -c \"pass\"",
+      "duration_ms": 84,
+      "exit": 0,
+      "status": "pass"
+    },
+    "claim_evidence": {
+      "enforced_claims": 1,
+      "failing": [],
+      "status": "pass"
+    },
+    "claim_touch": {
+      "status": "pass",
+      "unaccounted": []
+    },
+    "debt": {
+      "base": "6d775264687f99ae1f208c4db7b36bec2bef0634",
+      "introduced": [],
+      "ledger": "docs/system/DEBT.md",
+      "python_files_checked": 3,
+      "status": "pass"
+    },
+    "derived_fresh": {
+      "commits_behind": 2,
+      "dirty": [],
+      "status": "pass"
+    },
+    "drift": {
+      "claims": [],
+      "open": [],
+      "reason": "claim rule violations",
+      "status": "fail",
+      "violations": [
+        {
+          "code": "drift.rules_conformance",
+          "fix": "restore the claim binding and required source order",
+          "level": "ERROR",
+          "message": "src/pay.py#refundable expected source call order ['first', 'second']",
+          "path": ".forge/rules/refund.yaml"
+        }
+      ]
+    },
+    "functional_evidence": {
+      "mode": "skip",
+      "reason": "skipped with reason: non-visual: lifecycle fixture",
+      "status": "pass"
+    },
+    "input_freshness": {
+      "status": "pass"
+    },
+    "lint": {
+      "cmd": "python -c \"pass\"",
+      "duration_ms": 85,
+      "exit": 0,
+      "status": "pass"
+    },
+    "no_new_skips": {
+      "baseline": ".forge/skip-baseline.json",
+      "baseline_skips": 1,
+      "new_skips": [],
+      "skipped_count": 1,
+      "status": "pass",
+      "total": 4
+    },
+    "requirement_cover": {
+      "discharged": 1,
+      "requirements": 1,
+      "status": "pass",
+      "undischarged": []
+    },
+    "tests": {
+      "cmd": "{python} runner.py",
+      "duration_ms": 753,
+      "exit": 0,
+      "junit": {
+        "skipped": [
+          "tests.test_pay::test_old"
+        ],
+        "total": 4
+      },
+      "status": "pass"
+    },
+    "typecheck": {
+      "cmd": "python -c \"pass\"",
+      "duration_ms": 84,
+      "exit": 0,
+      "status": "pass"
+    },
+    "ui": {
+      "reason": "`commands.ui: none` - this project has no ui step",
+      "status": "skipped"
+    }
+  },
+  "inputs": {
+    "head": "71a6a5da29e4a250491f84b915bd8da42ab4931854c7f44fa90a7117b28602cd",
+    "index": "7493cf19503ae736295a4654f5fc182eb10adec2edd7af1f64f1d3a6ab150543",
+    "workspace": "76f5a3b255f60515c291d98f53563059ac3c8ef9acc3a5a5962d7c1131c5aedb"
+  },
+  "mode": "full",
+  "pending": [],
+  "policy_error": null,
+  "skipped": [
+    "ui"
+  ],
+  "unproven": [],
+  "verdict": "fail",
+  "waived": []
+}
+exit 1
+$ python -m forge archive --dry-run --change 1
+ERROR  drift.rules_conformance  .forge/rules/refund.yaml
+       src/pay.py#refundable expected source call order ['first', 'second']
+       fix: restore the claim binding and required source order
+
+1 blocker(s); nothing archived. --force records the archive anyway and says so.
+exit 1
+
+CASE-08
+$ python -m forge gate verify:post --change 1 --json
+{
+  "point": "verify:post",
+  "change": "0001-refund-support",
+  "blocked": true,
+  "gates": [
+    {
+      "point": "verify:post",
+      "check": "verify.definition_of_done",
+      "blocking": true,
+      "onError": "fail",
+      "available": true,
+      "passed": false,
+      "blocks": true,
+      "issues": [
+        {
+          "level": "ERROR",
+          "code": "drift.rules_conformance",
+          "path": ".forge/rules/refund.yaml",
+          "message": "while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"<unicode string>\", line 1, column 9:\n    claim: [\n            ^",
+          "fix": "restore the claim binding and required source order"
+        }
+      ]
+    },
+    {
+      "point": "verify:post",
+      "check": "policy.risk_escalation",
+      "blocking": true,
+      "onError": "fail",
+      "available": true,
+      "passed": true,
+      "blocks": false,
+      "issues": []
+    },
+    {
+      "point": "verify:post",
+      "check": "drift.rules_conformance",
+      "blocking": true,
+      "onError": "fail",
+      "available": true,
+      "passed": false,
+      "blocks": true,
+      "issues": [
+        {
+          "level": "ERROR",
+          "code": "drift.rules_conformance",
+          "path": ".forge/rules/refund.yaml",
+          "message": "while parsing a flow node\nexpected the node content, but found '<stream end>'\n  in \"<unicode string>\", line 1, column 9:\n    claim: [\n            ^",
+          "fix": "restore the claim binding and required source order"
+        }
+      ]
+    }
+  ]
+}
+exit 1
