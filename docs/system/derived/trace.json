@@ -909,14 +909,14 @@
         "changes": [
           "0022-exercise-all-neutral-anchor-perturbations"
         ],
-        "defined_in": "changes/0022-exercise-all-neutral-anchor-perturbations/spec/workflow/spec.md:3",
+        "defined_in": "docs/system/specs/workflow/spec.md:663",
         "evidence": [],
         "governed_by": [],
         "governs": [],
         "id": "REQ-neutral-matrix",
         "justifies": [],
         "kind": "requirement",
-        "provisional": true,
+        "provisional": false,
         "referenced_by_adr": [],
         "references": [],
         "since": null,
@@ -1765,7 +1765,7 @@
       "tests_total": 940
     }
   },
-  "generated_from_commit": "a91ba3404dcd000030724d3a2c7726a7076e71d6",
+  "generated_from_commit": "cba73bfa9c80803d6b7971cbf54cef44190df895",
   "generator": "forge sync derived",
   "tool": "forge"
 }
