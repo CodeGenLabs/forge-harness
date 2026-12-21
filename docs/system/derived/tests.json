@@ -94,6 +94,10 @@
         "tests/test_learning.py::test_idempotent_proposals_never_edit_store",
         "tests/test_learning.py::test_no_unsupported_or_ratified_claim"
       ],
+      "REQ-neutral-matrix": [
+        "tests/test_perturbations.py::test_neutral_perturbations_are_actually_neutral",
+        "tests/test_perturbations.py::test_protected_samples_decline_unsafe_edits"
+      ],
       "REQ-next-action": [
         "tests/test_next_action.py::test_changed_review_input_requires_rerun",
         "tests/test_next_action.py::test_cli_progression_and_scope",
@@ -3764,37 +3768,46 @@
         "language": "python",
         "tests": [
           {
-            "covers": [],
-            "line": 81,
+            "covers": [
+              "REQ-neutral-matrix"
+            ],
+            "line": 86,
+            "name": "test_protected_samples_decline_unsafe_edits"
+          },
+          {
+            "covers": [
+              "REQ-neutral-matrix"
+            ],
+            "line": 106,
             "name": "test_neutral_perturbations_are_actually_neutral"
           },
           {
             "covers": [],
-            "line": 105,
+            "line": 137,
             "name": "test_whitespace_inside_a_multiline_literal_is_left_alone"
           },
           {
             "covers": [],
-            "line": 116,
+            "line": 148,
             "name": "test_perturbation_that_reaches_inside_a_literal_would_be_detected"
           },
           {
             "covers": [],
-            "line": 133,
+            "line": 165,
             "name": "test_triple_quoted_strings_are_not_requoted"
           },
           {
             "covers": [],
-            "line": 144,
+            "line": 176,
             "name": "test_double_indent_skips_files_with_multiline_literals"
           },
           {
             "covers": [],
-            "line": 154,
+            "line": 186,
             "name": "test_still_parses_catches_what_tree_sitter_tolerates"
           }
         ],
-        "untagged": 6
+        "untagged": 5
       },
       "tests/test_phase_one.py": {
         "language": "python",
@@ -5533,10 +5546,10 @@
         "untagged": 0
       }
     },
-    "tagged_tests": 141,
-    "total_tests": 939
+    "tagged_tests": 143,
+    "total_tests": 940
   },
-  "generated_from_commit": "9215755d286c562f62c49a10e92737c44aceb6d8",
+  "generated_from_commit": "a91ba3404dcd000030724d3a2c7726a7076e71d6",
   "generator": "forge sync derived",
   "tool": "forge"
 }

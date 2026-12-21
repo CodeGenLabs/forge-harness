@@ -1,0 +1,105 @@
+{
+  "advisory_pending": [],
+  "base": "7b351aa4409efdb7f9a5c702c495df12874dfa4b",
+  "blocking_pending": [],
+  "change": "0022-exercise-all-neutral-anchor-perturbations",
+  "commit": "a91ba3404dcd000030724d3a2c7726a7076e71d6",
+  "failing": [],
+  "format_version": 1,
+  "gates": {
+    "build": {
+      "cmd": "{python} scripts/repo_checks.py wheel",
+      "duration_ms": 4865,
+      "exit": 0,
+      "status": "pass"
+    },
+    "claim_evidence": {
+      "enforced_claims": 0,
+      "failing": [],
+      "status": "pass"
+    },
+    "claim_touch": {
+      "status": "pass",
+      "unaccounted": []
+    },
+    "debt": {
+      "base": "7b351aa4409efdb7f9a5c702c495df12874dfa4b",
+      "introduced": [],
+      "ledger": "docs/system/DEBT.md",
+      "python_files_checked": 1,
+      "status": "pass"
+    },
+    "derived_fresh": {
+      "commits_behind": 12,
+      "dirty": [],
+      "status": "pass"
+    },
+    "drift": {
+      "claims": [],
+      "open": [],
+      "reason": "every claim this change touches is either fresh or has a recorded verdict",
+      "status": "pass"
+    },
+    "functional_evidence": {
+      "mode": "captured",
+      "status": "pass"
+    },
+    "input_freshness": {
+      "status": "pass"
+    },
+    "lint": {
+      "cmd": "{python} -m ruff check --select E4,E7,E9,F src scripts tools tests",
+      "duration_ms": 993,
+      "exit": 0,
+      "status": "pass"
+    },
+    "no_new_skips": {
+      "baseline": ".forge/skip-baseline.json",
+      "baseline_skips": 0,
+      "new_skips": [],
+      "skipped_count": 0,
+      "status": "pass",
+      "total": 1107
+    },
+    "requirement_cover": {
+      "discharged": 1,
+      "requirements": 1,
+      "status": "pass",
+      "undischarged": []
+    },
+    "tests": {
+      "cmd": "{python} scripts/test_runner.py --all -n auto",
+      "duration_ms": 445304,
+      "exit": 0,
+      "junit": {
+        "skipped": [],
+        "total": 1107
+      },
+      "status": "pass"
+    },
+    "typecheck": {
+      "cmd": "{python} -m ty check src scripts tools",
+      "duration_ms": 883,
+      "exit": 0,
+      "status": "pass"
+    },
+    "ui": {
+      "cmd": "{python} scripts/repo_checks.py site",
+      "duration_ms": 4431,
+      "exit": 0,
+      "status": "pass"
+    }
+  },
+  "inputs": {
+    "head": "8e055ba1a8d325779b18b7579fb2d50f2d99ed997b489e82fde2b2d9332d9929",
+    "index": "b2cabe3e5d7a1b8096588e568138f69fe5f20cc1002935dca6d53bafe1a29a47",
+    "workspace": "ab2f5b69d7c9253b5c632f4b1dc75362bf50d59c2423cbcf2e1b876fb82ea520"
+  },
+  "mode": "full",
+  "pending": [],
+  "policy_error": null,
+  "skipped": [],
+  "unproven": [],
+  "verdict": "pass",
+  "waived": []
+}

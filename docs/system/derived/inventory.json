@@ -8,11 +8,11 @@
       },
       "json": {
         "files": 1,
-        "lines": 13
+        "lines": 5
       },
       "markdown": {
-        "files": 209,
-        "lines": 20026
+        "files": 213,
+        "lines": 20088
       },
       "other": {
         "files": 14,
@@ -24,7 +24,7 @@
       },
       "python": {
         "files": 98,
-        "lines": 32088
+        "lines": 32120
       },
       "script": {
         "files": 1,
@@ -35,8 +35,8 @@
         "lines": 112
       },
       "text": {
-        "files": 3,
-        "lines": 17
+        "files": 4,
+        "lines": 46
       },
       "toml": {
         "files": 1,
@@ -47,15 +47,15 @@
         "lines": 9546
       },
       "yaml": {
-        "files": 22,
-        "lines": 434
+        "files": 23,
+        "lines": 438
       }
     },
     "entry_points": [
       "src/forge/cli.py"
     ],
-    "files_considered": 357,
-    "files_tracked": 357,
+    "files_considered": 363,
+    "files_tracked": 363,
     "stack": {
       "python": {
         "lockfile": null,
@@ -162,7 +162,7 @@
       "tools/pressure_test.py"
     ]
   },
-  "generated_from_commit": "12b22f5579ce98f24df5a01ea102ad5affedd869",
+  "generated_from_commit": "a91ba3404dcd000030724d3a2c7726a7076e71d6",
   "generator": "forge sync derived",
   "tool": "forge"
 }
